@@ -1,0 +1,30 @@
+---
+layout: base.njk
+titre: Blog
+description: "Retours de terrain sur la conception e-learning, pour les organismes de formation et les entreprises."
+permalink: /blog/
+---
+<div class="wrap page-head">
+  <div class="eyebrow">Blog</div>
+  <h1>Retours de terrain sur la conception e-learning</h1>
+  <p>Des retours de terrain sur la conception e-learning, pour les organismes de formation et les entreprises.</p>
+</div>
+<div class="wrap">
+  {%- if collections.articles.length == 0 %}
+  <div class="empty glass">
+    <h2>Les premiers articles arrivent</h2>
+    <p>Chaque article publié s'affichera ici, du plus récent au plus ancien, avec sa date et son temps de lecture.</p>
+  </div>
+  {%- else %}
+  <div class="posts">
+    {%- for a in collections.articles %}
+    <a class="post glass" href="{{ a.url }}">
+      <div class="meta">{{ a.date | dateFr }} · {{ a.data.lecture or (a.content | lecture) }} min de lecture</div>
+      <h2>{{ a.data.titre }}</h2>
+      <p>{{ a.data.description }}</p>
+      <span class="more">Lire l'article</span>
+    </a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</div>

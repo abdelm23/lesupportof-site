@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="SCORM_PACKAGE" version="1.0" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3" xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3" xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p3" xmlns:imsss="http://www.imsglobal.org/xsd/imsss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd http://www.adlnet.org/xsd/adlseq_v1p3 adlseq_v1p3.xsd http://www.adlnet.org/xsd/adlnav_v1p3 adlnav_v1p3.xsd http://www.imsglobal.org/xsd/imsss imsss_v1p0.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 3rd Edition</schemaversion>
+  </metadata>
+  <organizations default="prac">
+    <organization identifier="prac" structure="hierarchical">
+      <title>IMB-BAT-02 M01-L04 Les surfaces de l&apos;immobilier</title>
+      <item identifier="prac-HTML5_practice_html" identifierref="HTML5_practice_html" isvisible="true">
+        <title>IMB-BAT-02 M01-L04 Les surfaces de l&apos;immobilier</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="HTML5_practice_html" type="webcontent" adlcp:scormType="sco" href="HTML5/practice.html">
+      <file href="HTML5/fonts/LeagueSpartan-VariableFont_wght.ttf"/>
+      <file href="HTML5/fonts/Poppins-Medium.ttf"/>
+      <file href="HTML5/fonts/Poppins-SemiBold.ttf"/>
+      <file href="HTML5/fonts/Poppins-Bold.ttf"/>
+      <file href="HTML5/fonts/Poppins-Regular.ttf"/>
+      <file href="HTML5/fonts/Poppins-Italic.ttf"/>
+      <file href="HTML5/fonts/Poppins-ExtraBold.ttf"/>
+      <file href="HTML5/fonts/fonts.css"/>
+      <file href="HTML5/practice.html"/>
+      <dependency identifierref="HTML5_player_APIWrapper_js"/>
+      <dependency identifierref="HTML5_resources_res_10007_png"/>
+      <dependency identifierref="HTML5_resources_res_10000_png"/>
+      <dependency identifierref="HTML5_resources_thumb_79_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10067_png"/>
+      <dependency identifierref="HTML5_resources_res_10001_png"/>
+      <dependency identifierref="HTML5_resources_res_10002_png"/>
+      <dependency identifierref="HTML5_resources_res_10091_m4a"/>
+      <dependency identifierref="HTML5_resources_thumb_89_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10068_png"/>
+      <dependency identifierref="HTML5_resources_thumb_88_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10082_png"/>
+      <dependency identifierref="HTML5_resources_res_10084_png"/>
+      <dependency identifierref="HTML5_resources_res_10085_png"/>
+      <dependency identifierref="HTML5_resources_res_10089_png"/>
+      <dependency identifierref="HTML5_resources_res_10086_png"/>
+      <dependency identifierref="HTML5_resources_res_10087_png"/>
+      <dependency identifierref="HTML5_resources_res_10088_png"/>
+      <dependency identifierref="HTML5_resources_thumb_98_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10090_png"/>
+      <dependency identifierref="HTML5_resources_thumb_106_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10071_png"/>
+      <dependency identifierref="HTML5_resources_res_10081_png"/>
+      <dependency identifierref="HTML5_resources_res_10004_png"/>
+      <dependency identifierref="HTML5_resources_res_10092_m4a"/>
+      <dependency identifierref="HTML5_resources_thumb_105_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10094_png"/>
+      <dependency identifierref="HTML5_resources_thumb_104_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10073_png"/>
+      <dependency identifierref="HTML5_resources_res_10003_png"/>
+      <dependency identifierref="HTML5_resources_res_10033_png"/>
+      <dependency identifierref="HTML5_resources_thumb_103_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10074_png"/>
+      <dependency identifierref="HTML5_resources_res_10063_png"/>
+      <dependency identifierref="HTML5_resources_res_10064_png"/>
+      <dependency identifierref="HTML5_resources_res_10066_png"/>
+      <dependency identifierref="HTML5_resources_res_10065_png"/>
+      <dependency identifierref="HTML5_resources_thumb_96_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10075_png"/>
+      <dependency identifierref="HTML5_resources_thumb_81_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10076_png"/>
+      <dependency identifierref="HTML5_resources_res_10005_png"/>
+      <dependency identifierref="HTML5_resources_res_10006_png"/>
+      <dependency identifierref="HTML5_resources_thumb_91_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10077_png"/>
+      <dependency identifierref="HTML5_resources_thumb_94_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10078_png"/>
+      <dependency identifierref="HTML5_resources_thumb_93_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10079_png"/>
+      <dependency identifierref="HTML5_resources_thumb_92_jpg"/>
+      <dependency identifierref="HTML5_resources_res_10080_png"/>
+      <dependency identifierref="HTML5_resources_res_10035_png"/>
+      <dependency identifierref="HTML5_resources_thumb_95_jpg"/>
+      <dependency identifierref="HTML5_player_smartart_drawing_css"/>
+      <dependency identifierref="HTML5_player_smartart_drawing_component_js"/>
+      <dependency identifierref="HTML5_player_smartart_drawing_js"/>
+      <dependency identifierref="HTML5_player_smartart_icons_pencil_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_pencil-disabled_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_guide_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_pause_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_resume_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_stop_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_undo_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_redo_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_clear_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_brush-size_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_eye-close_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_eye-open_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_show-drawing-tool_svg"/>
+      <dependency identifierref="HTML5_player_smartart_icons_expand-compact_svg"/>
+      <dependency identifierref="HTML5_rlprez_js"/>
+      <dependency identifierref="HTML5_player_rlplayer_js"/>
+      <dependency identifierref="HTML5_player_rlplayer_lang_fr-FR_js"/>
+      <dependency identifierref="HTML5_player_rlplayer_css"/>
+      <dependency identifierref="HTML5_rlprez_css"/>
+      <dependency identifierref="HTML5_player_rlsco_functions_js"/>
+    </resource>
+    <resource identifier="HTML5_player_APIWrapper_js" type="webcontent" adlcp:scormType="asset" href="HTML5/player/APIWrapper.js">
+      <file href="HTML5/player/APIWrapper.js"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10007_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10007.png">
+      <file href="HTML5/resources/res_10007.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10000_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10000.png">
+      <file href="HTML5/resources/res_10000.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_79_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_79.jpg">
+      <file href="HTML5/resources/thumb_79.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10067_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10067.png">
+      <file href="HTML5/resources/res_10067.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10001_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10001.png">
+      <file href="HTML5/resources/res_10001.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10002_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10002.png">
+      <file href="HTML5/resources/res_10002.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10091_m4a" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10091.m4a">
+      <file href="HTML5/resources/res_10091.m4a"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_89_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_89.jpg">
+      <file href="HTML5/resources/thumb_89.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10068_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10068.png">
+      <file href="HTML5/resources/res_10068.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_88_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_88.jpg">
+      <file href="HTML5/resources/thumb_88.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10082_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10082.png">
+      <file href="HTML5/resources/res_10082.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10084_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10084.png">
+      <file href="HTML5/resources/res_10084.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10085_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10085.png">
+      <file href="HTML5/resources/res_10085.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10089_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10089.png">
+      <file href="HTML5/resources/res_10089.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10086_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10086.png">
+      <file href="HTML5/resources/res_10086.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10087_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10087.png">
+      <file href="HTML5/resources/res_10087.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10088_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10088.png">
+      <file href="HTML5/resources/res_10088.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_98_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_98.jpg">
+      <file href="HTML5/resources/thumb_98.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10090_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10090.png">
+      <file href="HTML5/resources/res_10090.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_106_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_106.jpg">
+      <file href="HTML5/resources/thumb_106.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10071_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10071.png">
+      <file href="HTML5/resources/res_10071.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10081_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10081.png">
+      <file href="HTML5/resources/res_10081.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10004_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10004.png">
+      <file href="HTML5/resources/res_10004.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10092_m4a" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10092.m4a">
+      <file href="HTML5/resources/res_10092.m4a"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_105_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_105.jpg">
+      <file href="HTML5/resources/thumb_105.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10094_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10094.png">
+      <file href="HTML5/resources/res_10094.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_104_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_104.jpg">
+      <file href="HTML5/resources/thumb_104.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10073_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10073.png">
+      <file href="HTML5/resources/res_10073.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10003_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10003.png">
+      <file href="HTML5/resources/res_10003.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10033_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10033.png">
+      <file href="HTML5/resources/res_10033.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_103_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_103.jpg">
+      <file href="HTML5/resources/thumb_103.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10074_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10074.png">
+      <file href="HTML5/resources/res_10074.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10063_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10063.png">
+      <file href="HTML5/resources/res_10063.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10064_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10064.png">
+      <file href="HTML5/resources/res_10064.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10066_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10066.png">
+      <file href="HTML5/resources/res_10066.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10065_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10065.png">
+      <file href="HTML5/resources/res_10065.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_96_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_96.jpg">
+      <file href="HTML5/resources/thumb_96.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10075_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10075.png">
+      <file href="HTML5/resources/res_10075.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_81_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_81.jpg">
+      <file href="HTML5/resources/thumb_81.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10076_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10076.png">
+      <file href="HTML5/resources/res_10076.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10005_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10005.png">
+      <file href="HTML5/resources/res_10005.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10006_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10006.png">
+      <file href="HTML5/resources/res_10006.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_91_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_91.jpg">
+      <file href="HTML5/resources/thumb_91.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10077_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10077.png">
+      <file href="HTML5/resources/res_10077.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_94_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_94.jpg">
+      <file href="HTML5/resources/thumb_94.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10078_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10078.png">
+      <file href="HTML5/resources/res_10078.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_93_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_93.jpg">
+      <file href="HTML5/resources/thumb_93.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10079_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10079.png">
+      <file href="HTML5/resources/res_10079.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_92_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_92.jpg">
+      <file href="HTML5/resources/thumb_92.jpg"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10080_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10080.png">
+      <file href="HTML5/resources/res_10080.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_res_10035_png" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/res_10035.png">
+      <file href="HTML5/resources/res_10035.png"/>
+    </resource>
+    <resource identifier="HTML5_resources_thumb_95_jpg" type="webcontent" adlcp:scormType="asset" href="HTML5/resources/thumb_95.jpg">
+      <file href="HTML5/resources/thumb_95.jpg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_drawing_css" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/drawing.css">
+      <file href="HTML5/player/smartart/drawing.css"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_drawing_component_js" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/drawing.component.js">
+      <file href="HTML5/player/smartart/drawing.component.js"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_drawing_js" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/drawing.js">
+      <file href="HTML5/player/smartart/drawing.js"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_pencil_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/pencil.svg">
+      <file href="HTML5/player/smartart/icons/pencil.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_pencil-disabled_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/pencil-disabled.svg">
+      <file href="HTML5/player/smartart/icons/pencil-disabled.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_guide_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/guide.svg">
+      <file href="HTML5/player/smartart/icons/guide.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_pause_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/pause.svg">
+      <file href="HTML5/player/smartart/icons/pause.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_resume_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/resume.svg">
+      <file href="HTML5/player/smartart/icons/resume.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_stop_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/stop.svg">
+      <file href="HTML5/player/smartart/icons/stop.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_undo_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/undo.svg">
+      <file href="HTML5/player/smartart/icons/undo.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_redo_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/redo.svg">
+      <file href="HTML5/player/smartart/icons/redo.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_clear_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/clear.svg">
+      <file href="HTML5/player/smartart/icons/clear.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_brush-size_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/brush-size.svg">
+      <file href="HTML5/player/smartart/icons/brush-size.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_eye-close_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/eye-close.svg">
+      <file href="HTML5/player/smartart/icons/eye-close.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_eye-open_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/eye-open.svg">
+      <file href="HTML5/player/smartart/icons/eye-open.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_show-drawing-tool_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/show-drawing-tool.svg">
+      <file href="HTML5/player/smartart/icons/show-drawing-tool.svg"/>
+    </resource>
+    <resource identifier="HTML5_player_smartart_icons_expand-compact_svg" type="webcontent" adlcp:scormType="asset" href="HTML5/player/smartart/icons/expand-compact.svg">
+      <file href="HTML5/player/smartart/icons/expand-compact.svg"/>
+    </resource>
+    <resource identifier="HTML5_rlprez_js" type="webcontent" adlcp:scormType="asset" href="HTML5/rlprez.js">
+      <file href="HTML5/rlprez.js"/>
+    </resource>
+    <resource identifier="HTML5_player_rlplayer_js" type="webcontent" adlcp:scormType="asset" href="HTML5/player/rlplayer.js">
+      <file href="HTML5/player/rlplayer.js"/>
+    </resource>
+    <resource identifier="HTML5_player_rlplayer_lang_fr-FR_js" type="webcontent" adlcp:scormType="asset" href="HTML5/player/rlplayer.lang.fr-FR.js">
+      <file href="HTML5/player/rlplayer.lang.fr-FR.js"/>
+    </resource>
+    <resource identifier="HTML5_player_rlplayer_css" type="webcontent" adlcp:scormType="asset" href="HTML5/player/rlplayer.css">
+      <file href="HTML5/player/rlplayer.css"/>
+    </resource>
+    <resource identifier="HTML5_rlprez_css" type="webcontent" adlcp:scormType="asset" href="HTML5/rlprez.css">
+      <file href="HTML5/rlprez.css"/>
+    </resource>
+    <resource identifier="HTML5_player_rlsco_functions_js" type="webcontent" adlcp:scormType="asset" href="HTML5/player/rlsco_functions.js">
+      <file href="HTML5/player/rlsco_functions.js"/>
+    </resource>
+  </resources>
+</manifest>

@@ -1,0 +1,90 @@
+{#- Gabarit commun : référencement, polices, en-tête, pied de page.
+    Variables de page : titre, description, image, interieure (false sur l'accueil), type, scripts -#}
+{%- set pageTitle = site.nom if titre == site.nom else (titre + " · " + site.nom) -%}
+{%- set desc = description or site.description -%}
+{%- set canonical = page.url | absUrl(site.url) -%}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ desc }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="{{ type or 'website' }}">
+  <meta property="og:site_name" content="{{ site.nom }}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ desc }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ (image or '/images/hero.jpg') | absUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "ProfessionalService", "name": site.nom, "url": site.url, "email": site.email, "description": site.description, "areaServed": "FR", "sameAs": [site.linkedin, site.malt]} | json | safe }}</script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="halo" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="/" class="wordmark" aria-label="Le Support OF, accueil">Le Support <span class="of">OF</span></a>
+      <nav class="nav-links" id="menu" aria-label="Menu principal">
+        {%- for m in site.menu %}
+        <a href="{{ m.href }}"{% if m.href | actif(page.url) %} aria-current="page"{% endif %}>{{ m.label }}</a>
+        {%- endfor %}
+      </nav>
+      <div class="nav-right">
+        <a href="/contact/" class="btn btn-primary">Réserver {{ site.rdvDuree }}</a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">{% icon "menu" %}</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu"{% if interieure != false %} class="inner"{% endif %}>
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a href="/" class="wordmark">Le Support <span class="of">OF</span></a>
+          <p>Conception e-learning et conseil pour les organismes de formation et les entreprises.</p>
+        </div>
+        <div>
+          <h2>Le site</h2>
+          <ul>
+            <li><a href="/offres/">Offres</a></li>
+            <li><a href="/realisations/">Réalisations</a></li>
+            <li><a href="/a-propos/">À propos</a></li>
+            <li><a href="/blog/">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li>{{ site.email }}</li>
+            <li><a href="{{ site.rdv }}" target="_blank" rel="noopener">Réserver {{ site.rdvDuree }}</a></li>
+            <li><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="{{ site.malt }}" target="_blank" rel="noopener">Malt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© {{ site.annee }} {{ site.nom }} · SIRET {{ site.siret }}</span>
+        <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/menu.js" defer></script>
+  {%- for s in scripts %}
+  <script src="/assets/js/{{ s }}.js" defer></script>
+  {%- endfor %}
+</body>
+</html>

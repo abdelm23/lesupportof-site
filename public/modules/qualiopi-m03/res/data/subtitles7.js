@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:03.731\nLe quatrième critère porte sur les moyens. L\'indicateur 17 vérifie\n\n00:04.231 --> 00:07.531\nque les moyens humains, techniques et les locaux sont adaptés, et l\'indicateur 18\n\n00:08.031 --> 00:11.571\nque les intervenants sont coordonnés. L\'indicateur 19 est celui qui change\n\n00:12.071 --> 00:15.371\nle plus pour la formation à distance, depuis le 1er novembre 2026.\n\n00:16.151 --> 00:19.251\nIl ne suffit plus de donner accès aux ressources, il faut vérifier que les\n\n00:19.751 --> 00:22.971\napprenants suivent réellement les modules à distance, grâce aux traces de la plateforme,\n\n00:23.171 --> 00:26.977\naux relances et aux évaluations intermédiaires. Au-delà de 8 intervenants sur\n\n00:27.477 --> 00:29.837\nune même formation, un référent pédagogique doit les coordonner.\n\n00:30.597 --> 00:34.897\nL\'indicateur 20, propre au CFA, renforce le pilotage avec une supervision\n\n00:35.397 --> 00:39.177\nrenforcée quand moins de la moitié des heures est assurée par des permanents. Jugez maintenant\n\n00:39.677 --> 00:40.657\nsi les preuves présentées suffisent.\n\n"
+		};
+	window["st_{63920942-A057-4502-9A2A-F08A5EE92C0F}"]?.("sndAsset7", subtitles);
+})();

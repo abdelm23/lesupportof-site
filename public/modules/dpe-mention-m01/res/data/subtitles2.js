@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:04.151\nLa certification avec mention permet notamment de réaliser quatre types\n\n00:04.651 --> 00:07.851\nde missions. D\'abord, le DPE d\'un immeuble collectif d\'habitation.\n\n00:08.331 --> 00:11.631\nLe diagnostic porte alors sur l\'ensemble du bâtiment. Ensuite,\n\n00:11.991 --> 00:15.991\nles DPE des appartements générés à partir des données du bâtiment collectif en\n\n00:16.491 --> 00:20.178\nrespectant les conditions prévues par la méthode. Troisième mission, le DPE d\'un\n\n00:20.678 --> 00:24.298\nbâtiment à usage principal autre que l\'habitation, par exemple un immeuble de\n\n00:24.798 --> 00:28.058\nbureau ou un bâtiment commercial lorsqu\'il entre dans le champ du DPE.\n\n00:28.538 --> 00:32.038\nEnfin, le DPE de un lot non résidentiel situé dans un tel bâtiment.\n\n00:32.618 --> 00:36.538\nAttention à bien distinguer, le DPE individuel d\'un appartement et celui\n\n00:37.038 --> 00:41.058\nd\'un local non résidentiel situé dans un bâtiment à usage principal d\'habitation peuvent\n\n00:41.558 --> 00:42.958\nrelever de la certification sans mention.\n\n"
+		};
+	window["st_{16BE0354-F5BE-4CD8-8943-EB29352072F8}"]?.("sndAsset2", subtitles);
+})();

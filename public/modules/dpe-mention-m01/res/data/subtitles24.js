@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:04.091\nPrenons un immeuble de 24 logements. Il comprend des T1, des T2\n\n00:04.591 --> 00:08.611\net des T3, un seul type de plancher bas, surcave, des étages intermédiaires\n\n00:09.111 --> 00:12.291\net deux types de planchers hauts, sous comble et sous toiture terrasse.\n\n00:12.651 --> 00:15.684\nUn échantillon envisageable compte 4 appartements. A,\n\n00:15.944 --> 00:19.924\nun T1 au rez-de-chaussée, représente la typologie T1 et le plancher sur\n\n00:20.424 --> 00:23.764\ncave. B, un T2 en étage intermédiaire, représente la typologie\n\n00:24.264 --> 00:27.184\nT2 et un niveau intermédiaire. C, un T3 sous-comble,\n\n00:27.544 --> 00:30.664\nreprésente la typologie T3 et le plancher au sous-comble.\n\n00:31.098 --> 00:34.658\nD, un T2 sous toiture terrasse, représente le second type de\n\n00:35.158 --> 00:38.938\nplancher haut. Avant de valider cet échantillon, vérifiez qu\'il permet aussi de\n\n00:39.438 --> 00:42.958\nrelever les formats de fenêtres et de caractériser les équipements. Quatre logements\n\n00:43.458 --> 00:47.038\nconviennent ici, mais ce n\'est pas un minimum applicable à tous les immeubles.\n\n"
+		};
+	window["st_{16BE0354-F5BE-4CD8-8943-EB29352072F8}"]?.("sndAsset24", subtitles);
+})();

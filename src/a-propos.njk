@@ -1,0 +1,51 @@
+---
+layout: base.njk
+titre: À propos
+description: "Des formations e-learning exactes, conformes et suivies jusqu'au bout, pour les contenus techniques et réglementaires."
+permalink: /a-propos/
+# Chemin de la photo (ex. /images/abdel.jpg) quand elle sera fournie. Vide : emplacement provisoire.
+photo: ""
+valeurs:
+  - [shield, "Conformité", "Sources réglementaires et techniques citées, durées respectées, pièces Qualiopi livrées avec la formation."]
+  - [target, "Précision", "Toute l'information métier est conservée. Une norme se découpe en objectifs, elle ne se résume pas."]
+  - [chain, "Maîtrise de la chaîne", "Ingénierie, storyboard, production, intégration LMS : rien ne se perd entre deux prestataires."]
+  - [check, "Validation à chaque étape", "Vous validez le cadrage, l'architecture et le storyboard avant la production. Pas de surprise à la livraison."]
+---
+<section class="block" style="padding-top:64px">
+  <div class="wrap who-grid">
+    <div class="photo-wrap">
+      <div class="photo{% if photo %} has-img{% endif %}">
+        {% if photo %}<img src="{{ photo }}" alt="Abdel, concepteur pédagogique e-learning">{% else %}<div>{% icon "user" %}Photo à venir</div>{% endif %}
+      </div>
+      <div class="float glass f1"><b class="tnum">36</b><span>formations conçues<br>et produites</span></div>
+      <div class="float glass f2"><b class="tnum">7</b><span>organismes<br>et entreprises</span></div>
+      <div class="float glass f3"><b class="tnum">6</b><span>secteurs<br>d'intervention</span></div>
+      <div class="float glass f4"><b class="tnum">5/5</b><span>{% stars %}sur Malt</span></div>
+    </div>
+    <div class="who-text">
+      <div class="eyebrow">À propos</div>
+      <h1>Des formations exactes, conformes, et suivies jusqu'au bout</h1>
+      <p>Je conçois des formations e-learning pour les organismes de formation et les entreprises. <strong>Mon terrain : les contenus techniques et réglementaires</strong>, là où une approximation se voit tout de suite.</p>
+      <p>Je pars de votre contenu métier, sans le simplifier au point de perdre la précision. Chaque notion renvoie à sa source. Chaque formation respecte les durées et les exigences qui s'imposent à vous.</p>
+      <p>Et je tiens toute la chaîne, de l'ingénierie pédagogique jusqu'au paramétrage de votre LMS. Vous avez un seul interlocuteur, qui répond de l'ensemble.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap guide">
+    <div>
+      <div class="sec-head" style="margin-bottom:26px"><div class="eyebrow">Posture</div><h2>Ce qui guide chaque formation</h2></div>
+      <ul class="guide-list">
+        {%- for v in valeurs %}
+        <li><span class="ico-sq">{% icon v[0] %}</span><div><h3>{{ v[1] }}</h3><p>{{ v[2] }}</p></div></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="guide-pic"><img src="/images/cas-koray.jpg" alt="Professionnel au travail sur un ordinateur portable" loading="lazy"></div>
+  </div>
+</section>
+
+{% set cta = { titre: "En savoir plus ?", texte: "Le plus simple, c'est d'ouvrir un module. Ou de m'appeler 30 minutes.",
+  secondaire: { href: "/realisations/", label: "Ouvrir les modules" } } %}
+{% include "cta.njk" %}

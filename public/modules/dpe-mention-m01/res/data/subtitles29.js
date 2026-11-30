@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:04.411\nLes visites servent aussi à vérifier les déclarations. Comparer les informations communiquées\n\n00:04.911 --> 00:07.451\npar le propriétaire ou le syndic avec les logements visités.\n\n00:07.971 --> 00:11.091\nUtiliser seulement les données qui correspondent aux caractéristiques\n\n00:11.591 --> 00:14.951\neffectivement constatées. En cas d\'inexactitude, corriger les\n\n00:15.451 --> 00:19.071\ninformations concernées et visiter deux autres logements de même typologie\n\n00:19.571 --> 00:22.531\npour vérifier la représentativité de l\'échantillon. Cas particulier,\n\n00:23.071 --> 00:26.931\nun propriétaire unique peut attester que les logements disposent de systèmes et\n\n00:27.431 --> 00:31.011\nde menuiseries similaires. La puissance des équipements n\'entre pas dans ce critère\n\n00:31.511 --> 00:35.251\net cette déclaration ne dispense pas des vérifications. Ne confondez pas!\n\n00:35.751 --> 00:39.911\nLa gestion homogène est une condition de certaines procédures, pas une condition générale du\n\n00:40.411 --> 00:40.851\nDPE collectif.\n\n"
+		};
+	window["st_{16BE0354-F5BE-4CD8-8943-EB29352072F8}"]?.("sndAsset29", subtitles);
+})();

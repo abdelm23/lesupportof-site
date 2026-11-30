@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprendre les méthodes 1 et 2 — Eau chaude sanitaire</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Écrit par _outils/m01_schemas.py (modifier le script, pas ce fichier). Objet web 410 × 428 pt, gabarit 460 × 480. -->
+<style>
+:root{--navy:#004369;--vert:#65A301;--vert7:#4E7E01;--vertbg:#F3F9E7;--vert1:#DFEFC4;--orange:#FF751F;--or7:#B84A08;--orbg:#FFF3EA;
+--bleu:#2F8FD0;--bleubg:#EAF4FB;--ink:#2C566F;--muted:#5F7484;--line:#E2E9DC;--violet:#8A5BB5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Poppins,'Segoe UI',Arial,sans-serif;color:var(--navy)}
+.stage{position:absolute;left:0;top:0;width:460px;height:480px;transform-origin:0 0}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h1{font-family:'League Spartan',sans-serif;font-weight:800;font-size:19px;line-height:1.1;text-align:center}
+.cons{font-size:12.5px;color:var(--muted);text-align:center;margin-top:3px}
+.cons b{color:var(--navy)}
+.bandeau{background:var(--navy);color:#fff;border-radius:10px;padding:7px 12px;text-align:center;font-weight:700;font-size:13px;line-height:1.3}
+.sous-bandeau{margin-top:5px;background:#EEF2F4;border-radius:8px;padding:4px 10px;text-align:center;white-space:nowrap;font-size:11px;font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stage{padding:6px 8px 0}
+.usage{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 0;width:max-content;padding:4px 16px;border-radius:999px;background:var(--bg);color:var(--c);font-family:'League Spartan',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.5px}
+.usage span{color:var(--navy)}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:7px 0 4px}
+.ch{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;text-align:left;transition:.2s}
+.ch b{font-family:'League Spartan',sans-serif;font-weight:800;font-size:15px}
+.ch span{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.2}
+.ch:hover{border-color:#2F8FD0}
+.ch.on{background:#EAF4FB;border-color:#2F8FD0}
+.ch.on b{color:#2F8FD0}
+.ch.on span{color:var(--navy)}
+.ch.vu:not(.on){border-color:#C9D0D5}
+.vue{display:none;background:#EAF4FB;border-radius:12px;padding:4px 10px 8px;margin-bottom:7px}
+.vue.on{display:block;animation:vue .4s ease both}
+@keyframes vue{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sc{display:block;margin:0 auto}
+.sc .t{font-family:Poppins,sans-serif;font-size:11px;font-weight:600;fill:#004369}
+.sref{font-family:Poppins,sans-serif;font-size:12px;font-weight:700;fill:#004369}
+.cap{font-size:12.5px;line-height:1.35;text-align:center;color:var(--ink);min-height:34px}
+.cap b{color:var(--navy)}
+.cap .petit{font-size:11px;color:var(--muted)}
+.fl{stroke-dasharray:14 86;animation:fl 1.8s linear infinite}
+.fl.d1{animation-delay:-.6s}.fl.d2{animation-delay:-1.2s}
+@keyframes fl{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.goutte{transform-box:fill-box;transform-origin:50% 0;animation:goutte 2.4s ease-in-out infinite}
+.goutte.g1{animation-delay:-.8s}.goutte.g2{animation-delay:-1.6s}
+@keyframes goutte{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.vap{animation:vap 2.2s ease-out infinite;opacity:0}
+.vap.v1{animation-delay:-.7s}.vap.v2{animation-delay:-1.4s}
+@keyframes vap{0%{transform:translateY(6px);opacity:0}30%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+.aiguille{transform-box:view-box;transform-origin:68px 84px;animation:ai 3s ease-in-out infinite alternate}
+@keyframes ai{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+.aiguille2{transform-origin:340px 118px;animation:ai2 3.2s ease-in-out infinite alternate}
+@keyframes ai2{from{transform:rotate(-70deg)}to{transform:rotate(40deg)}}
+.arc{stroke-dasharray:100;animation:arc 3.2s ease-in-out infinite alternate}
+@keyframes arc{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
+.pointille{animation:poin 1.2s linear infinite}
+@keyframes poin{to{stroke-dashoffset:-24}}
+.etiq{animation:etiq 2s ease-in-out infinite}
+@keyframes etiq{50%{opacity:.55}}
+
+</style></head><body><div class="stage" id="stage">
+<h1>Comprendre les méthodes 1 et 2</h1>
+<div class="usage" style="--c:#2F8FD0;--bg:#EAF4FB"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 7h9v3h4a3 3 0 0 1 3 3v1h-3v-1h-4v1H8v-4H3z" fill="currentColor"/><path d="M17 17c-1.3 1.8-2 2.8-2 3.6a2 2 0 0 0 4 0c0-.8-.7-1.8-2-3.6z" fill="currentColor"/></svg><span>Eau chaude sanitaire</span></div>
+<p class="cons"><b>Cliquez sur chaque méthode</b> pour voir sa règle de calcul.</p>
+<div class="choix" role="tablist"><button class="ch on" data-m="1" role="tab"><b>Méthode 1</b><span>Selon les besoins d’ECS</span></button><button class="ch" data-m="2" role="tab"><b>Méthode 2</b><span>Un calcul par appartement</span></button></div>
+<div class="vue on" data-v="1"><svg viewBox="0 0 420 200" width="420" height="200" class="sc" role="img" aria-label="Répartition au prorata des besoins d’ECS"><rect x="40" y="46" width="56" height="112" rx="22" fill="#F2F5F7" stroke="#9AA5AD" stroke-width="2"/><rect x="46" y="54" width="10" height="96" rx="5" fill="#fff" opacity=".7"/><circle cx="68" cy="84" r="11" fill="#fff" stroke="#004369" stroke-width="2"/><path d="M68 84l5-5" stroke="#E5531A" stroke-width="2" stroke-linecap="round" class="aiguille"/><rect x="48" y="158" width="8" height="10" fill="#4E5A63"/><rect x="80" y="158" width="8" height="10" fill="#4E5A63"/><text x="68" y="186" text-anchor="middle" class="t">Production collective</text><path d="M124 82 C170 82 190 43 232 43" fill="none" stroke="#2F8FD0" stroke-width="2.5" stroke-linecap="round" opacity=".3"/><path d="M124 82 C170 82 190 43 232 43" fill="none" stroke="#2F8FD0" stroke-width="2.5" stroke-linecap="round" pathLength="100" class="fl d0"/><path d="M240 43l-9 -6v12z" fill="#2F8FD0"/><rect x="262" y="30" width="34" height="26" fill="#F4E3C8" stroke="#004369" stroke-width="1.3"/><rect x="259" y="25" width="40" height="5" fill="#004369"/><rect x="269.5" y="36" width="8" height="9" fill="#5DA6DA"/><rect x="280.5" y="36" width="8" height="9" fill="#5DA6DA"/><g transform="translate(314 45) scale(0.8)"><path d="M0 -12c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#2F8FD0" class="goutte g0"/></g><path d="M124 100 C170 100 190 97 232 97" fill="none" stroke="#2F8FD0" stroke-width="4.5" stroke-linecap="round" opacity=".3"/><path d="M124 100 C170 100 190 97 232 97" fill="none" stroke="#2F8FD0" stroke-width="4.5" stroke-linecap="round" pathLength="100" class="fl d1"/><path d="M240 97l-9 -6v12z" fill="#2F8FD0"/><rect x="252" y="80" width="52" height="34" fill="#F4E3C8" stroke="#004369" stroke-width="1.3"/><rect x="249" y="75" width="58" height="5" fill="#004369"/><rect x="260.667" y="86" width="8" height="9" fill="#5DA6DA"/><rect x="274" y="86" width="8" height="9" fill="#5DA6DA"/><rect x="287.333" y="86" width="8" height="9" fill="#5DA6DA"/><g transform="translate(322 99) scale(1.15)"><path d="M0 -12c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#2F8FD0" class="goutte g1"/></g><path d="M124 118 C170 118 190 154 232 154" fill="none" stroke="#2F8FD0" stroke-width="7" stroke-linecap="round" opacity=".3"/><path d="M124 118 C170 118 190 154 232 154" fill="none" stroke="#2F8FD0" stroke-width="7" stroke-linecap="round" pathLength="100" class="fl d2"/><path d="M240 154l-9 -6v12z" fill="#2F8FD0"/><rect x="242" y="134" width="74" height="40" fill="#F4E3C8" stroke="#004369" stroke-width="1.3"/><rect x="239" y="129" width="80" height="5" fill="#004369"/><rect x="254.333" y="140" width="8" height="9" fill="#5DA6DA"/><rect x="275" y="140" width="8" height="9" fill="#5DA6DA"/><rect x="295.667" y="140" width="8" height="9" fill="#5DA6DA"/><rect x="254.333" y="155" width="8" height="9" fill="#5DA6DA"/><rect x="275" y="155" width="8" height="9" fill="#5DA6DA"/><rect x="295.667" y="155" width="8" height="9" fill="#5DA6DA"/><g transform="translate(334 156) scale(1.5)"><path d="M0 -12c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#2F8FD0" class="goutte g2"/></g></svg><p class="cap">La consommation d’ECS de l’immeuble est répartie <b>au prorata des besoins d’eau chaude</b>.</p></div>
+<div class="vue" data-v="2"><svg viewBox="0 0 420 200" width="420" height="200" class="sc" role="img" aria-label="Calcul par appartement, logement non visité"><rect x="8" y="34" width="128" height="122" rx="12" fill="#fff" stroke="#C9D0D5" stroke-width="2"/><rect x="20" y="64" width="56" height="80" fill="#F4E3C8" stroke="#004369" stroke-width="1.3"/><rect x="17" y="59" width="62" height="5" fill="#004369"/><rect x="33" y="70" width="8" height="9" fill="#5DA6DA"/><rect x="55" y="70" width="8" height="9" fill="#5DA6DA"/><rect x="33" y="85" width="8" height="9" fill="#5DA6DA"/><rect x="55" y="85" width="8" height="9" fill="#5DA6DA"/><rect x="33" y="100" width="8" height="9" fill="#5DA6DA"/><rect x="55" y="100" width="8" height="9" fill="#5DA6DA"/><rect x="33" y="115" width="8" height="9" fill="#5DA6DA"/><rect x="55" y="115" width="8" height="9" fill="#5DA6DA"/><rect x="90" y="62" width="34" height="62" rx="8" fill="#F2F5F7" stroke="#9AA5AD" stroke-width="2"/><rect x="96" y="124" width="5" height="16" fill="#4E5A63"/><rect x="113" y="124" width="5" height="16" fill="#4E5A63"/><path d="M107 82c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#2F8FD0" class="goutte g0"/><text x="72" y="174" text-anchor="middle" class="t">Visité</text><rect x="146" y="34" width="128" height="122" rx="12" fill="#fff" stroke="#C9D0D5" stroke-width="2"/><rect x="158" y="64" width="56" height="80" fill="#F4E3C8" stroke="#004369" stroke-width="1.3"/><rect x="155" y="59" width="62" height="5" fill="#004369"/><rect x="171" y="70" width="8" height="9" fill="#5DA6DA"/><rect x="193" y="70" width="8" height="9" fill="#5DA6DA"/><rect x="171" y="85" width="8" height="9" fill="#5DA6DA"/><rect x="193" y="85" width="8" height="9" fill="#5DA6DA"/><rect x="171" y="100" width="8" height="9" fill="#5DA6DA"/><rect x="193" y="100" width="8" height="9" fill="#5DA6DA"/><rect x="171" y="115" width="8" height="9" fill="#5DA6DA"/><rect x="193" y="115" width="8" height="9" fill="#5DA6DA"/><rect x="228" y="62" width="34" height="62" rx="8" fill="#F2F5F7" stroke="#9AA5AD" stroke-width="2"/><rect x="234" y="124" width="5" height="16" fill="#4E5A63"/><rect x="251" y="124" width="5" height="16" fill="#4E5A63"/><path d="M245 82c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#2F8FD0" class="goutte g1"/><text x="210" y="174" text-anchor="middle" class="t">Visité</text><rect x="284" y="34" width="128" height="122" rx="12" fill="#F7F8F9" stroke="#9AA5AD" stroke-width="2" stroke-dasharray="7 5" class="pointille"/><rect x="296" y="64" width="56" height="80" fill="#E6E9EB" stroke="#9AA5AD" stroke-width="1.3"/><rect x="293" y="59" width="62" height="5" fill="#9AA5AD"/><rect x="309" y="70" width="8" height="9" fill="#C9D0D5"/><rect x="331" y="70" width="8" height="9" fill="#C9D0D5"/><rect x="309" y="85" width="8" height="9" fill="#C9D0D5"/><rect x="331" y="85" width="8" height="9" fill="#C9D0D5"/><rect x="309" y="100" width="8" height="9" fill="#C9D0D5"/><rect x="331" y="100" width="8" height="9" fill="#C9D0D5"/><rect x="309" y="115" width="8" height="9" fill="#C9D0D5"/><rect x="331" y="115" width="8" height="9" fill="#C9D0D5"/><rect x="366" y="62" width="34" height="62" rx="8" fill="#F2F5F7" stroke="#9AA5AD" stroke-width="2"/><rect x="372" y="124" width="5" height="16" fill="#4E5A63"/><rect x="389" y="124" width="5" height="16" fill="#4E5A63"/><path d="M383 82c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#9AA5AD" class="goutte g2"/><text x="348" y="174" text-anchor="middle" class="t">Non visité</text><g class="etiq"><rect x="252" y="4" width="162" height="26" rx="13" fill="#FFF3EA" stroke="#FF751F" stroke-width="1.5"/><text x="333" y="21" text-anchor="middle" class="t" style="fill:#B84A08;font-size:10.5px">système le moins performant</text></g></svg><p class="cap">Pour les logements non visités : retenir le <b>système le moins performant observé</b> dans l’échantillon.<br><span class="petit">Dans le respect des conditions de génération.</span></p></div>
+<div class="bandeau">Chauffage et ECS : le choix de la méthode se fait séparément.</div>
+<div class="sous-bandeau">Consommations conventionnelles du DPE ≠ factures réelles des occupants</div>
+</div>
+<script>
+(function(){var s=document.getElementById('stage');function f(){var k=Math.min(innerWidth/460,innerHeight/480);s.style.transform='scale('+k+')';s.style.left=((innerWidth-460*k)/2)+'px';s.style.top=((innerHeight-480*k)/2)+'px';}addEventListener('resize',f);f();})();
+
+(function(){var b=document.querySelectorAll('.ch'),v=document.querySelectorAll('.vue');
+b.forEach(function(x){x.addEventListener('click',function(){var m=x.getAttribute('data-m');
+ b.forEach(function(y){var on=y===x;y.classList.toggle('on',on);if(on)y.classList.add('vu');y.setAttribute('aria-selected',on);});
+ v.forEach(function(w){w.classList.toggle('on',w.getAttribute('data-v')===m);});});});b[0].classList.add('vu');})();
+
+</script></body></html>

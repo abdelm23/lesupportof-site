@@ -1,0 +1,236 @@
+---
+layout: base.njk
+titre: Le Support OF
+interieure: false
+permalink: /
+clients:
+  - { nom: "AA Elite Airport", src: "/images/clients/aa-elite-airport.png", forme: sq }
+  - { nom: "Le Centre F", src: "/images/clients/le-centre-f.png", forme: sq }
+  - { nom: "Proxiane", src: "/images/clients/proxiane.png", forme: wide }
+  - { nom: "Néo Chef.fe", src: "/images/clients/neo-chef.png", forme: sq }
+  - { nom: "Koray", src: "/images/clients/koray.png", forme: wide }
+  - { nom: "Finances au top", src: "/images/clients/finances-au-top.png", forme: sq }
+auteurs:
+  - ["iSpring Suite", ispring]
+  - ["Storyline 360", storyline]
+  - ["ActivePresenter", activepresenter]
+  - ["Canva", canva]
+  - ["PowerPoint", powerpoint]
+  - ["ScormStack", scormstack]
+  - ["Rise 360", rise]
+ia:
+  - ["Claude", "Rédaction, scénarisation et structuration", claude]
+  - ["ElevenLabs", "Voix off de synthèse", elevenlabs]
+  - ["Magnific", "Illustrations et visuels", magnific]
+cas:
+  - img: /images/cas-centre-f.jpg
+    alt: "Façades d'immeubles parisiens"
+    client: "Organisme de formation · Diagnostic immobilier"
+    titre: "Rendre vendable en ligne un catalogue de formations réglementées"
+    defi: "Un catalogue en présentiel à passer en distanciel, sans toucher aux durées imposées par les arrêtés."
+    solution: "Chaque formation découpée par objectif, avec des TP sur cas réels. Le stagiaire remplit un rapport, pas un questionnaire."
+    kpis: [["20", "formations digitalisées"], ["14 mois", "de mission reconduite"]]
+  - img: /images/cas-aa-elite.jpg
+    alt: "Terminal d'aéroport"
+    client: "Entreprise · Services aéroportuaires"
+    titre: "Former vos agents internes en conformité aéroportuaire"
+    defi: "Des documents que personne ne lisait, et aucune trace de qui les avait lus."
+    solution: "Chaque politique devient un parcours avec des mises en situation tirées du terrain, et un quiz qui prouve le suivi."
+    kpis: [["8", "formations internes"], ["FR / EN", "sur un module"]]
+  - img: /images/cas-koray.jpg
+    alt: "Professionnel utilisant un assistant IA sur ordinateur"
+    client: "Entreprise · Services numériques"
+    titre: "Former sur l'IA"
+    defi: "Un support dense sur l'IA générative, impossible à suivre seul, sur des outils qui changent sans arrêt."
+    solution: "Des séquences indépendantes, construites autour du geste. Chacune se remplace seule quand l'outil évolue."
+    kpis: [["1 mois", "du support aux modules livrés"], ["Modulaire", "chaque séquence se remplace"]]
+etapes:
+  - ["Cadrage", "Objectifs, public visé, volume, contraintes de votre plateforme.", "Vous validez"]
+  - ["Architecture pédagogique", "Découpage en objectifs, séquences, modalités d'évaluation.", "Vous validez"]
+  - ["Storyboard", "Écran par écran : contenu, interaction, média, voix off.", "Vous validez"]
+  - ["Production", "Design sur votre charte, activités, médias, voix off, export SCORM.", "Vos relectures"]
+  - ["Mise en ligne", "Intégration LMS, paramétrage, tests multi-navigateurs.", "Formation livrée"]
+---
+<section class="hero" aria-labelledby="hero-titre">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="kicker-dark"><i></i>Conception e-learning et conseil, pour les OF et les entreprises</span>
+      <h1 id="hero-titre">Vos formations méritent mieux qu'un <em>PowerPoint en ligne.</em></h1>
+      <p class="lead">Des modules e-learning interactifs, de votre programme jusqu'à votre LMS. À votre nom, et suivis jusqu'au bout par vos stagiaires.</p>
+      <div class="actions">
+        <a href="/contact/" class="btn btn-primary">Réserver {{ site.rdvDuree }} {% icon "arrow" %}</a>
+        <a href="/realisations/" class="btn btn-outline">Tester un module</a>
+      </div>
+      <div class="trust-line">{% stars %}<span><b>5,0 sur Malt</b> · qualité, délai, communication</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-block:44px 8px" aria-labelledby="logos-titre">
+  <div class="wrap">
+    <h2 class="logos-h" id="logos-titre">Ils m'ont fait confiance</h2>
+    <div class="logos">
+      {%- for c in clients %}
+      <img class="{{ c.forme }}" src="{{ c.src }}" alt="{{ c.nom }}" loading="lazy">
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap scene">
+    <div class="scene-text">
+      <div class="eyebrow">Pourquoi me choisir</div>
+      <p style="margin-top:16px">Vous avez l'expertise métier. Un programme, des supports, des années de terrain.</p>
+      <p>Et une plateforme qui attend des modules en ligne.</p>
+      <p>Généralement, c'est là que ça coince. Un prestataire livre un storyboard. Un autre produit. Un troisième intègre. Et la formation n'est toujours pas en ligne.</p>
+      <p class="big">De la conception <span>jusqu'à votre LMS.</span></p>
+    </div>
+    <div class="forces">
+      <div class="force glass">
+        <small>Première force</small>
+        <h3>Plus qu'un module e-learning</h3>
+        <p>De l'ingénierie pédagogique jusqu'au paramétrage de votre LMS, vous avez un seul interlocuteur.</p>
+        <ul class="chain"><li>Ingénierie pédagogique</li><li>Storyboard</li><li>Production SCORM</li><li>Intégration LMS</li></ul>
+      </div>
+      <div class="force glass">
+        <small>Deuxième force</small>
+        <h3>Les sujets techniques que les autres ne prennent pas</h3>
+        <p>Diagnostic immobilier réglementé, cybersécurité, code de conduite, maîtrise du risque. Des contenus denses et normés, où une approximation se voit tout de suite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Mes services</div>
+      <h2>Deux façons de travailler ensemble</h2>
+      <p>Je produis vos formations de A à Z. Ou je vous aide à les concevoir, à les mettre en ligne et à produire plus vite avec l'IA.</p>
+    </div>
+    <div class="branches">
+      <div class="branch main">
+        <span class="tag tag-c"><i></i>Conception digital learning</span>
+        <h3>Conception pédagogique e-learning de A à Z</h3>
+        <p>Du programme à la formation prête à déposer sur votre LMS, à votre nom.</p>
+        <ul>
+          <li><span class="ico-sq">{% icon "doc" %}</span><div><b>Scénario et storyboard validés par vous</b><span>Rien n'est produit sans votre accord sur le fond.</span></div></li>
+          <li><span class="ico-sq">{% icon "play" %}</span><div><b>Interactions, voix off, quiz</b><span>Quatre formats, selon votre budget et votre besoin.</span></div></li>
+          <li><span class="ico-sq">{% icon "shield" %}</span><div><b>Les pièces pour votre audit Qualiopi</b><span>Évaluation finale, attestation, questionnaire de satisfaction.</span></div></li>
+        </ul>
+        <a href="/offres/" class="btn btn-primary">Voir la conception</a>
+      </div>
+      <div class="branch glass">
+        <span class="tag tag-k"><i></i>Conseil</span>
+        <h3>Un accompagnement sur mesure</h3>
+        <p>Quand vous produisez en interne, ou quand le blocage n'est pas dans le contenu.</p>
+        <ul>
+          <li><span class="ico-sq">{% icon "map" %}</span><div><b>Ingénierie de parcours</b><span>Objectifs, séquences, modalités d'évaluation.</span></div></li>
+          <li><span class="ico-sq">{% icon "lms" %}</span><div><b>LMS et mise en ligne</b><span>Choix, paramétrage, intégration, suivi des apprenants.</span></div></li>
+          <li><span class="ico-sq">{% icon "spark" %}</span><div><b>IA pour les organismes de formation</b><span>Concevoir et produire plus vite, sans perdre la qualité.</span></div></li>
+        </ul>
+        <a href="/offres/#conseil" class="btn btn-ghost">Voir le conseil</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight" id="outils">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Boîte à outils</div>
+      <h2>Mes outils de production</h2>
+      <p>Je produis dans l'outil auteur de votre choix. L'IA m'aide sur la rédaction, la voix off et les visuels, jamais à la place de la relecture.</p>
+    </div>
+    <div class="tools">
+      <div class="toolbox glass">
+        <h3>Outils auteurs et de conception</h3>
+        <ul class="tgrid">
+          {%- for t in auteurs %}
+          <li class="tool"><img src="/images/outils/{{ t[1] }}.png" alt="" width="58" height="58" loading="lazy">{{ t[0] }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="toolbox glass">
+        <h3>Génération des médias et contenus</h3>
+        <ul class="ai">
+          {%- for t in ia %}
+          <li class="tool"><img src="/images/outils/{{ t[2] }}.png" alt="" width="50" height="50" loading="lazy"><div>{{ t[0] }}<span>{{ t[1] }}</span></div></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="eyebrow">Avis clients</div>
+        <h2 style="margin-bottom:0">Ce que disent mes clients</h2>
+      </div>
+      <div class="score">
+        <div class="big tnum">5,0</div>
+        <div>{% stars %}<small>Moyenne des avis Malt</small></div>
+        <div class="subscores tnum"><div><b>5,0</b><span>Qualité</span></div><div><b>5,0</b><span>Délai</span></div><div><b>5,0</b><span>Communication</span></div></div>
+      </div>
+    </div>
+    <div class="reviews">
+      <figure class="review glass">
+        {% stars %}
+        <blockquote>« Abdel fait preuve d'un grand sérieux et d'un vrai professionnalisme. Il a une excellente capacité à cerner rapidement les besoins, à poser les bonnes questions et à proposer des solutions pertinentes sans perte de temps. Son approche est à la fois efficace, structurée et à l'écoute. Un interlocuteur fiable, réactif et orienté résultats. »</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">EE</span><div><b>Erkan Esen</b><span>Dirigeant, Le Centre F</span></div></figcaption>
+      </figure>
+      <figure class="review glass">
+        {% stars %}
+        <blockquote>« Son expertise en ingénierie pédagogique et sa capacité à structurer des contenus clairs, interactifs et orientés résultats constituent un réel atout pour la qualité de nos dispositifs. Il respecte les délais et apporte des livrables structurés, clairs et directement opérationnels. Nous le recommandons fortement. »</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">A</span><div><b>Aida</b><span>Responsable RH, AA Elite Airport</span></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Études de cas</div>
+      <h2>Ce que ça donne sur le terrain</h2>
+    </div>
+    <div class="cases">
+      {%- for c in cas %}
+      <article class="case glass">
+        <div class="pic"><img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy"></div>
+        <div class="head"><div class="client">{{ c.client }}</div><h3>{{ c.titre }}</h3></div>
+        <div class="body">
+          <div><div class="lbl">Défi</div><p>{{ c.defi }}</p></div>
+          <div><div class="lbl">Solution</div><p>{{ c.solution }}</p></div>
+          <div class="kpis">{% for k in c.kpis %}<div><b class="tnum">{{ k[0] }}</b><span>{{ k[1] }}</span></div>{% endfor %}</div>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="actions" style="justify-content:center"><a href="/realisations/" class="btn btn-ghost">Ouvrir les modules</a></div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Comment ça marche</div>
+      <h2>Cinq étapes. Vous validez à chacune.</h2>
+    </div>
+    <ol class="tl glass">
+      {%- for e in etapes %}
+      <li><span class="dot">{{ loop.index }}</span><h3>{{ e[0] }}</h3><p>{{ e[1] }}</p><span class="you">{{ e[2] }}</span></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{% set cta = { eyebrow: "Un projet de formation en tête ?", titre: "Parlons-en 30 minutes",
+  texte: "Vous me présentez la formation, nous choisissons ensemble le format et la durée. Vous recevez votre devis sous 48 heures.",
+  secondaire: { href: "/realisations/", label: "Voir les modules d'abord" },
+  fine: "Sans engagement. Un prix ferme par formation, sans abonnement ni licence." } %}
+{% include "cta.njk" %}

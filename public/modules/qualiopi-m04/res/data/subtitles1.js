@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:03.711\nNous arrivons à la fin de cette leçon et de la formation. Vous avez désormais\n\n00:04.211 --> 00:07.971\nune vision claire du processus de certification Calliope, de ses exigences et de son\n\n00:08.471 --> 00:11.551\nimportance pour les organismes de formation. Ce qu\'il faut retenir,\n\n00:11.791 --> 00:14.711\nc\'est que la certification n\'est pas une simple formalité administrative.\n\n00:15.611 --> 00:19.011\nC\'est un cadre structurant, qui conditionne l\'accès au financement public et\n\n00:19.511 --> 00:23.208\nmutualisé et qui valorise la qualité de vos prestations. La réussite repose\n\n00:23.708 --> 00:27.448\navant tout sur une bonne préparation, une compréhension précise des attentes du référentiel\n\n00:27.948 --> 00:31.208\net une mise en place rigoureuse des pratiques attendues. Gardez enfin le\n\n00:31.708 --> 00:35.628\nréflexe de la veille. Le référentiel a changé au 1er novembre 2026 et le\n\n00:36.128 --> 00:39.888\nguide de lecture V10, paru en novembre 2026, précise les preuves attendues\n\n00:40.388 --> 00:40.828\npour chaque indicateur.\n\n"
+		};
+	window["st_{9E0B4856-6A8A-425C-876C-043D30E3AFCD}"]?.("sndAsset1", subtitles);
+})();

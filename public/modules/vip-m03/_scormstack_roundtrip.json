@@ -1,0 +1,3235 @@
+{
+  "format": "scormstack-roundtrip",
+  "version": "1.0",
+  "generatedAt": "2026-10-21T13:56:59.265Z",
+  "course": {
+    "id": "bb562c1e-ee3c-4610-9c90-d983beba2d9c",
+    "title": "Module 3 : Les gestes qui font la différence.",
+    "description": "Formation : accueil VIP en aéroport, posture et gestes du métier.",
+    "cover_image": "https://images.unsplash.com/photo-1549897411-b06572cdf806?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3ODMzNjl8MHwxfGFsbHx8fHx8fHx8fDE3OTI1ODc0ODB8&ixlib=rb-4.1.0&q=80&w=1080",
+    "theme_config": {
+      "fonts": {
+        "body": "Poppins",
+        "heading": "League Spartan"
+      },
+      "colors": {
+        "dark": "#0f1b3d",
+        "gray": "#f7f5f0",
+        "accent": "#c9a24a",
+        "danger": "#c8443b",
+        "primary": "#1c2c5a",
+        "success": "#1d8f62",
+        "warning": "#e2c47a",
+        "background": "#ffffff",
+        "foreground": "#1b2233"
+      },
+      "customCss": "[data-slot=\"slide-intro-title\"]{font-size:clamp(34px,5vw,52px)!important;line-height:1.05!important}\n[data-slot=\"text-block-heading-text\"]{font-size:clamp(30px,4vw,42px)!important;line-height:1.08!important}\n[data-slot=\"callout-title\"],[data-slot=\"accordion-trigger-title\"],[data-slot=\"tabs-trigger-title\"],[data-slot=\"timeline-event-title\"],[data-slot=\"flow-step-title\"],[data-slot=\"reactions-title\"]{font-size:clamp(20px,2.4vw,24px)!important;line-height:1.2!important}\n[data-slot=\"matching-title\"],[data-slot=\"categorization-title\"],[data-slot=\"sorting-title\"],[data-slot=\"assessment-intro-title\"],[data-slot=\"slide-intro-objectives-title\"]{font-size:clamp(24px,3vw,32px)!important;line-height:1.15!important}\n[data-slot=\"assessment-question-title\"]{font-size:clamp(20px,2.4vw,24px)!important;line-height:1.3!important}\n[data-slot*=\"content\"] h2{font-size:clamp(26px,3.2vw,34px)!important;line-height:1.1!important}\n[data-slot*=\"content\"] h3{font-size:clamp(22px,2.6vw,28px)!important;line-height:1.15!important}\n[data-slot*=\"content\"] h4{font-size:clamp(19px,2.2vw,22px)!important}\n[data-slot=\"sorting-move-buttons\"]{opacity:1!important}\n@media (max-width:640px){[data-slot=\"sorting-move-buttons\"]{flex-direction:column!important}[data-slot=\"sorting-item\"]{gap:8px!important}}",
+      "borderRadius": "0.875rem",
+      "headingWeight": "700"
+    },
+    "homepage": {
+      "hidden": true,
+      "showHero": true,
+      "showToc": true,
+      "showCta": true,
+      "heroLayout": "center",
+      "heroHeadingSize": "medium",
+      "tocLayout": "hierarchy",
+      "areaOrder": [
+        "hero",
+        "toc"
+      ],
+      "title": "",
+      "description": "",
+      "buttonLabel": "",
+      "buttonIcon": "arrow-right",
+      "logoImage": null,
+      "image": null,
+      "ctaSettings": {
+        "size": "medium",
+        "variant": "outline",
+        "buttonColor": ""
+      },
+      "heroFormat": {
+        "contentMaxWidth": 3,
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLinked": true,
+        "textAlign": "start",
+        "gap": 24,
+        "backgroundType": "THEME",
+        "overlayColor": "NONE",
+        "overlayOpacity": 0.4
+      },
+      "tocFormat": {
+        "contentMaxWidth": 3,
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLinked": true,
+        "textAlign": "start",
+        "gap": 24,
+        "backgroundType": "LIGHT",
+        "overlayColor": "NONE",
+        "overlayOpacity": 0.3
+      },
+      "sectionLabels": {},
+      "slideLabels": {},
+      "sectionImages": {},
+      "sectionIcons": {},
+      "slideIcons": {},
+      "blocks": []
+    },
+    "slides": [
+      {
+        "id": "f93e5db6-ba5c-4307-92f1-c8ae286486c3",
+        "title": "Bienvenue dans la mission",
+        "content": {},
+        "duration": 0,
+        "course_id": "bb562c1e-ee3c-4610-9c90-d983beba2d9c",
+        "created_at": "2026-10-21T09:35:59.444401+00:00",
+        "objectives": [],
+        "section_id": null,
+        "slide_type": "content",
+        "updated_at": "2026-10-21T13:00:43.052326+00:00",
+        "order_index": 0,
+        "variant_ids": null,
+        "blocks": [
+          {
+            "originalId": "8973cef9-de3f-4307-b34c-5a6f03cbde59",
+            "title": "",
+            "type": "slide_intro",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "title": "Mission VIP : les gestes qui font la différence",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "showLesson": false,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "showObjectives": true,
+                "backgroundColor": "",
+                "contentMaxWidth": 3,
+                "showTableOfContent": true
+              },
+              "duration": 1200,
+              "objectives": [
+                "Vérifier votre présentation avant chaque mission et repérer un écart",
+                "Tenir les six points de contrôle de la posture, même pendant une longue attente",
+                "Choisir votre place à chaque passage, du hall à la voiture",
+                "Porter les bagages sans forcer ni vous blesser"
+              ]
+            },
+            "custom_layout_id": null,
+            "position": 0,
+            "id": "b0"
+          },
+          {
+            "originalId": "a17a2608-dd74-41be-8c53-38255221c914",
+            "title": "",
+            "type": "image",
+            "variant": "text_on_image",
+            "content": {
+              "text": "<h2><strong>Avant votre premier mot</strong></h2><p>M. Delcourt atterrit de Dubaï. Vous êtes l’agent chargé de l’accueillir, du hall d’arrivée jusqu’à sa voiture.</p><p>Avant même que vous ouvriez la bouche, il vous aura jugé. <strong>Il lui faut trois secondes.</strong></p>",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 96,
+                "accentColor": "",
+                "overlayColor": "#0f1b3d",
+                "paddingBottom": 96,
+                "paddingLinked": true,
+                "backgroundSize": "cover",
+                "backgroundType": "IMAGE",
+                "overlayOpacity": 0.6,
+                "backgroundColor": "",
+                "contentMaxWidth": 3,
+                "backgroundRepeat": "no-repeat",
+                "backgroundImageSrc": "media/salon_vip_1e07d7d5-0867-46e4-bc5c-fd8210565935_513af6d8.jpg",
+                "backgroundPosition": "center"
+              },
+              "images": {
+                "image_1": {
+                  "alt": "Salon VIP d’un aéroport, comptoir d’accueil",
+                  "src": "media/salon_vip_1e07d7d5-0867-46e4-bc5c-fd8210565935_513af6d8.jpg",
+                  "width": 100,
+                  "caption": "",
+                  "position": "center"
+                }
+              },
+              "options": {
+                "box_shadow": false,
+                "show_caption": false
+              }
+            },
+            "custom_layout_id": null,
+            "position": 1,
+            "id": "b1"
+          },
+          {
+            "originalId": "619f1ec2-1fde-4fe8-8827-a9e3a27ab27d",
+            "title": "",
+            "type": "tabs",
+            "variant": "tabs_with_icon",
+            "content": {
+              "items": [
+                {
+                  "id": "t1",
+                  "icon": "data:image/svg+xml;scormstack-icon=lucide,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M12%2012h.01M16%206V4a2%202%200%200%200-2-2h-4a2%202%200%200%200-2%202v2m14%207a18.15%2018.15%200%200%201-20%200%22%2F%3E%3Crect%20width%3D%2220%22%20height%3D%2214%22%20x%3D%222%22%20y%3D%226%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+                  "title": "<span style=\"font-size: 18px\">Pour le client</span>",
+                  "content": "<p>Il a payé pour ne rencontrer <strong>aucune approximation</strong>. Ce qu’il voit en premier décide de sa confiance pour toute la suite du service.</p>"
+                },
+                {
+                  "id": "t2",
+                  "icon": "data:image/svg+xml;scormstack-icon=lucide,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M10%2012h4m-4-4h4m0%2013v-3a2%202%200%200%200-4%200v3%22%2F%3E%3Cpath%20d%3D%22M6%2010H4a2%202%200%200%200-2%202v7a2%202%200%200%200%202%202h16a2%202%200%200%200%202-2V9a2%202%200%200%200-2-2h-2%22%2F%3E%3Cpath%20d%3D%22M6%2021V5a2%202%200%200%201%202-2h8a2%202%200%200%201%202%202v16%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+                  "title": "<span style=\"font-size: 18px\">Pour l’entreprise</span>",
+                  "content": "<p>Chaque agent porte l’image de la maison. <strong>Un écart se remarque, et il se raconte</strong> : un client VIP en parle autour de lui.</p>"
+                },
+                {
+                  "id": "t3",
+                  "icon": "data:image/svg+xml;scormstack-icon=lucide,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M7%2020.662V19a2%202%200%200%201%202-2h6a2%202%200%200%201%202%202v1.662%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+                  "title": "<span style=\"font-size: 18px\">Pour vous</span>",
+                  "content": "<p>Un agent qui maîtrise ses gestes est <strong>plus serein face aux clients exigeants</strong>, et il dure dans le métier sans se blesser.</p>"
+                }
+              ],
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "options": {
+                "tabHeight": null,
+                "defaultTab": 0,
+                "tabsDisplay": "compact",
+                "completionMode": "tried"
+              },
+              "settings": {}
+            },
+            "custom_layout_id": null,
+            "position": 2,
+            "id": "b2"
+          },
+          {
+            "originalId": "edfa209f-326a-4974-be53-0680142ace8a",
+            "title": "",
+            "type": "callout",
+            "variant": "default",
+            "content": {
+              "icon": "trophy",
+              "type": "note",
+              "title": "Comment ça marche",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "content": "<p><strong>4 leçons de 5 minutes</strong>, chacune avec son test : vous voyez tout de suite si vous avez le bon réflexe.</p><p>À la fin, le <strong>test final</strong> « Mission Delcourt » : réussissez-le pour décrocher votre <strong>médaille d’agent VIP</strong>, de bronze, d’argent ou d’or.</p>",
+              "iconPosition": "left"
+            },
+            "custom_layout_id": null,
+            "position": 3,
+            "id": "b3"
+          },
+          {
+            "originalId": "99d79fd6-b464-40ee-8f2f-090463197238",
+            "title": "",
+            "type": "navigation_button",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "text": "Commencer la leçon 1",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "center",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "size": "large",
+                "width": "auto",
+                "variant": "filled",
+                "buttonColor": ""
+              },
+              "actionType": "next_slide",
+              "externalUrl": "",
+              "targetSlide": null,
+              "autoContinue": false,
+              "enablementCondition": "previous_block",
+              "reloadLmsPageOnFinish": false
+            },
+            "custom_layout_id": null,
+            "position": 4,
+            "id": "b4"
+          }
+        ],
+        "variantIndices": null
+      },
+      {
+        "id": "59c32f4a-3fb3-4d7e-8be9-f1cf703daff9",
+        "title": "Leçon 1 · Le premier regard",
+        "content": {},
+        "duration": 0,
+        "course_id": "bb562c1e-ee3c-4610-9c90-d983beba2d9c",
+        "created_at": "2026-10-21T09:36:01.498027+00:00",
+        "objectives": [],
+        "section_id": null,
+        "slide_type": "content",
+        "updated_at": "2026-10-21T09:36:01.498027+00:00",
+        "order_index": 1,
+        "variant_ids": null,
+        "blocks": [
+          {
+            "originalId": "fc091a93-ae8b-468e-a4f7-cbfa9075dc3d",
+            "title": "",
+            "type": "slide_intro",
+            "variant": "default",
+            "content": {
+              "tts": {
+                "src": "",
+                "enabled": true,
+                "mediaId": null,
+                "modelId": "eleven_v3",
+                "voiceId": "ohItIVrXTBI80RrUECOD",
+                "audioUrl": "",
+                "duration": 14.08,
+                "fileName": "",
+                "segments": [],
+                "voiceName": "Guillaume - Narrator",
+                "sourceText": "",
+                "generatedAt": null,
+                "useAsSource": false,
+                "languageCode": "fr",
+                "segmentSource": "elevenlabs_with_timestamps"
+              },
+              "icon": "",
+              "title": "Leçon 1 · Le premier regard",
+              "custom": {},
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "showLesson": false,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "showObjectives": true,
+                "backgroundColor": "",
+                "contentMaxWidth": 3,
+                "showTableOfContent": false
+              },
+              "duration": 300,
+              "objectives": [
+                {
+                  "icon": "",
+                  "text": "Comprendre pourquoi le client vous juge en trois secondes"
+                },
+                {
+                  "icon": "",
+                  "text": "Vérifier les 8 points de la check-list d’avant-mission"
+                },
+                {
+                  "icon": "",
+                  "text": "Repérer un écart de présentation"
+                }
+              ]
+            },
+            "custom_layout_id": null,
+            "position": 0,
+            "id": "b5"
+          },
+          {
+            "originalId": "5918349f-1138-48e8-b1ff-5636d78e755e",
+            "title": "",
+            "type": "audio",
+            "variant": "podcast",
+            "content": {
+              "src": "media/Mission_VIP_L1_intro_5995d0bb-bcc9-4654-8b86-39f1a15778b2_8de8c170.mp3",
+              "loop": false,
+              "title": "Écoutez avant de commencer · 1 min",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "images": {},
+              "caption": "<p></p>",
+              "options": {},
+              "autoplay": false,
+              "settings": {
+                "completionMode": "completed"
+              },
+              "showSpeed": false,
+              "showTitle": true,
+              "transcript": "Trois secondes. C'est le temps qu'il faut à un client pour se faire une opinion de l'agent qui l'attend, avant même le premier mot. Monsieur Delcourt sort de la livraison bagages, après un long vol. Il cherche des yeux la personne qui va le prendre en charge. Ce qu'il voit d'abord, c'est une tenue, une posture, une attitude. Et dans le service premium, ce premier regard pèse encore plus lourd : le client a payé pour ne rencontrer aucune approximation.\n\nLa présentation n'est donc pas une affaire de goût personnel. C'est une norme de service, au même titre que la ponctualité. Quel que soit l'agent, chaque client doit rencontrer la même exigence.\n\nVous allez d'abord vous mettre à la place de Monsieur Delcourt : deux agents l'attendent, et il n'hésitera pas une seconde. Vous chercherez ensuite ce qui ne va pas chez l'un des deux. Puis vous passerez en revue les huit points de la check-list d'avant-mission, du costume au téléphone. Une tenue parfaite à sept heures du matin peut être froissée à quatorze heures : cette check-list se refait avant chaque mission. Pour finir, un test : conforme ou écart ? À vous de juger, en trois secondes.",
+              "showProgress": true,
+              "showTranscript": true,
+              "showVisualization": true
+            },
+            "custom_layout_id": null,
+            "position": 1,
+            "id": "b6"
+          },
+          {
+            "originalId": "bd067cbd-81a4-4dc1-80c9-da267f031014",
+            "title": "Séparateur",
+            "type": "separator",
+            "variant": "divider",
+            "content": {
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 16,
+                "accentColor": "",
+                "paddingBottom": 16,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "options": {
+                "width": 100,
+                "opacity": 100,
+                "thickness": 3
+              }
+            },
+            "custom_layout_id": null,
+            "position": 2,
+            "id": "b7"
+          },
+          {
+            "originalId": "ba48a73a-2728-4e8c-89b6-0942aaf45161",
+            "title": "",
+            "type": "text",
+            "variant": "paragraph",
+            "content": {
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "images": {},
+              "heading": "Jugé en trois secondes",
+              "options": {
+                "headingSize": "medium",
+                "headingFormat": "simple"
+              },
+              "paragraph_1": "<p>Le client juge sur ce que l’œil capte tout de suite : <strong>la tenue, la posture, l’attitude</strong>. Dans le service premium, ce jugement pèse encore plus lourd : le client a payé pour ne rencontrer aucune approximation.</p><p>La présentation n’est donc pas une affaire de goût. C’est une <strong>norme de service</strong>, comme la ponctualité : quel que soit l’agent, chaque client rencontre la même exigence.</p>",
+              "paragraph_2": ""
+            },
+            "custom_layout_id": null,
+            "position": 3,
+            "id": "b8"
+          },
+          {
+            "originalId": "e2f4f354-58a9-49a3-8046-55affad2276c",
+            "title": "",
+            "type": "embed",
+            "variant": "iframe",
+            "content": {
+              "html": "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Le test des trois secondes</title>\n<link href=\"https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Poppins:wght@500;600&display=swap\" rel=\"stylesheet\">\n<style>\n:root{--navy:#0f1b3d;--navy2:#1c2c5a;--gold:#c9a24a;--gold2:#e2c47a;--goldl:#f6edd5;--ink:#1b2233;--muted:#586178;--line:#e6e1d6;--ok:#1d8f62;--okl:#e3f4ec;--ko:#c8443b;--kol:#fbe9e7}\n*{box-sizing:border-box}\nhtml,body{margin:0;background:#fff}\nbody{font-family:'Poppins',system-ui,sans-serif;font-weight:500;color:var(--ink);font-size:16px;line-height:1.5}\nbutton{font:inherit;color:inherit;border:0;background:none;cursor:pointer}\nbutton:focus-visible{outline:3px solid var(--gold);outline-offset:3px}\n.wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;padding:20px;max-width:1080px;margin:0 auto;align-items:start}\n.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}\nh2{font-family:'League Spartan',sans-serif;font-weight:800;font-size:34px;line-height:1.05;color:var(--navy);margin:4px 0 12px}\n.txt p{margin:0 0 12px;font-size:16px}\n.count{display:inline-block;margin:4px 0 12px;font-size:15px;font-weight:600;color:var(--muted);background:#f7f5f0;border:1px solid var(--line);padding:5px 14px;border-radius:99px}\n.count.full{background:var(--ok);border-color:var(--ok);color:#fff}\n.fb{border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:10px;animation:in .35s}\n.fb b{font-family:'League Spartan';font-size:18px;display:block;margin-bottom:2px}\n.fb.ok{background:var(--okl);color:#145c40}\n.fb.ko{background:var(--kol);color:#8a2a23}\n.fb.info{background:var(--goldl);color:#5b4212}\n.errs{list-style:none;margin:0;padding:0;display:grid;gap:8px}\n.errs li{display:flex;gap:10px;align-items:flex-start;background:var(--kol);border-radius:12px;padding:9px 12px;font-size:15px;line-height:1.35;animation:in .35s}\n.errs li i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ko);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}\n.errs li b{display:block;color:#8a2a23}\n.duel{display:grid;grid-template-columns:1fr 1fr;gap:16px}\n.ag{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--line);background:#eee;transition:.25s;display:block;width:100%}\n.ag .ph{aspect-ratio:3/4;background-repeat:no-repeat;position:relative}\n.ag .nm{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(15,27,61,.85));color:#fff;font-family:'League Spartan';font-weight:700;font-size:22px;text-align:center}\n.pick .ag:hover{border-color:var(--gold);transform:translateY(-3px)}\n.ag.win{border-color:var(--ok)}\n.ag.win:after{content:\"Choisi par le client\";position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;white-space:nowrap}\n.ag.lose{border-color:var(--ko)}\n.dot{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--ko);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 0 rgba(200,68,59,.6);cursor:pointer}\n.dot.show{transform:translate(-50%,-50%) scale(1);animation:pulse 1.8s infinite}\n.dot.seen{background:var(--navy);animation:none;box-shadow:0 0 0 3px #fff}\n.hint{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}\n@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,68,59,.6)}70%{box-shadow:0 0 0 12px rgba(200,68,59,0)}100%{box-shadow:0 0 0 0 rgba(200,68,59,0)}}\n@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n@media (max-width:760px){.wrap{grid-template-columns:1fr;padding:14px;gap:16px}h2{font-size:27px}.txt p{font-size:15px}.fb{font-size:14px}.fb b{font-size:17px}.errs li{font-size:14px}.count{font-size:13px}.ag .nm{font-size:18px}.duel{gap:10px}.dot{width:30px;height:30px;font-size:14px}}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"txt\">\n    <div class=\"kick\">Le test des trois secondes</div>\n    <h2>Vers qui va-t-il se diriger ?</h2>\n    <p>Deux agents attendent M. Delcourt dans le hall d’arrivée. Il sort de la livraison bagages et les aperçoit de loin.</p>\n    <p><b>Cliquez sur l’agent qu’il va choisir.</b></p>\n    <div id=\"side\"></div>\n  </div>\n  <div>\n    <div class=\"duel pick\" id=\"duel\">\n      <button class=\"ag\" data-a=\"karim\" aria-label=\"Karim\"><div class=\"ph\" id=\"phK\"></div><div class=\"nm\">Karim</div></button>\n      <button class=\"ag\" data-a=\"yanis\" aria-label=\"Yanis\"><div class=\"ph\" id=\"phY\"></div><div class=\"nm\">Yanis</div></button>\n    </div>\n    <div class=\"hint\" id=\"hint\"></div>\n  </div>\n</div>\n<script>\n(function(){\n  var K=document.getElementById('phK'),Y=document.getElementById('phY');\n  K.style.backgroundImage=\"url('media/karim_mauvaise_postu_ffce2c62-01ad-4753-93a8-22c318d797bc_a502e8c2.jpg')\";\n  K.style.backgroundSize='276% auto';K.style.backgroundPosition='50.7% 76.8%';\n  Y.style.backgroundImage=\"url('media/yanis_bonne_posture_7548fc52-ead2-4c49-8922-5f75b24169fc_5bddedef.jpg')\";\n  Y.style.backgroundSize='133.3% auto';Y.style.backgroundPosition='54% 100%';\n  var ERR=[\n    {x:63.5,y:34,t:'Adossé au pilier',d:'On ne s’appuie jamais : un agent adossé attend pour lui-même, pas pour le client.'},\n    {x:56,y:51,t:'Main dans la poche',d:'Les mains restent visibles : le long du corps, l’une sur l’autre, ou sur une pancarte.'},\n    {x:37,y:34,t:'Téléphone en main',d:'Interdit absolu : silencieux et invisible pendant toute la mission.'},\n    {x:38,y:15,t:'Tête baissée',d:'Son regard ne balaye plus la zone : il ne verra pas arriver le client.'}\n  ];\n  var side=document.getElementById('side'),duel=document.getElementById('duel'),hint=document.getElementById('hint'),done=false,seen={};\n  function api(){try{return window.SCORMSTACK||(window.parent!==window&&window.parent.SCORMSTACK)||null}catch(e){return null}}\n  function complete(){var A=api();if(A&&A.markBlockCompleted){try{Promise.resolve(A.markBlockCompleted({mode:'SUCCESS'})).catch(function(){})}catch(e){}}}\n  Array.prototype.forEach.call(duel.querySelectorAll('.ag'),function(b){b.addEventListener('click',function(){\n    if(done)return;done=true;duel.classList.remove('pick');\n    var a=b.getAttribute('data-a');\n    duel.querySelector('[data-a=\"yanis\"]').classList.add('win');duel.querySelector('[data-a=\"karim\"]').classList.add('lose');\n    side.innerHTML='<div class=\"fb '+(a==='yanis'?'ok':'ko')+'\"><b>'+(a==='yanis'?'Comme M. Delcourt : vous avez choisi Yanis.':'M. Delcourt, lui, a choisi Yanis. Sans hésiter.')+'</b>Personne n’a dit un mot. La posture a répondu à sa question silencieuse : « Sur qui puis-je compter ? »</div><div class=\"count\" id=\"cnt\">0 / 4 erreurs trouvées</div><ul class=\"errs\" id=\"errs\"></ul>';\n    hint.textContent='Cliquez sur les 4 points rouges de la photo de Karim.';\n    ERR.forEach(function(e,k){var d=document.createElement('span');d.className='dot';d.style.left=e.x+'%';d.style.top=e.y+'%';d.textContent=k+1;d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Erreur '+(k+1));K.appendChild(d);\n      setTimeout(function(){d.classList.add('show')},300+k*200);\n      function open(ev){ev.stopPropagation();if(seen[k])return;seen[k]=1;d.classList.add('seen');\n        var li=document.createElement('li');li.innerHTML='<i>'+(k+1)+'</i><span><b>'+e.t+'</b>'+e.d+'</span>';document.getElementById('errs').appendChild(li);\n        var n=Object.keys(seen).length,c=document.getElementById('cnt');c.textContent=n+' / 4 erreurs trouvées';\n        if(n===4){c.classList.add('full');c.textContent='4 / 4 · bien vu !';hint.textContent='';side.insertAdjacentHTML('beforeend','<div class=\"fb info\" style=\"margin-top:10px\"><b>La leçon</b>Le client juge en trois secondes, avant tout mot. La présentation est une norme de service, pas une affaire de goût.</div>');complete()}}\n      d.addEventListener('click',open);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ')open(ev)});\n    });\n  })});\n})();\n</script>\n</body>\n</html>\n",
+              "title": "Le test des trois secondes",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "height": "",
+              "settings": {
+                "completionMode": "manual"
+              },
+              "dimension": "auto",
+              "aspectRatio": "16:9",
+              "description": ""
+            },
+            "custom_layout_id": null,
+            "position": 4,
+            "id": "b9",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "10facc2a-ef74-4259-8b1a-312928718fca",
+            "title": "",
+            "type": "flashcards",
+            "variant": "stack",
+            "content": {
+              "cards": [
+                {
+                  "id": "c1",
+                  "back": {
+                    "content": "<p style=\"text-align: center\"><strong>Sombre, repassé, ajusté</strong><br>Ni trop large (négligé), ni trop serré (il gêne le geste).</p>",
+                    "tipColor": "dark"
+                  },
+                  "front": {
+                    "media": {
+                      "alt": "",
+                      "type": "image",
+                      "width": 100,
+                      "caption": "",
+                      "mediaId": null,
+                      "position": "center",
+                      "verticalAlign": "middle"
+                    },
+                    "content": "<h3 style=\"text-align: center\">Costume</h3>",
+                    "tipColor": "dark"
+                  }
+                },
+                {
+                  "id": "c2",
+                  "back": {
+                    "content": "<p style=\"text-align: center\"><strong>Blanche ou bleu pâle</strong><br>Col net, fermé jusqu’au premier bouton visible.</p>",
+                    "tipColor": "dark"
+                  },
+                  "front": {
+                    "content": "<h3 style=\"text-align: center\">Chemise</h3>",
+                    "tipColor": "dark"
+                  }
+                },
+                {
+                  "id": "c3",
+                  "back": {
+                    "content": "<p style=\"text-align: center\"><strong>Cuir ciré, talon de 5 cm au plus</strong><br>Silencieuses et stables. Jamais de baskets.</p>",
+                    "tipColor": "dark"
+                  },
+                  "front": {
+                    "content": "<h3 style=\"text-align: center\">Chaussures</h3>",
+                    "tipColor": "dark"
+                  }
+                },
+                {
+                  "id": "c4",
+                  "back": {
+                    "content": "<p style=\"text-align: center\"><strong>Nette, dégagée du visage</strong><br>Cheveux longs attachés : rien ne gêne le regard.</p>",
+                    "tipColor": "dark"
+                  },
+                  "front": {
+                    "content": "<h3 style=\"text-align: center\">Coiffure</h3>",
+                    "tipColor": "dark"
+                  }
+                },
+                {
+                  "id": "c5",
+                  "back": {
+                    "content": "<p style=\"text-align: center\"><strong>Ongles courts et propres</strong><br>Vernis neutre ou absent, pas de gros bijoux.</p>",
+                    "tipColor": "dark"
+                  },
+                  "front": {
+                    "content": "<h3 style=\"text-align: center\">Mains</h3>",
+                    "tipColor": "dark"
+                  }
+                },
+                {
+                  "id": "c6",
+                  "back": {
+                    "content": "<p style=\"text-align: center\"><strong>Discret ou absent</strong><br>Il se remarque, donc il ne se porte pas.</p>",
+                    "tipColor": "dark"
+                  },
+                  "front": {
+                    "content": "<h3 style=\"text-align: center\">Parfum</h3>",
+                    "tipColor": "dark"
+                  }
+                },
+                {
+                  "id": "c7",
+                  "back": {
+                    "content": "<p style=\"text-align: center\"><strong>Visible et droit, en permanence</strong><br>Retourné, c’est comme ne pas en porter.</p>",
+                    "tipColor": "dark"
+                  },
+                  "front": {
+                    "content": "<h3 style=\"text-align: center\">Badge</h3>",
+                    "tipColor": "dark"
+                  }
+                },
+                {
+                  "id": "c8",
+                  "back": {
+                    "content": "<p style=\"text-align: center\"><strong>Silencieux et invisible</strong><br>Pendant toute la mission, sans exception.</p>",
+                    "tipColor": "dark"
+                  },
+                  "front": {
+                    "content": "<h3 style=\"text-align: center\">Téléphone</h3>",
+                    "tipColor": "dark"
+                  }
+                }
+              ],
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "height": "300",
+                "gridColumns": 1,
+                "showFlipHint": true,
+                "flipAnimation": true,
+                "verticalAlign": "middle",
+                "completionMode": "tried",
+                "navigationStyle": "dots",
+                "showStepNumbers": false,
+                "transitionEffect": "cards"
+              }
+            },
+            "custom_layout_id": null,
+            "position": 5,
+            "id": "b10"
+          },
+          {
+            "originalId": "c9d430b2-e5ab-4bc8-bdf2-6dfde9a27580",
+            "title": "",
+            "type": "callout",
+            "variant": "default",
+            "content": {
+              "icon": "chat-bubble-left-right",
+              "type": "note",
+              "title": "Le conseil de Sarah, cheffe d’équipe",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "content": "<p>« Une tenue parfaite à 7 h peut être froissée à 14 h. La check-list se refait <strong>avant chaque mission</strong>, pas seulement le matin. »</p>",
+              "iconPosition": "left"
+            },
+            "custom_layout_id": null,
+            "position": 6,
+            "id": "b11"
+          },
+          {
+            "originalId": "03c9f4b5-69eb-4ae6-8e3e-e00911fb5825",
+            "title": "",
+            "type": "categorization",
+            "variant": "checklist",
+            "content": {
+              "items": [
+                {
+                  "id": "it1",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Costume sombre, repassé, ajusté à sa taille</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "it2",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Col de chemise ouvert sur deux boutons</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "it3",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Baskets noires neuves avec le costume</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "it4",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Badge retourné pour protéger le tissu</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "it5",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Cheveux longs proprement attachés</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "it6",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Parfum que l’on sent à un mètre</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "it7",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Ongles courts, vernis neutre</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "it8",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Coup d’œil au téléphone en attendant</p>",
+                  "imageContent": ""
+                }
+              ],
+              "title": "Test - Conforme ou écart ?",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "grading": {
+                "weight": 1,
+                "showAnswer": "always",
+                "maxAttempts": 3,
+                "partialCredit": true
+              },
+              "settings": {
+                "shuffleItems": true,
+                "completionMode": "tried",
+                "itemDisplayStyle": "pills",
+                "showInstructions": true,
+                "immediateFeedback": true,
+                "shuffleCategories": false
+              },
+              "solution": "<p>Un seul détail négligé suffit à effacer l’effet de tout le reste de la tenue.</p>",
+              "categories": [
+                {
+                  "id": "cat-ok",
+                  "name": "Conforme",
+                  "description": "Le standard est respecté"
+                },
+                {
+                  "id": "cat-ko",
+                  "name": "Écart",
+                  "description": "Le client le remarquera"
+                }
+              ],
+              "instructions": "Pour chaque situation, choisissez : conforme ou écart.",
+              "grade_required": 0.7,
+              "correctAssignments": [
+                {
+                  "itemId": "it1",
+                  "categoryId": "cat-ok",
+                  "explanation": "C’est le standard : sombre, net, à la bonne taille."
+                },
+                {
+                  "itemId": "it2",
+                  "categoryId": "cat-ko",
+                  "explanation": "Le col se ferme jusqu’au premier bouton visible."
+                },
+                {
+                  "itemId": "it3",
+                  "categoryId": "cat-ko",
+                  "explanation": "Des baskets restent des baskets : cuir ciré obligatoire."
+                },
+                {
+                  "itemId": "it4",
+                  "categoryId": "cat-ko",
+                  "explanation": "Un badge retourné, c’est comme pas de badge."
+                },
+                {
+                  "itemId": "it5",
+                  "categoryId": "cat-ok",
+                  "explanation": "Coiffure nette, dégagée du visage."
+                },
+                {
+                  "itemId": "it6",
+                  "categoryId": "cat-ko",
+                  "explanation": "Le parfum se remarque, donc il ne se porte pas."
+                },
+                {
+                  "itemId": "it7",
+                  "categoryId": "cat-ok",
+                  "explanation": "Les mains sont très exposées : c’est le bon standard."
+                },
+                {
+                  "itemId": "it8",
+                  "categoryId": "cat-ko",
+                  "explanation": "Interdit absolu, même une seconde."
+                }
+              ]
+            },
+            "custom_layout_id": null,
+            "position": 7,
+            "id": "b12",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "f608df7a-f1bb-41be-b3d9-aab2806a3b2a",
+            "title": "",
+            "type": "navigation_button",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "text": "Leçon 2 : l’attente",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "center",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "size": "large",
+                "width": "auto",
+                "variant": "filled",
+                "buttonColor": ""
+              },
+              "actionType": "next_slide",
+              "externalUrl": "",
+              "targetSlide": null,
+              "autoContinue": false,
+              "enablementCondition": "previous_block",
+              "reloadLmsPageOnFinish": false
+            },
+            "custom_layout_id": null,
+            "position": 8,
+            "id": "b13"
+          }
+        ],
+        "variantIndices": null
+      },
+      {
+        "id": "f3c5f59a-d9a6-476a-abb3-bb6a29afc88c",
+        "title": "Leçon 2 · L’attente",
+        "content": {},
+        "duration": 0,
+        "course_id": "bb562c1e-ee3c-4610-9c90-d983beba2d9c",
+        "created_at": "2026-10-21T09:36:03.449152+00:00",
+        "objectives": [],
+        "section_id": null,
+        "slide_type": "content",
+        "updated_at": "2026-10-21T09:36:03.449152+00:00",
+        "order_index": 2,
+        "variant_ids": null,
+        "blocks": [
+          {
+            "originalId": "9c5a9834-39d0-42ae-b924-7c5a3934d710",
+            "title": "",
+            "type": "slide_intro",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "title": "Leçon 2 · L’attente : six points de contrôle",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "showLesson": false,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "showObjectives": true,
+                "backgroundColor": "",
+                "contentMaxWidth": 3,
+                "showTableOfContent": false
+              },
+              "duration": 300,
+              "objectives": [
+                "Connaître les six points de contrôle de la posture",
+                "Repérer une posture qui se dégrade pendant une longue attente"
+              ]
+            },
+            "custom_layout_id": null,
+            "position": 0,
+            "id": "b14"
+          },
+          {
+            "originalId": "d7b73317-30c7-481f-9c56-97626d0b13f5",
+            "title": "",
+            "type": "audio",
+            "variant": "podcast",
+            "content": {
+              "src": "media/Mission_VIP_L2_intro_65396951-3ed4-4655-ac45-7877d20f577a_908da0fc.mp3",
+              "loop": false,
+              "title": "Écoutez avant de commencer · 1 min",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "images": {},
+              "caption": "<p></p>",
+              "options": {},
+              "autoplay": false,
+              "settings": {
+                "completionMode": "completed"
+              },
+              "showSpeed": false,
+              "showTitle": true,
+              "transcript": "Le vol de Monsieur Delcourt a vingt minutes de retard. Pour l'agent qui l'attend, ces vingt minutes sont un vrai test. Rester bien droit cinq minutes, tout le monde y arrive. Le tenir vingt minutes, trente, parfois une heure, c'est une autre affaire. Et le piège est connu : c'est souvent au moment précis où le client apparaît enfin que l'agent s'est tassé, sans même s'en rendre compte.\n\nVotre posture doit rester la même de la première à la dernière seconde. Six points de contrôle la tiennent : le dos et les épaules, les mains, les pieds, le regard, la distance avec le client, et la façon de marcher à ses côtés. Pour chacun, il y a ce que l'on fait, et ce que l'on ne fait jamais.\n\nVous suivrez ensuite Karim pendant son attente, minute après minute. Vous verrez à quel moment chaque point lâche, et pourquoi tout commence dès la dixième minute. Retenez dès maintenant le réflexe qui change tout : on se recontrôle en continu, pas seulement quand le client arrive. Un test vous demandera ensuite de retrouver, pour chaque moment de l'attente, le point qui a cédé.",
+              "showProgress": true,
+              "showTranscript": true,
+              "showVisualization": true
+            },
+            "custom_layout_id": null,
+            "position": 1,
+            "id": "b15"
+          },
+          {
+            "originalId": "95700634-b476-4c97-908c-a49bdec1fb77",
+            "title": "Séparateur",
+            "type": "separator",
+            "variant": "divider",
+            "content": {
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 16,
+                "accentColor": "",
+                "paddingBottom": 16,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "options": {
+                "width": 100,
+                "opacity": 100,
+                "thickness": 3
+              }
+            },
+            "custom_layout_id": null,
+            "position": 2,
+            "id": "b16"
+          },
+          {
+            "originalId": "7203055b-3c76-4937-adc7-e0c0047bd852",
+            "title": "",
+            "type": "text",
+            "variant": "paragraph",
+            "content": {
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "images": {},
+              "heading": "Une posture qui ne bouge pas",
+              "options": {
+                "headingSize": "medium",
+                "headingFormat": "simple"
+              },
+              "paragraph_1": "<p>Le vol de M. Delcourt a vingt minutes de retard. Une attente peut durer bien plus.</p><p><strong>Votre posture doit rester la même de la première à la dernière seconde</strong> : c’est souvent au moment où le client apparaît enfin que l’agent s’est tassé. Six points de contrôle la tiennent. Cliquez sur chacun d’eux sur la photo.</p>",
+              "paragraph_2": ""
+            },
+            "custom_layout_id": null,
+            "position": 3,
+            "id": "b17"
+          },
+          {
+            "originalId": "9defd002-a569-475d-8786-33aeeb34fc29",
+            "title": "",
+            "type": "interactive_image",
+            "variant": "default",
+            "content": {
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "hotspots": [
+                {
+                  "id": "h1",
+                  "icon": "plus",
+                  "content": {
+                    "icon": "plus",
+                    "text": "<h4>1 · Dos et épaules</h4><p>✔ Dos droit, épaules ouvertes, sans raideur de garde-à-vous.</p><p>✖ Jamais adossé à un mur, un pilier ou un comptoir.</p>",
+                    "audio": null,
+                    "image": null,
+                    "video": null
+                  },
+                  "position": {
+                    "x": 29,
+                    "y": 27
+                  }
+                },
+                {
+                  "id": "h2",
+                  "icon": "plus",
+                  "content": {
+                    "icon": "plus",
+                    "text": "<h4>2 · Les mains</h4><p>✔ Visibles : le long du corps, l’une sur l’autre devant soi, ou tenant une pancarte des deux mains.</p><p>✖ Jamais dans les poches, ni bras croisés, ni téléphone.</p>",
+                    "audio": null,
+                    "image": null,
+                    "video": null
+                  },
+                  "position": {
+                    "x": 37,
+                    "y": 51
+                  }
+                },
+                {
+                  "id": "h3",
+                  "icon": "plus",
+                  "content": {
+                    "icon": "plus",
+                    "text": "<h4>3 · Les pieds</h4><p>✔ Stables, légèrement écartés : vous êtes prêt à partir dès que le client apparaît.</p><p>✖ Jamais de balancement ni de piétinement : on le voit à 30 mètres.</p>",
+                    "audio": null,
+                    "image": null,
+                    "video": null
+                  },
+                  "position": {
+                    "x": 29,
+                    "y": 84
+                  }
+                },
+                {
+                  "id": "h4",
+                  "icon": "plus",
+                  "content": {
+                    "icon": "plus",
+                    "text": "<h4>4 · Le regard</h4><p>✔ Il balaye la zone, discrètement, à la recherche du client.</p><p>✖ Jamais fixé sur le sol ni sur le téléphone.</p>",
+                    "audio": null,
+                    "image": null,
+                    "video": null
+                  },
+                  "position": {
+                    "x": 36,
+                    "y": 14
+                  }
+                },
+                {
+                  "id": "h5",
+                  "icon": "plus",
+                  "content": {
+                    "icon": "plus",
+                    "text": "<h4>5 · La distance</h4><p>✔ Un bras, soit 80 cm à 1 mètre. Vous l’ajustez quand le client bouge.</p><p>✖ On ne touche jamais le client, sauf la poignée de main qu’il propose. Ni ses bagages sans sa demande.</p>",
+                    "audio": null,
+                    "image": null,
+                    "video": null
+                  },
+                  "position": {
+                    "x": 50,
+                    "y": 39
+                  }
+                },
+                {
+                  "id": "h6",
+                  "icon": "plus",
+                  "content": {
+                    "icon": "plus",
+                    "text": "<h4>6 · La marche</h4><p>✔ Un demi-pas devant pour guider, à sa hauteur pour converser.</p><p>✖ Jamais derrière lui (sauf protocole de délégation officielle).</p>",
+                    "audio": null,
+                    "image": null,
+                    "video": null
+                  },
+                  "position": {
+                    "x": 41,
+                    "y": 90
+                  }
+                }
+              ],
+              "settings": {
+                "hotspotSize": "small",
+                "hotSpotStyle": "pulsing",
+                "hotspotColor": "var(--accent)",
+                "clickBehavior": "modal",
+                "hotspotStyles": [
+                  "pulsing",
+                  "static",
+                  "bounce"
+                ],
+                "completionMode": "tried",
+                "showHotspotNav": true,
+                "hotspotDisplayMode": "annotated",
+                "showHotspotNumbers": true,
+                "allowHotspotOverlap": true
+              },
+              "backgroundImage": {
+                "alt": "Un agent d’accueil se tient à un bras de distance d’un client",
+                "url": "media/distance_un_bras_f67d9251-0e08-402d-8bc3-abc1d414811b_889b4c13.jpg",
+                "dimensions": {
+                  "width": 1200,
+                  "height": 675
+                }
+              }
+            },
+            "custom_layout_id": null,
+            "position": 4,
+            "id": "b18"
+          },
+          {
+            "originalId": "06074d56-056b-4e3f-98fa-388783859e85",
+            "title": "",
+            "type": "callout",
+            "variant": "default",
+            "content": {
+              "icon": "hand-raised",
+              "type": "note",
+              "title": "Le geste d’indication",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "content": "<p>Jamais l’index pointé : <strong>la main ouverte, paume vers le haut</strong>. Et si c’est proche, on dit : « Je vous y conduis. » Une information devient un service rendu.</p>",
+              "iconPosition": "left"
+            },
+            "custom_layout_id": null,
+            "position": 5,
+            "id": "b19"
+          },
+          {
+            "originalId": "c3539239-e937-41dd-aa84-766ad00dbb39",
+            "title": "",
+            "type": "timeline",
+            "variant": "default",
+            "content": {
+              "events": [
+                {
+                  "id": "e1",
+                  "date": "Minute 5",
+                  "icon": "clock",
+                  "name": "La référence",
+                  "image": null,
+                  "content": "<p>Karim est en place, la pancarte prête. Rien à redire : c’est la posture de référence.</p>",
+                  "description": "Dos droit, mains jointes, regard sur les portes d’arrivée."
+                },
+                {
+                  "id": "e2",
+                  "date": "Minute 10",
+                  "icon": "clock",
+                  "name": "Les pieds lâchent",
+                  "image": null,
+                  "content": "<p>Rien de grave en apparence. Mais c’est là que tout commence : <strong>la dégradation démarre dès la dixième minute</strong>.</p>",
+                  "description": "Il change d’appui d’un pied sur l’autre, sans s’en rendre compte."
+                },
+                {
+                  "id": "e3",
+                  "date": "Minute 15",
+                  "icon": "clock",
+                  "name": "Les mains et le regard",
+                  "image": null,
+                  "content": "<p>Deux points de contrôle lâchent d’un coup. Karim ne balaye plus la zone.</p>",
+                  "description": "Mains dans les poches, regard fixé sur l’écran des vols."
+                },
+                {
+                  "id": "e4",
+                  "date": "Minute 20",
+                  "icon": "clock",
+                  "name": "Le dos et les épaules",
+                  "image": null,
+                  "content": "<p>Karim met une seconde de trop à le voir. Le client perçoit un agent fatigué, pas un agent disponible.</p>",
+                  "description": "Épaule affaissée, buste tassé. M. Delcourt apparaît."
+                }
+              ],
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 4
+              },
+              "settings": {
+                "layout": "vertical",
+                "displayMode": "expandable",
+                "completionMode": "tried",
+                "connectorColor": "auto",
+                "showConnectors": true
+              }
+            },
+            "custom_layout_id": null,
+            "position": 6,
+            "id": "b20"
+          },
+          {
+            "originalId": "6f323e10-95a2-4cff-8f1c-210ad48325b4",
+            "title": "",
+            "type": "matching",
+            "variant": "default",
+            "content": {
+              "title": "Test - À chaque minute son écart",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "idMode": "stable",
+              "grading": {
+                "weight": 1,
+                "showAnswer": "always",
+                "maxAttempts": 3,
+                "partialCredit": true
+              },
+              "settings": {
+                "shuffleLeft": false,
+                "columnsRatio": "1/3",
+                "showProgress": true,
+                "shuffleRight": true,
+                "completionMode": "tried",
+                "showInstructions": true,
+                "allowMultipleConnections": false
+              },
+              "solution": "La dégradation commence dès la 10e minute. On se recontrôle en continu, pas seulement quand le client arrive.",
+              "leftColumn": [
+                {
+                  "id": "l0",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Minute 5</p>"
+                },
+                {
+                  "id": "l1",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Minute 10</p>"
+                },
+                {
+                  "id": "l2",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Minute 15</p>"
+                },
+                {
+                  "id": "l3",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Minute 20</p>"
+                }
+              ],
+              "nextLeftId": 4,
+              "nextRightId": 4,
+              "rightColumn": [
+                {
+                  "id": "r0",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Aucun écart : la référence</p>"
+                },
+                {
+                  "id": "r1",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Les pieds</p>"
+                },
+                {
+                  "id": "r2",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Les mains et le regard</p>"
+                },
+                {
+                  "id": "r3",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Le dos et les épaules</p>"
+                }
+              ],
+              "instructions": "Reliez chaque moment de l’attente de Karim au point de contrôle qui a lâché.",
+              "correctMatches": [
+                {
+                  "leftId": "l0",
+                  "rightId": "r0",
+                  "explanation": "Dos droit, mains jointes, regard qui balaye : la posture de référence."
+                },
+                {
+                  "leftId": "l1",
+                  "rightId": "r1",
+                  "explanation": "Il change d’appui : c’est le premier signe."
+                },
+                {
+                  "leftId": "l2",
+                  "rightId": "r2",
+                  "explanation": "Mains dans les poches et regard fixé sur l’écran des vols."
+                },
+                {
+                  "leftId": "l3",
+                  "rightId": "r3",
+                  "explanation": "Épaule affaissée, buste tassé : le client voit un agent fatigué."
+                }
+              ],
+              "grade_required": 0.75,
+              "leftColumnTitle": "Le moment",
+              "rightColumnTitle": "Le point qui lâche"
+            },
+            "custom_layout_id": null,
+            "position": 7,
+            "id": "b21",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "2891a869-6514-48b7-b1c9-546b12b306e8",
+            "title": "",
+            "type": "navigation_button",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "text": "Leçon 3 : du hall à la voiture",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "center",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "size": "large",
+                "width": "auto",
+                "variant": "filled",
+                "buttonColor": ""
+              },
+              "actionType": "next_slide",
+              "externalUrl": "",
+              "targetSlide": null,
+              "autoContinue": false,
+              "enablementCondition": "previous_block",
+              "reloadLmsPageOnFinish": false
+            },
+            "custom_layout_id": null,
+            "position": 8,
+            "id": "b22"
+          }
+        ],
+        "variantIndices": null
+      },
+      {
+        "id": "3b009a17-de6d-4939-9bbd-39ae1f4a8f62",
+        "title": "Leçon 3 · Du hall à la voiture",
+        "content": {},
+        "duration": 0,
+        "course_id": "bb562c1e-ee3c-4610-9c90-d983beba2d9c",
+        "created_at": "2026-10-21T09:36:05.528621+00:00",
+        "objectives": [],
+        "section_id": null,
+        "slide_type": "content",
+        "updated_at": "2026-10-21T09:36:05.528621+00:00",
+        "order_index": 3,
+        "variant_ids": null,
+        "blocks": [
+          {
+            "originalId": "c6463b94-8427-4d99-96a8-ef32c3104f3d",
+            "title": "",
+            "type": "slide_intro",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "title": "Leçon 3 · Du hall à la voiture",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "showLesson": false,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "showObjectives": true,
+                "backgroundColor": "",
+                "contentMaxWidth": 3,
+                "showTableOfContent": false
+              },
+              "duration": 300,
+              "objectives": [
+                "Choisir sa place à chaque passage : portes, ascenseur, escalator, foule, véhicule",
+                "Justifier chaque placement : guider ou protéger"
+              ]
+            },
+            "custom_layout_id": null,
+            "position": 0,
+            "id": "b23"
+          },
+          {
+            "originalId": "46005e54-42ea-47c6-b967-200dd21449aa",
+            "title": "",
+            "type": "audio",
+            "variant": "podcast",
+            "content": {
+              "src": "media/Mission_VIP_L3_intro_b5f9a0c9-db24-4a18-97cf-c6f31cb2bacf_fb85d6e2.mp3",
+              "loop": false,
+              "title": "Écoutez avant de commencer · 1 min",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "images": {},
+              "caption": "<p></p>",
+              "options": {},
+              "autoplay": false,
+              "settings": {
+                "completionMode": "completed"
+              },
+              "showSpeed": false,
+              "showTitle": true,
+              "transcript": "Entre le hall d'arrivée et la voiture, Monsieur Delcourt va franchir une porte, peut-être une porte tambour, prendre un ascenseur ou un escalator, traverser un hall bondé, puis monter dans le véhicule. À chacun de ces passages, une question se pose : où se place l'agent ? Devant, derrière, à côté ?\n\nLa réponse ne dépend jamais de l'habitude. Elle suit toujours l'une de deux logiques. Guider : vous ouvrez la voie et vous montrez la direction, pour que le client n'hésite jamais seul devant un couloir ou une porte qu'il ne connaît pas. Protéger : vous vous placez du côté du risque, celui d'une chute, d'un choc ou d'une bousculade, pour que le client ne soit jamais le premier à subir une gêne.\n\nLe schéma animé vous montre les six passages, un par un, avec la place exacte de l'agent et la raison de ce choix. Les photos vous montrent ensuite ces règles sur le terrain. Une fois la logique comprise, vous retrouverez le bon geste, même dans une situation que vous n'avez jamais vue. C'est exactement ce que vous demandera le test de fin de leçon.",
+              "showProgress": true,
+              "showTranscript": true,
+              "showVisualization": true
+            },
+            "custom_layout_id": null,
+            "position": 1,
+            "id": "b24"
+          },
+          {
+            "originalId": "f3d92b6a-6802-4277-bee4-420e7bab431f",
+            "title": "",
+            "type": "text",
+            "variant": "two_columns_grid",
+            "content": {
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "heading": "Deux logiques, jamais l’habitude",
+              "options": {
+                "columnCount": 2
+              },
+              "paragraph_1": "<h3>Guider</h3><p>Vous ouvrez la voie et vous montrez la direction. Le client n’hésite jamais seul face à un couloir ou à une porte qu’il ne connaît pas.</p>",
+              "paragraph_2": "<h3>Protéger</h3><p>Vous vous placez du côté du risque : une chute, un choc, une bousculade. Le client ne doit jamais être le premier à subir une gêne.</p>",
+              "paragraph_3": "",
+              "paragraph_4": ""
+            },
+            "custom_layout_id": null,
+            "position": 2,
+            "id": "b25"
+          },
+          {
+            "originalId": "cbd30691-c068-42bb-b99b-68ebeb9f8de2",
+            "title": "",
+            "type": "embed",
+            "variant": "iframe",
+            "content": {
+              "html": "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Du hall à la voiture</title>\n<link href=\"https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Poppins:wght@500;600&display=swap\" rel=\"stylesheet\">\n<style>\n:root{--navy:#0f1b3d;--navy2:#1c2c5a;--gold:#c9a24a;--gold2:#e2c47a;--goldl:#f6edd5;--ink:#1b2233;--muted:#586178;--line:#e6e1d6;--bg:#f7f5f0;--ok:#1d8f62;--okl:#e3f4ec}\n*{box-sizing:border-box}\nhtml,body{margin:0;background:var(--bg)}\nbody{font-family:'Poppins',system-ui,sans-serif;font-weight:500;color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}\nbutton{font:inherit;color:inherit;border:0;background:none;cursor:pointer}\nbutton:focus-visible{outline:3px solid var(--gold);outline-offset:3px}\n.wrap{max-width:1040px;margin:0 auto;padding:22px 20px 26px}\n.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}\n.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}\nh1{font-family:'League Spartan',sans-serif;font-weight:800;font-size:34px;line-height:1.05;color:var(--navy);margin:2px 0 0}\n.count{font-size:15px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:99px;white-space:nowrap}\n.count.full{color:#fff;background:var(--ok);border-color:var(--ok)}\n.consigne{font-size:16px;margin:0 0 14px;color:var(--ink)}\n.line{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0 16px}\n.line:before{content:\"\";position:absolute;left:8%;right:8%;top:30px;height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px);opacity:.55;animation:dash 1.2s linear infinite;background-size:18px 4px}\n@keyframes dash{to{background-position:18px 0}}\n.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px}\n.st .ic{width:60px;height:60px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;transition:.25s;position:relative;z-index:1}\n.st .ic svg{width:32px;height:32px;color:var(--navy2)}\n.st span{font-size:15px;font-weight:600;color:var(--muted);text-align:center;line-height:1.2}\n.st:hover .ic{border-color:var(--gold);transform:translateY(-3px)}\n.st.seen .ic{border-color:var(--gold)}\n.st.seen .ic:after{content:\"✓\";position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:700}\n.st.act .ic{background:var(--navy);border-color:var(--navy);box-shadow:0 0 0 5px rgba(201,162,74,.35)}\n.st.act .ic svg{color:var(--gold2)}\n.st.act span{color:var(--navy)}\n.st:not(.seen):not(.act) .ic{animation:pulse 2.2s infinite}\n@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,162,74,.5)}70%{box-shadow:0 0 0 12px rgba(201,162,74,0)}100%{box-shadow:0 0 0 0 rgba(201,162,74,0)}}\n.panel{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:#fff;border:2px solid var(--navy);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(15,27,61,.12)}\n.stage{background:linear-gradient(180deg,#eef1f8,#f9fafc);position:relative;min-height:300px;border-right:1px solid var(--line)}\n.stage svg{display:block;width:100%;height:auto}\n.legend{position:absolute;left:12px;bottom:10px;display:flex;gap:12px;font-size:13px;font-weight:600;color:var(--muted)}\n.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.1)}\n.side{padding:20px 22px;display:flex;flex-direction:column}\n.side small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}\n.side h2{font-family:'League Spartan';font-weight:800;font-size:28px;color:var(--navy);margin:2px 0 10px;line-height:1.05}\n.steps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}\n.steps li{font-size:15px;line-height:1.4;padding:8px 12px 8px 38px;border-radius:12px;position:relative;color:#9aa1b2;transition:.3s}\n.steps li:before{content:attr(data-n);position:absolute;left:10px;top:9px;width:20px;height:20px;border-radius:50%;background:#e8e4da;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;transition:.3s}\n.steps li.done{color:var(--ink)}\n.steps li.done:before{background:var(--navy2)}\n.steps li.now{color:var(--navy);background:var(--goldl)}\n.steps li.now:before{background:var(--gold)}\n.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}\n.tag{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px;opacity:0;transform:translateY(6px);transition:.4s}\n.tag.show{opacity:1;transform:none}\n.tag.g{background:#dfe8ff;color:#2a3d72}\n.tag.p{background:#ffe9c7;color:#7a5410}\n.replay{font-family:'League Spartan';font-weight:700;font-size:16px;padding:9px 16px;border-radius:12px;border:2px solid var(--navy);color:var(--navy)}\n.replay:hover{background:var(--navy);color:#fff}\n.intro{display:flex;flex-direction:column;justify-content:center;height:100%;gap:10px;color:var(--muted);font-size:16px}\n.intro b{color:var(--navy);font-family:'League Spartan';font-size:24px}\n.fin{margin-top:14px;background:var(--okl);color:#145c40;border-radius:14px;padding:12px 16px;font-size:15px;display:none}\n.fin.show{display:block;animation:in .5s}\n@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n.dot{transition:transform 0s}\n.crowd circle{animation:crowd linear infinite}\n@keyframes crowd{from{transform:translateX(450px)}to{transform:translateX(-40px)}}\n.fade{transition:opacity .5s}\n@media (max-width:760px){.wrap{padding:14px 12px 18px}h1{font-size:25px}.head{margin-bottom:10px}.count{font-size:13px;padding:4px 10px}.consigne{font-size:15px;margin-bottom:10px}.line{grid-template-columns:repeat(3,1fr);row-gap:10px;margin-bottom:12px}.line:before{display:none}.st .ic{width:46px;height:46px}.st .ic svg{width:24px;height:24px}.st span{font-size:12px}.panel{grid-template-columns:1fr;border-radius:18px}.stage{min-height:0;border-right:0;border-bottom:1px solid var(--line)}.side{padding:14px 16px}.side h2{font-size:22px;margin-bottom:8px}.steps li{font-size:14px;padding:6px 10px 6px 32px}.steps li:before{left:8px;top:7px}.legend{font-size:11px;left:8px;bottom:6px}.replay{font-size:14px;padding:7px 12px}.intro{font-size:15px}.intro b{font-size:20px}.fin{font-size:14px}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"head\">\n    <div><div class=\"kick\">Schéma interactif · Les placements</div><h1>Du hall à la voiture : où se place l’agent ?</h1></div>\n    <div class=\"count\" id=\"count\">0 / 6 passages vus</div>\n  </div>\n  <p class=\"consigne\">Cliquez sur chaque passage du parcours pour voir, en mouvement, la place de l’agent et la raison de ce choix.</p>\n  <div class=\"line\" id=\"line\"></div>\n  <div class=\"panel\">\n    <div class=\"stage\" id=\"stage\"></div>\n    <div class=\"side\" id=\"side\"><div class=\"intro\"><b>Six passages, deux logiques.</b>À chaque passage, l’agent choisit sa place pour <strong>guider</strong> le client ou pour le <strong>protéger</strong>. Jamais par habitude.</div></div>\n  </div>\n  <div class=\"fin\" id=\"done\"><b>Parcours complet.</b> Retenez la règle : chaque placement sert à guider le client ou à le protéger.</div>\n</div>\n<script>\n(function(){\n  var NAVY='#1c2c5a',GOLD='#c9a24a';\n  function dot(id,l,fill,tf){return '<g id=\"'+id+'\" class=\"dot\"><circle r=\"14\" fill=\"'+fill+'\" stroke=\"#fff\" stroke-width=\"3\"/><text y=\"5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"'+tf+'\" font-family=\"League Spartan,Poppins,sans-serif\">'+l+'</text></g>'}\n  var AG=dot('ag','A',GOLD,'#0f1b3d'),CL=dot('cl','C',NAVY,'#fff');\n  var FLOOR='<rect width=\"420\" height=\"260\" fill=\"none\"/>';\n  var IC={\n    door:'<path d=\"M18 8h28v50H18z\"/><circle cx=\"40\" cy=\"34\" r=\"2.5\" fill=\"currentColor\"/><path d=\"M8 58h48\"/>',\n    rev:'<circle cx=\"32\" cy=\"32\" r=\"22\"/><path d=\"M32 10v44M10 32h44\"/>',\n    lift:'<rect x=\"12\" y=\"6\" width=\"40\" height=\"52\" rx=\"3\"/><path d=\"M32 6v52M20 24l4-6 4 6M36 40l4 6 4-6\"/>',\n    esc:'<path d=\"M6 54h12l26-32h14\"/><path d=\"M38 10h14v14\"/>',\n    crowd:'<circle cx=\"16\" cy=\"22\" r=\"6\"/><circle cx=\"32\" cy=\"18\" r=\"6\"/><circle cx=\"48\" cy=\"22\" r=\"6\"/><path d=\"M6 46c0-8 4-14 10-14s10 6 10 14M22 42c0-8 4-14 10-14s10 6 10 14M38 46c0-8 4-14 10-14s10 6 10 14\"/>',\n    car:'<path d=\"M8 42l6-14q2-4 8-4h20q6 0 8 4l6 14v8H8z\"/><circle cx=\"20\" cy=\"50\" r=\"5\" fill=\"currentColor\"/><circle cx=\"44\" cy=\"50\" r=\"5\" fill=\"currentColor\"/>'\n  };\n  var SC=[\n  {ic:'door',name:'Porte classique',l:'g',\n   steps:['L’agent arrive le premier à la porte et l’ouvre.','Il s’efface sur le côté.','Le client passe en premier.','L’agent suit et referme.'],\n   svg:'<rect x=\"200\" y=\"0\" width=\"14\" height=\"95\" fill=\"#c9c2b2\"/><rect x=\"200\" y=\"165\" width=\"14\" height=\"95\" fill=\"#c9c2b2\"/><line id=\"leaf\" x1=\"207\" y1=\"95\" x2=\"207\" y2=\"165\" stroke=\"'+NAVY+'\" stroke-width=\"6\" stroke-linecap=\"round\" style=\"transform-origin:207px 95px\"/><text x=\"100\" y=\"246\" font-size=\"13\" fill=\"#8a91a3\" text-anchor=\"middle\" font-family=\"Poppins\">Hall bagages</text><text x=\"320\" y=\"246\" font-size=\"13\" fill=\"#8a91a3\" text-anchor=\"middle\" font-family=\"Poppins\">Hall public</text>',\n   init:{ag:[90,110],cl:[50,160]},\n   tl:[[100,0,function(){mv('ag',170,60,900);mv('cl',110,140,1000)}],[1000,0,function(){rot('leaf',90,600)}],[1800,1,function(){mv('ag',158,32,500)}],[2500,2,function(){mv('cl',320,135,1500)}],[4100,3,function(){mv('ag',290,95,1200);setTimeout(function(){rot('leaf',0,600)},700)}]]},\n  {ic:'rev',name:'Porte tambour',l:'p',\n   steps:['Exception : l’agent s’engage le premier pour lancer le mouvement.','Le client suit, dans le compartiment suivant.','L’agent l’attend à la sortie : le client ne s’est jamais engagé seul.'],\n   svg:'<rect x=\"203\" y=\"0\" width=\"14\" height=\"72\" fill=\"#c9c2b2\"/><rect x=\"203\" y=\"188\" width=\"14\" height=\"72\" fill=\"#c9c2b2\"/><circle cx=\"210\" cy=\"130\" r=\"60\" fill=\"#fff\" stroke=\"#b9bfcc\" stroke-width=\"4\"/><g id=\"wing\" style=\"transform-origin:210px 130px\"><path d=\"M210 72v116M152 130h116\" stroke=\"'+NAVY+'\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><circle cx=\"210\" cy=\"130\" r=\"6\" fill=\"'+NAVY+'\"/>',\n   init:{ag:[70,112],cl:[40,150]},\n   tl:[[100,0,function(){mv('ag',174,130,800);mv('cl',110,140,1000)}],[950,0,function(){rot('wing',-270,3900,'linear');arc('ag',210,130,36,180,0,2600)}],[2200,1,function(){mv('cl',174,130,250);setTimeout(function(){arc('cl',210,130,36,180,0,2600)},260)}],[3600,2,function(){mv('ag',300,108,700)}],[5100,2,function(){mv('cl',300,150,700)}]]},\n  {ic:'lift',name:'Ascenseur',l:'g',\n   steps:['L’agent tient la porte.','Le client entre le premier et choisit sa place.','L’agent entre en dernier.','À l’arrivée, l’agent sort le premier…','…et indique tout de suite la direction.'],\n   svg:'<rect x=\"240\" y=\"55\" width=\"110\" height=\"150\" rx=\"6\" fill=\"#fff\" stroke=\"#b9bfcc\" stroke-width=\"4\"/><rect x=\"262\" y=\"22\" width=\"66\" height=\"26\" rx=\"6\" fill=\"#0f1b3d\"/><text id=\"lvl\" x=\"295\" y=\"41\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#e2c47a\" font-family=\"League Spartan,Poppins\">0</text><rect id=\"dt\" x=\"234\" y=\"55\" width=\"10\" height=\"75\" fill=\"'+NAVY+'\"/><rect id=\"db\" x=\"234\" y=\"130\" width=\"10\" height=\"75\" fill=\"'+NAVY+'\"/><g id=\"arrow\" class=\"fade\" style=\"opacity:0\"><path d=\"M150 100 H70\" stroke=\"'+GOLD+'\" stroke-width=\"5\" stroke-dasharray=\"8 7\" stroke-linecap=\"round\"/><path d=\"M70 100 l14 -10 v20z\" fill=\"'+GOLD+'\"/><text x=\"110\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#7a5410\" font-family=\"Poppins\">par ici</text></g>',\n   init:{ag:[150,80],cl:[110,160]},\n   tl:[[100,0,function(){mv('dt',0,-60,600);mv('db',0,60,600);mv('ag',212,45,800);mv('cl',180,150,900)}],[1000,1,function(){mv('cl',318,165,1300)}],[2400,2,function(){mv('ag',272,92,900)}],[3400,2,function(){mv('dt',0,0,600);mv('db',0,0,600)}],[4100,3,function(){document.getElementById('lvl').textContent='−1'}],[4700,3,function(){mv('dt',0,-60,600);mv('db',0,60,600);setTimeout(function(){mv('ag',196,100,800)},500)}],[6000,4,function(){fade('arrow',1);mv('cl',220,160,800)}],[7000,4,function(){mv('ag',40,100,1500);mv('cl',60,150,1600)}]]},\n  {ic:'esc',name:'Escalator',l:'p',\n   steps:['À la montée, l’agent se tient derrière le client.','Il est en contrebas : prêt à amortir un déséquilibre.','À la descente, il passe devant…','…toujours en contrebas du client.'],\n   svg:'<path d=\"M0 232 H62 L358 70 H420\" stroke=\"#b9bfcc\" stroke-width=\"40\" fill=\"none\" stroke-linejoin=\"round\" opacity=\".35\"/><g stroke=\"#c9ccd6\" stroke-width=\"2\">'+(function(){var s='';for(var i=0;i<15;i++){var x=72+i*20,y=227-i*10.9;s+='<path d=\"M'+(x-8)+' '+(y-16)+' l16 30\"/>'}return s})()+'</g><path d=\"M0 232 H62 L358 70 H420\" stroke=\"'+NAVY+'\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"2 8\"/><text id=\"phase\" x=\"22\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#0f1b3d\" font-family=\"League Spartan,Poppins\">MONTÉE ↗</text><g id=\"low\" class=\"fade\" style=\"opacity:0\"><text x=\"0\" y=\"0\" font-size=\"13\" font-weight=\"600\" fill=\"#7a5410\" font-family=\"Poppins\">en contrebas</text></g>',\n   init:{ag:[60,232],cl:[100,214]},\n   tl:[[100,0,function(){mv('cl',300,103,3200);mv('ag',262,124,3200)}],[2000,1,function(){mv('low',0,0,0);place('low',226,152);fade('low',1)}],[3800,2,function(){fade('low',0);fade('ag',0);fade('cl',0);document.getElementById('phase').textContent='DESCENTE ↙'}],[4400,2,function(){place('ag',318,92);place('cl',352,74);fade('ag',1);fade('cl',1)}],[4700,2,function(){mv('ag',120,195,3200);mv('cl',156,175,3200)}],[6500,3,function(){place('low',60,224);fade('low',1)}]]},\n  {ic:'crowd',name:'Hall bondé',l:'p',\n   steps:['Un vol vient d’arriver : le flux des voyageurs est dense.','L’agent marche entre le client et le flux.','C’est lui qui absorbe les frôlements, jamais le client.'],\n   svg:'<rect x=\"0\" y=\"22\" width=\"420\" height=\"78\" fill=\"#e4e7ef\" opacity=\".6\"/><text x=\"408\" y=\"16\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"#8a91a3\" font-family=\"Poppins\">← flux des voyageurs</text><g class=\"crowd\">'+(function(){var s='',ys=[38,62,86,48,74,40,90,58,80,66,44,84];for(var i=0;i<12;i++){s+='<circle cx=\"0\" cy=\"'+ys[i]+'\" r=\"11\" fill=\"#9aa3b5\" style=\"animation-duration:7s;animation-delay:-'+(i*.58)+'s\"/>'}return s})()+'</g><path d=\"M0 112 H420\" stroke=\"'+GOLD+'\" stroke-width=\"2\" stroke-dasharray=\"6 6\" opacity=\".7\"/>',\n   init:{ag:[-20,124],cl:[-20,170]},\n   tl:[[300,0,function(){}],[1200,1,function(){mv('ag',360,124,5200);mv('cl',360,170,5200)}],[3600,2,function(){}]]},\n  {ic:'car',name:'Le véhicule',l:'p',\n   steps:['L’agent ouvre la portière arrière droite : la place d’honneur.','Sa main protège le haut du cadre pendant que le client s’installe.','Portière fermée, il reste en position…','…jusqu’à ce que la voiture ait disparu.'],\n   svg:'<rect x=\"0\" y=\"0\" width=\"420\" height=\"190\" fill=\"#e4e7ef\" opacity=\".5\"/><path d=\"M0 190 H420\" stroke=\"#c9c2b2\" stroke-width=\"6\"/><g id=\"car\"><rect x=\"200\" y=\"95\" width=\"180\" height=\"74\" rx=\"24\" fill=\"'+NAVY+'\"/><rect x=\"330\" y=\"104\" width=\"30\" height=\"56\" rx=\"8\" fill=\"#7f8db5\"/><rect x=\"222\" y=\"104\" width=\"22\" height=\"56\" rx=\"7\" fill=\"#7f8db5\"/><g id=\"pass\" class=\"fade\" style=\"opacity:0\"><circle cx=\"276\" cy=\"146\" r=\"11\" fill=\"#fff\"/><text x=\"276\" y=\"151\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"'+NAVY+'\" font-family=\"League Spartan,Poppins\">C</text></g><line id=\"cdoor\" x1=\"252\" y1=\"169\" x2=\"302\" y2=\"169\" stroke=\"'+GOLD+'\" stroke-width=\"6\" stroke-linecap=\"round\" style=\"transform-origin:302px 169px\"/></g><g id=\"hand\" class=\"fade\" style=\"opacity:0\"><path d=\"M246 176 q20 -16 40 0\" stroke=\"'+GOLD+'\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"196\" y=\"152\" text-anchor=\"end\" font-size=\"13\" font-weight=\"600\" fill=\"#7a5410\" font-family=\"Poppins\">main sur le cadre →</text></g>',\n   init:{ag:[120,224],cl:[60,236]},\n   tl:[[100,0,function(){mv('ag',224,200,900);mv('cl',150,232,1000)}],[1000,0,function(){rot('cdoor',-65,600)}],[1800,1,function(){fade('hand',1);mv('cl',262,226,900)}],[2800,1,function(){mv('cl',276,150,700);setTimeout(function(){fade('cl',0);fade('pass',1)},500)}],[3900,2,function(){fade('hand',0);rot('cdoor',0,500);mv('ag',218,206,400)}],[4700,3,function(){mv('car',330,0,2600,'cubic-bezier(.55,0,.8,.4)')}],[7600,3,function(){mv('ag',90,214,1400)}]]}\n  ];\n  var stage=document.getElementById('stage'),side=document.getElementById('side'),line=document.getElementById('line');\n  var timers=[],token=0,seen={},cur=-1;\n  function el(id){return stage.querySelector('#'+id)}\n  function place(id,x,y){var e=el(id);e.style.transition='none';e.style.transform='translate('+x+'px,'+y+'px)'}\n  function mv(id,x,y,d,ease){var e=el(id);e.style.transition='transform '+d+'ms '+(ease||'cubic-bezier(.45,.05,.35,1)');e.style.transform='translate('+x+'px,'+y+'px)'}\n  function rot(id,deg,d,ease){var e=el(id);e.style.transition='transform '+d+'ms '+(ease||'ease-in-out');e.style.transform='rotate('+deg+'deg)'}\n  function fade(id,o){var e=el(id),t=e.style.transition;e.style.transition=(t&&t!=='none'?t+',':'')+'opacity .5s';e.style.opacity=o}\n  function arc(id,cx,cy,r,a0,a1,d){var e=el(id),t0=Date.now(),my=token;e.style.transition='none';\n    function f(){if(my!==token)return;var p=Math.min(1,(Date.now()-t0)/d),a=(a0+(a1-a0)*p)*Math.PI/180;e.style.transform='translate('+(cx+r*Math.cos(a))+'px,'+(cy+r*Math.sin(a))+'px)';if(p<1)setTimeout(f,16)}\n    f()}\n  function setStep(k){var li=side.querySelectorAll('.steps li');for(var i=0;i<li.length;i++){li[i].className=i<k?'done':i===k?'now':''}}\n  function play(n){\n    token++;timers.forEach(clearTimeout);timers=[];cur=n;var s=SC[n];\n    stage.innerHTML='<svg viewBox=\"0 0 420 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"'+s.name+'\">'+FLOOR+s.svg+CL+AG+'</svg><div class=\"legend\"><span><i style=\"background:'+GOLD+'\"></i>Agent</span><span><i style=\"background:'+NAVY+'\"></i>Client</span></div>';\n    side.innerHTML='<small>Passage '+(n+1)+' / 6</small><h2>'+s.name+'</h2><ol class=\"steps\">'+s.steps.map(function(t,i){return '<li data-n=\"'+(i+1)+'\">'+t+'</li>'}).join('')+'</ol><div class=\"foot\"><span class=\"tag '+s.l+'\" id=\"tag\">Logique : '+(s.l==='g'?'guider':'protéger')+'</span><button class=\"replay\" id=\"rp\">↻ Revoir</button></div>';\n    document.getElementById('rp').addEventListener('click',function(){play(n)});\n    place('ag',s.init.ag[0],s.init.ag[1]);place('cl',s.init.cl[0],s.init.cl[1]);\n    var last=0,my=token;\n    s.tl.forEach(function(st){last=Math.max(last,st[0]);timers.push(setTimeout(function(){if(my!==token)return;setStep(st[1]);st[2]()},st[0]+60))});\n    timers.push(setTimeout(function(){if(my!==token)return;setStep(99);document.getElementById('tag').classList.add('show');markSeen(n)},last+1800));\n    var sts=line.querySelectorAll('.st');for(var i=0;i<sts.length;i++)sts[i].classList.toggle('act',i===n);\n  }\n  function markSeen(n){\n    seen[n]=1;line.querySelectorAll('.st')[n].classList.add('seen');\n    var c=Object.keys(seen).length,ce=document.getElementById('count');ce.textContent=c+' / 6 passages vus';\n    if(c===6&&!ce.classList.contains('full')){ce.classList.add('full');ce.textContent='6 / 6 · parcours complet ✓';document.getElementById('done').classList.add('show');complete()}\n  }\n  function complete(){\n    try{var A=window.SCORMSTACK||(window.parent!==window&&window.parent.SCORMSTACK);if(A&&A.markBlockCompleted)Promise.resolve(A.markBlockCompleted({mode:'SUCCESS'})).catch(function(){})}catch(e){}\n  }\n  line.innerHTML=SC.map(function(s,i){return '<button class=\"st\" data-i=\"'+i+'\"><span class=\"ic\"><svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\">'+IC[s.ic]+'</svg></span><span>'+s.name+'</span></button>'}).join('');\n  Array.prototype.forEach.call(line.querySelectorAll('.st'),function(b){b.addEventListener('click',function(){play(+b.getAttribute('data-i'))})});\n  stage.innerHTML='<svg viewBox=\"0 0 420 260\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\".9\"><path d=\"M40 200 C120 200 120 60 210 60 S300 200 380 200\" stroke=\"'+GOLD+'\" stroke-width=\"4\" fill=\"none\" stroke-dasharray=\"10 9\"><animate attributeName=\"stroke-dashoffset\" from=\"38\" to=\"0\" dur=\"1.2s\" repeatCount=\"indefinite\"/></path><circle cx=\"40\" cy=\"200\" r=\"9\" fill=\"'+NAVY+'\"/><circle cx=\"380\" cy=\"200\" r=\"9\" fill=\"'+GOLD+'\"/><text x=\"14\" y=\"232\" text-anchor=\"start\" font-size=\"14\" font-weight=\"600\" fill=\"#586178\" font-family=\"Poppins\">Hall d’arrivée</text><text x=\"406\" y=\"232\" text-anchor=\"end\" font-size=\"14\" font-weight=\"600\" fill=\"#586178\" font-family=\"Poppins\">Voiture</text></g><text x=\"210\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0f1b3d\" font-family=\"League Spartan,Poppins\">↑ Choisissez un passage</text></svg>';\n})();\n</script>\n</body>\n</html>\n",
+              "title": "Où se place l’agent ?",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "height": "",
+              "settings": {
+                "completionMode": "manual"
+              },
+              "dimension": "auto",
+              "aspectRatio": "16:9",
+              "description": ""
+            },
+            "custom_layout_id": null,
+            "position": 3,
+            "id": "b26",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "db9f593c-5f98-46cd-b349-f11f0f28893d",
+            "title": "",
+            "type": "image",
+            "variant": "carousel",
+            "content": {
+              "text": "<p><strong>Les règles, en situation.</strong> Faites défiler les cinq photos.</p>",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "images": {
+                "image_1": {
+                  "alt": "L’agent tient la porte et laisse passer le client",
+                  "src": "media/porte_classique_b7cb632d-20a9-48e7-b28e-8394d8cff7c7_1b9f6ee7.jpg",
+                  "caption": "Porte classique : vous ouvrez, vous vous effacez, le client passe en premier."
+                },
+                "image_2": {
+                  "alt": "L’agent engage le mouvement de la porte tambour",
+                  "src": "media/porte_tambour_644a1498-c7e2-4009-b665-ea14580e7824_0290c782.jpg",
+                  "caption": "Porte tambour : vous précédez le client pour engager le mouvement."
+                },
+                "image_3": {
+                  "alt": "L’agent à l’entrée de l’ascenseur",
+                  "src": "media/ascenseur_9fcbc792-0a07-4ebc-be90-3d675cedf0aa_c192663f.jpg",
+                  "caption": "Ascenseur : vous entrez en dernier et vous sortez en premier."
+                },
+                "image_4": {
+                  "alt": "L’agent sur l’escalator, en contrebas du client",
+                  "src": "media/escalator_3b98dfca-464d-4c39-be0b-0c8321297185_bcd1e1e0.jpg",
+                  "caption": "Escalator : derrière à la montée, devant à la descente, toujours en contrebas."
+                },
+                "image_5": {
+                  "alt": "L’agent tient la portière arrière de la voiture",
+                  "src": "media/vehicule_portiere_f67d1cff-23f7-48db-91d4-0c9c7611990c_2d4d781d.jpg",
+                  "caption": "Véhicule : arrière droit, main sur le cadre, et vous restez jusqu’au départ."
+                }
+              },
+              "options": {
+                "box_shadow": true,
+                "grid_columns": 3,
+                "show_caption": true,
+                "carousel_loop": true,
+                "carousel_effect": "none",
+                "carousel_autoplay": false,
+                "carousel_autoplay_delay": 3,
+                "carousel_show_navigation": true,
+                "carousel_show_pagination": true
+              }
+            },
+            "custom_layout_id": null,
+            "position": 4,
+            "id": "b27"
+          },
+          {
+            "originalId": "57675c9b-d874-4aa6-a2be-3f7b4462f9ca",
+            "title": "",
+            "type": "matching",
+            "variant": "default",
+            "content": {
+              "title": "Test - Le bon placement",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "idMode": "stable",
+              "grading": {
+                "weight": 1,
+                "showAnswer": "always",
+                "maxAttempts": 3,
+                "partialCredit": true
+              },
+              "settings": {
+                "shuffleLeft": false,
+                "columnsRatio": "1/3",
+                "showProgress": true,
+                "shuffleRight": true,
+                "completionMode": "tried",
+                "showInstructions": true,
+                "allowMultipleConnections": false
+              },
+              "solution": "Chaque place répond à guider ou protéger. Retrouvez la logique, et vous retrouverez le bon geste dans une situation nouvelle.",
+              "leftColumn": [
+                {
+                  "id": "l0",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Porte tambour</p>"
+                },
+                {
+                  "id": "l1",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Entrée d’ascenseur</p>"
+                },
+                {
+                  "id": "l2",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Sortie d’ascenseur</p>"
+                },
+                {
+                  "id": "l3",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Montée d’escalator</p>"
+                },
+                {
+                  "id": "l4",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Descente d’escalator</p>"
+                },
+                {
+                  "id": "l5",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Hall bondé</p>"
+                }
+              ],
+              "nextLeftId": 6,
+              "nextRightId": 6,
+              "rightColumn": [
+                {
+                  "id": "r0",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Je précède le client</p>"
+                },
+                {
+                  "id": "r1",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>J’entre en dernier</p>"
+                },
+                {
+                  "id": "r2",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Je sors en premier</p>"
+                },
+                {
+                  "id": "r3",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Je me tiens derrière lui</p>"
+                },
+                {
+                  "id": "r4",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Je me tiens devant lui</p>"
+                },
+                {
+                  "id": "r5",
+                  "alt": "",
+                  "type": "text",
+                  "content": "<p>Je marche entre lui et le flux</p>"
+                }
+              ],
+              "instructions": "Reliez chaque situation à la place de l’agent.",
+              "correctMatches": [
+                {
+                  "leftId": "l0",
+                  "rightId": "r0",
+                  "explanation": "Protéger : le client ne s’engage jamais seul dans le mécanisme."
+                },
+                {
+                  "leftId": "l1",
+                  "rightId": "r1",
+                  "explanation": "Guider : le client choisit sa place en premier."
+                },
+                {
+                  "leftId": "l2",
+                  "rightId": "r2",
+                  "explanation": "Guider : vous indiquez tout de suite la direction."
+                },
+                {
+                  "leftId": "l3",
+                  "rightId": "r3",
+                  "explanation": "Protéger : vous êtes en contrebas, prêt à amortir."
+                },
+                {
+                  "leftId": "l4",
+                  "rightId": "r4",
+                  "explanation": "Protéger : toujours en contrebas du client."
+                },
+                {
+                  "leftId": "l5",
+                  "rightId": "r5",
+                  "explanation": "Protéger : c’est vous qui absorbez les frôlements."
+                }
+              ],
+              "grade_required": 0.7,
+              "leftColumnTitle": "La situation",
+              "rightColumnTitle": "La place de l’agent"
+            },
+            "custom_layout_id": null,
+            "position": 5,
+            "id": "b28",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "62f99df4-65d9-4f61-a2ea-e07eefe1235a",
+            "title": "",
+            "type": "navigation_button",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "text": "Leçon 4 : durer sans se blesser",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "center",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "size": "large",
+                "width": "auto",
+                "variant": "filled",
+                "buttonColor": ""
+              },
+              "actionType": "next_slide",
+              "externalUrl": "",
+              "targetSlide": null,
+              "autoContinue": false,
+              "enablementCondition": "previous_block",
+              "reloadLmsPageOnFinish": false
+            },
+            "custom_layout_id": null,
+            "position": 6,
+            "id": "b29"
+          }
+        ],
+        "variantIndices": null
+      },
+      {
+        "id": "81931dcb-3b24-4b27-b53e-513933f5764b",
+        "title": "Leçon 4 · Durer sans se blesser",
+        "content": {},
+        "duration": 0,
+        "course_id": "bb562c1e-ee3c-4610-9c90-d983beba2d9c",
+        "created_at": "2026-10-21T09:36:08.21888+00:00",
+        "objectives": [],
+        "section_id": null,
+        "slide_type": "content",
+        "updated_at": "2026-10-21T09:36:08.21888+00:00",
+        "order_index": 4,
+        "variant_ids": null,
+        "blocks": [
+          {
+            "originalId": "f8dfd617-75f7-49c7-a249-05ef202cdacf",
+            "title": "",
+            "type": "slide_intro",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "title": "Leçon 4 · Durer sans se blesser",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "showLesson": false,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "showObjectives": true,
+                "backgroundColor": "",
+                "contentMaxWidth": 3,
+                "showTableOfContent": false
+              },
+              "duration": 300,
+              "objectives": [
+                "Soulever une charge en six temps",
+                "Distinguer un geste sûr d’un geste à risque"
+              ]
+            },
+            "custom_layout_id": null,
+            "position": 0,
+            "id": "b30"
+          },
+          {
+            "originalId": "ad0e1176-f00e-4a23-a2fe-42424f201d31",
+            "title": "",
+            "type": "audio",
+            "variant": "podcast",
+            "content": {
+              "src": "media/Mission_VIP_L4_intro_d3983c44-15c4-4dad-a5dc-cdd073c11a07_86df277b.mp3",
+              "loop": false,
+              "title": "Écoutez avant de commencer · 1 min",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "images": {},
+              "caption": "<p></p>",
+              "options": {},
+              "autoplay": false,
+              "settings": {
+                "completionMode": "completed"
+              },
+              "showSpeed": false,
+              "showTitle": true,
+              "transcript": "Quatre heures debout, parfois d'affilée. Des valises qui pèsent jusqu'à vingt-trois kilos. Et les mêmes gestes, répétés des milliers de fois par an. Le métier d'agent d'accueil est aussi un métier physique. Un geste mal fait ne se voit pas tout de suite. Mais il finit toujours par coûter cher : au dos de l'agent, et à l'image du service, car un agent qui force, cela se remarque.\n\nLa règle de base tient en une phrase : au-delà de quinze kilos, on porte à deux, ou on prend un chariot. Et pour tout ce que l'on soulève seul, il existe une méthode en six temps : s'approcher, plier les jambes, saisir, se relever, pivoter, poser. Chaque temps protège une articulation. Sauter une étape, c'est reporter l'effort sur le dos.\n\nVous allez découvrir ces six temps un par un, avec la valise de Monsieur Delcourt. Puis viendront deux tests : remettre les six temps dans l'ordre, et trier les gestes sûrs des gestes à risque. Gardez une idée en tête : le geste sûr est aussi le plus élégant. Ces réflexes ne remplacent pas une formation à la prévention des risques physiques, mais ils sont la base du métier.",
+              "showProgress": true,
+              "showTranscript": true,
+              "showVisualization": true
+            },
+            "custom_layout_id": null,
+            "position": 1,
+            "id": "b31"
+          },
+          {
+            "originalId": "469f5171-df67-4f1f-9f76-c64bffc0127e",
+            "title": "",
+            "type": "list",
+            "variant": "icon",
+            "content": {
+              "items": [
+                {
+                  "id": "item-1",
+                  "icon": "clock",
+                  "content": "<p><strong>4 heures et plus debout</strong>, parfois d’affilée.</p>"
+                },
+                {
+                  "id": "item-2",
+                  "icon": "briefcase",
+                  "content": "<p><strong>Jusqu’à 23 kg</strong> pour une valise en soute.</p>"
+                },
+                {
+                  "id": "item-3",
+                  "icon": "users",
+                  "content": "<p><strong>Au-delà de 15 kg</strong>, on porte à deux, ou on prend un chariot.</p>"
+                },
+                {
+                  "id": "item-4",
+                  "icon": "arrow-path",
+                  "content": "<p><strong>Les mêmes gestes</strong>, des milliers de fois par an : un geste mal fait finit par coûter cher, au dos et à l’image du service.</p>"
+                }
+              ],
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "options": {
+                "columns": 2,
+                "iconSize": "md",
+                "markerSize": 36,
+                "markerColor": "",
+                "markerStyle": "disc",
+                "iconPosition": "left",
+                "showDividers": false
+              }
+            },
+            "custom_layout_id": null,
+            "position": 2,
+            "id": "b32"
+          },
+          {
+            "originalId": "7813757e-14c9-405a-8b2c-1c78584cfac7",
+            "title": "",
+            "type": "flow",
+            "variant": "default",
+            "content": {
+              "intro": {
+                "media": {
+                  "url": "media/soulever_valise_a4ab1a4d-33fb-479b-91f7-fbaf1a10a346_5124a711.jpg",
+                  "type": "image",
+                  "width": 80,
+                  "caption": "",
+                  "position": "center",
+                  "verticalAlign": "middle",
+                  "clickToEnlarge": true
+                },
+                "content": "<h2>Soulever en six temps</h2><p>Valise de 20 kg, client qui regarde : chaque temps protège une articulation. <strong>Sauter une étape, c’est reporter l’effort sur le dos.</strong></p>"
+              },
+              "outro": {
+                "media": null,
+                "content": "<h3>Six temps, dans cet ordre, à chaque fois</h3><p>Approcher, plier, saisir, se relever, pivoter, poser. Même pour une charge qui semble légère.</p>",
+                "completionMessage": "Bien joué !"
+              },
+              "steps": [
+                {
+                  "id": "s1",
+                  "media": null,
+                  "title": "1",
+                  "content": "<h2>1 · S’approcher</h2><p>Au plus près de la charge, <strong>pieds de part et d’autre</strong>. Plus la charge est loin du corps, plus le dos travaille.</p>"
+                },
+                {
+                  "id": "s2",
+                  "media": null,
+                  "title": "2",
+                  "content": "<h2>2 · Plier les jambes</h2><p><strong>Dos droit</strong> : ce sont les cuisses qui travaillent, jamais le dos.</p>"
+                },
+                {
+                  "id": "s3",
+                  "media": null,
+                  "title": "3",
+                  "content": "<h2>3 · Saisir</h2><p>Fermement, par la poignée ou la base, <strong>charge tenue près du corps</strong>.</p>"
+                },
+                {
+                  "id": "s4",
+                  "media": null,
+                  "title": "4",
+                  "content": "<h2>4 · Se relever</h2><p>En poussant sur les jambes, <strong>sans à-coup</strong>.</p>"
+                },
+                {
+                  "id": "s5",
+                  "media": null,
+                  "title": "5",
+                  "content": "<h2>5 · Pivoter avec les pieds</h2><p>On tourne tout le corps d’un bloc. <strong>Jamais le buste seul</strong> : torsion et poids, c’est la combinaison la plus souvent liée aux douleurs lombaires.</p>"
+                },
+                {
+                  "id": "s6",
+                  "media": null,
+                  "title": "6",
+                  "content": "<h2>6 · Poser</h2><p>En repliant les jambes, dos toujours droit : <strong>le mouvement inverse exact</strong> du soulèvement.</p>"
+                }
+              ],
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "center",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "allowSkip": false,
+                "showIntro": true,
+                "showOutro": true,
+                "autoPlayAudio": false,
+                "completionMode": "tried",
+                "showNavigation": true,
+                "showNextButton": true,
+                "navigationStyle": "dots",
+                "showProgressBar": true,
+                "showStepNumbers": true,
+                "transitionEffect": "cards",
+                "showPreviousButton": true
+              }
+            },
+            "custom_layout_id": null,
+            "position": 3,
+            "id": "b33"
+          },
+          {
+            "originalId": "eaa794f9-dc13-4327-ab7b-e52ea1946354",
+            "title": "",
+            "type": "sorting",
+            "variant": "default",
+            "content": {
+              "items": [
+                {
+                  "id": "i1",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>S’approcher au plus près, pieds de part et d’autre</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "i2",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Plier les jambes, dos droit</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "i3",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Saisir fermement, charge près du corps</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "i4",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Se relever en poussant sur les jambes</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "i5",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Pivoter avec les pieds, jamais avec le buste</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "i6",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Poser en repliant les jambes</p>",
+                  "imageContent": ""
+                }
+              ],
+              "title": "Test - Remettez les six temps dans l’ordre",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "grading": {
+                "weight": 1,
+                "showAnswer": "always",
+                "maxAttempts": 3,
+                "partialCredit": true
+              },
+              "settings": {
+                "direction": "vertical",
+                "shuffleItems": true,
+                "completionMode": "tried",
+                "showMoveButtons": true,
+                "showInstructions": true,
+                "showPositionInputs": false
+              },
+              "solution": "<p>Approcher, plier, saisir, se relever, pivoter, poser. Chaque temps protège une articulation : sauter une étape, c’est reporter l’effort sur le dos.</p>",
+              "correctOrder": [
+                "i1",
+                "i2",
+                "i3",
+                "i4",
+                "i5",
+                "i6"
+              ],
+              "instructions": "Faites glisser les étapes, ou utilisez les flèches, pour soulever la valise de 20 kg de M. Delcourt.",
+              "grade_required": 1
+            },
+            "custom_layout_id": null,
+            "position": 4,
+            "id": "b34",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "f2fce9e2-67cb-45b1-b07a-bd40640aaaa1",
+            "title": "",
+            "type": "categorization",
+            "variant": "checklist",
+            "content": {
+              "items": [
+                {
+                  "id": "g1",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Plier les jambes, dos droit, pour soulever la valise</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "g2",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Se pencher depuis la taille, jambes tendues</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "g3",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Tourner le buste charge en main, pieds fixes</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "g4",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Prendre un chariot pour trois bagages</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "g5",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Porter seul 18 kg pour aller plus vite</p>",
+                  "imageContent": ""
+                },
+                {
+                  "id": "g6",
+                  "alt": "",
+                  "type": "text",
+                  "textContent": "<p>Alterner discrètement ses appuis pendant 30 minutes d’attente</p>",
+                  "imageContent": ""
+                }
+              ],
+              "title": "Test - Geste sûr ou geste à risque ?",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "grading": {
+                "weight": 1,
+                "showAnswer": "always",
+                "maxAttempts": 3,
+                "partialCredit": true
+              },
+              "settings": {
+                "shuffleItems": true,
+                "completionMode": "tried",
+                "itemDisplayStyle": "pills",
+                "showInstructions": true,
+                "immediateFeedback": true,
+                "shuffleCategories": false
+              },
+              "solution": "<p>Le geste sûr est aussi le plus élégant. Forcer se voit toujours.</p>",
+              "categories": [
+                {
+                  "id": "cat-sur",
+                  "name": "Geste sûr",
+                  "description": "Le corps est protégé"
+                },
+                {
+                  "id": "cat-risk",
+                  "name": "Geste à risque",
+                  "description": "Le dos prend tout"
+                }
+              ],
+              "instructions": "Pour chaque situation, choisissez : geste sûr ou geste à risque.",
+              "grade_required": 0.7,
+              "correctAssignments": [
+                {
+                  "itemId": "g1",
+                  "categoryId": "cat-sur",
+                  "explanation": "Ce sont les cuisses qui travaillent, pas le dos."
+                },
+                {
+                  "itemId": "g2",
+                  "categoryId": "cat-risk",
+                  "explanation": "Le dos absorbe seul tout l’effort."
+                },
+                {
+                  "itemId": "g3",
+                  "categoryId": "cat-risk",
+                  "explanation": "Torsion et poids : on pivote avec les pieds."
+                },
+                {
+                  "itemId": "g4",
+                  "categoryId": "cat-sur",
+                  "explanation": "Le chariot est un réflexe, pas une solution de repli."
+                },
+                {
+                  "itemId": "g5",
+                  "categoryId": "cat-risk",
+                  "explanation": "Au-delà de 15 kg, on porte à deux."
+                },
+                {
+                  "itemId": "g6",
+                  "categoryId": "cat-sur",
+                  "explanation": "La charge est répartie, sans que cela se voie."
+                }
+              ]
+            },
+            "custom_layout_id": null,
+            "position": 5,
+            "id": "b35",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "b8a07209-67b3-4132-b05e-cf696dc3e244",
+            "title": "",
+            "type": "callout",
+            "variant": "default",
+            "content": {
+              "icon": "information-circle",
+              "type": "info",
+              "title": "Une sensibilisation",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "content": "<p>Cette leçon donne les bons réflexes du métier. Elle <strong>ne remplace pas une formation dédiée à la prévention des risques physiques</strong>, que chaque agent est encouragé à suivre.</p>",
+              "iconPosition": "left"
+            },
+            "custom_layout_id": null,
+            "position": 6,
+            "id": "b36"
+          },
+          {
+            "originalId": "a63bb6e4-3f68-4579-9ff5-f66194a010a4",
+            "title": "",
+            "type": "navigation_button",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "text": "Relever le défi final",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "center",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "size": "large",
+                "width": "auto",
+                "variant": "filled",
+                "buttonColor": ""
+              },
+              "actionType": "next_slide",
+              "externalUrl": "",
+              "targetSlide": null,
+              "autoContinue": false,
+              "enablementCondition": "previous_block",
+              "reloadLmsPageOnFinish": false
+            },
+            "custom_layout_id": null,
+            "position": 7,
+            "id": "b37"
+          }
+        ],
+        "variantIndices": null
+      },
+      {
+        "id": "614b7785-3d38-43d9-8ca6-c14f368447cc",
+        "title": "Défi final et débrief",
+        "content": {},
+        "duration": 0,
+        "course_id": "bb562c1e-ee3c-4610-9c90-d983beba2d9c",
+        "created_at": "2026-10-21T09:36:10.205499+00:00",
+        "objectives": [],
+        "section_id": null,
+        "slide_type": "content",
+        "updated_at": "2026-10-21T09:36:10.205499+00:00",
+        "order_index": 5,
+        "variant_ids": null,
+        "blocks": [
+          {
+            "originalId": "1a15846d-0100-46ce-a114-0acbb2ac52c2",
+            "title": "",
+            "type": "slide_intro",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "title": "Défi final : Mission Delcourt",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "showLesson": false,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "showObjectives": true,
+                "backgroundColor": "",
+                "contentMaxWidth": 3,
+                "showTableOfContent": false
+              },
+              "duration": 240,
+              "objectives": [
+                "Prendre les bonnes décisions sur une mission complète",
+                "Obtenir votre médaille d’agent VIP"
+              ]
+            },
+            "custom_layout_id": null,
+            "position": 0,
+            "id": "b38"
+          },
+          {
+            "originalId": "e8b55091-5f72-4e6a-9a30-36bb05b402e0",
+            "title": "",
+            "type": "assessment",
+            "variant": "assessment_stack",
+            "content": {
+              "name": "Test final - Mission Delcourt",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "weight": null,
+              "settings": {
+                "completionMode": "tried"
+              },
+              "questions": [
+                {
+                  "id": "q1",
+                  "type": "MultipleChoice",
+                  "title": "<p>Vous attendez depuis 25 minutes. Votre téléphone personnel vibre dans votre poche. Que faites-vous ?</p>",
+                  "choices": [
+                    {
+                      "id": "q1a",
+                      "hint": "Exact : silencieux et invisible, sans exception.",
+                      "text": "Je le laisse vibrer, il reste rangé",
+                      "correct": true
+                    },
+                    {
+                      "id": "q1b",
+                      "hint": "Même un coup d’œil se voit : c’est un interdit absolu.",
+                      "text": "Je jette un œil rapide à l’écran",
+                      "correct": false
+                    },
+                    {
+                      "id": "q1c",
+                      "hint": "Vous quittez votre poste au moment où le client peut apparaître.",
+                      "text": "Je réponds discrètement en m’éloignant",
+                      "correct": false
+                    }
+                  ],
+                  "feedback": {
+                    "correct": {
+                      "text": "Bien vu.",
+                      "image": ""
+                    },
+                    "incorrect": {
+                      "text": "Pas tout à fait.",
+                      "image": ""
+                    },
+                    "try_again": {
+                      "text": "Réessayez.",
+                      "image": ""
+                    }
+                  },
+                  "solution": "<p>Le téléphone personnel reste silencieux et invisible pendant toute la mission, sans exception. Même une seconde, le client comprend que votre attention est ailleurs.</p>",
+                  "description": "Une seule réponse.",
+                  "choiceDisplay": "rows"
+                },
+                {
+                  "id": "q2",
+                  "type": "MultipleChoice",
+                  "title": "<p>M. Delcourt approche. Où sont vos mains ?</p>",
+                  "choices": [
+                    {
+                      "id": "q2a",
+                      "hint": "Les mains dans les poches donnent une image de désinvolture.",
+                      "text": "Dans les poches, pour avoir l’air détendu",
+                      "correct": false
+                    },
+                    {
+                      "id": "q2b",
+                      "hint": "Exact : mains visibles, posture disponible.",
+                      "text": "L’une sur l’autre, devant moi",
+                      "correct": true
+                    },
+                    {
+                      "id": "q2c",
+                      "hint": "Les bras croisés ferment la posture.",
+                      "text": "Bras croisés, en position d’attente",
+                      "correct": false
+                    }
+                  ],
+                  "feedback": {
+                    "correct": {
+                      "text": "Bien vu.",
+                      "image": ""
+                    },
+                    "incorrect": {
+                      "text": "Pas tout à fait.",
+                      "image": ""
+                    },
+                    "try_again": {
+                      "text": "Réessayez.",
+                      "image": ""
+                    }
+                  },
+                  "solution": "<p>Les mains restent visibles : le long du corps, l’une sur l’autre devant soi, ou tenant une pancarte. Jamais en poche ni bras croisés.</p>",
+                  "description": "Une seule réponse.",
+                  "choiceDisplay": "rows"
+                },
+                {
+                  "id": "q3",
+                  "type": "MultipleChoice",
+                  "title": "<p>Il vous demande où sont les toilettes, à 30 mètres. Que faites-vous ?</p>",
+                  "choices": [
+                    {
+                      "id": "q3a",
+                      "hint": "L’index pointé est perçu comme abrupt.",
+                      "text": "Je pointe la direction du doigt",
+                      "correct": false
+                    },
+                    {
+                      "id": "q3b",
+                      "hint": "C’est proche : accompagnez-le.",
+                      "text": "Je lui montre le panneau au loin",
+                      "correct": false
+                    },
+                    {
+                      "id": "q3c",
+                      "hint": "Exact : l’information devient un service rendu.",
+                      "text": "« Je vous y conduis », main ouverte",
+                      "correct": true
+                    }
+                  ],
+                  "feedback": {
+                    "correct": {
+                      "text": "Bien vu.",
+                      "image": ""
+                    },
+                    "incorrect": {
+                      "text": "Pas tout à fait.",
+                      "image": ""
+                    },
+                    "try_again": {
+                      "text": "Réessayez.",
+                      "image": ""
+                    }
+                  },
+                  "solution": "<p>Pour un lieu proche, « Je vous y conduis », avec la main ouverte, paume vers le haut. Une information devient un service rendu. Jamais l’index pointé.</p>",
+                  "description": "Une seule réponse.",
+                  "choiceDisplay": "rows"
+                },
+                {
+                  "id": "q4",
+                  "type": "MultipleChoice",
+                  "title": "<p>Il vous tend la main pour vous saluer. Que faites-vous ?</p>",
+                  "choices": [
+                    {
+                      "id": "q4a",
+                      "hint": "Exact : c’est la seule exception à la règle du contact.",
+                      "text": "Je la serre : c’est lui qui l’initie",
+                      "correct": true
+                    },
+                    {
+                      "id": "q4b",
+                      "hint": "On ne touche jamais le client au-delà de la poignée de main.",
+                      "text": "Je la serre, puis je lui prends le bras pour le guider",
+                      "correct": false
+                    },
+                    {
+                      "id": "q4c",
+                      "hint": "La poignée de main qu’il propose est la seule exception acceptée.",
+                      "text": "Je décline poliment : on ne touche pas un client",
+                      "correct": false
+                    }
+                  ],
+                  "feedback": {
+                    "correct": {
+                      "text": "Bien vu.",
+                      "image": ""
+                    },
+                    "incorrect": {
+                      "text": "Pas tout à fait.",
+                      "image": ""
+                    },
+                    "try_again": {
+                      "text": "Réessayez.",
+                      "image": ""
+                    }
+                  },
+                  "solution": "<p>On ne touche jamais un client, sauf la poignée de main qu’il propose lui-même. Ses bagages ne se déplacent pas non plus sans sa demande.</p>",
+                  "description": "Une seule réponse.",
+                  "choiceDisplay": "rows"
+                },
+                {
+                  "id": "q5",
+                  "type": "MultipleChoice",
+                  "title": "<p>Sa valise pèse 20 kg, et il vous regarde. Que faites-vous ?</p>",
+                  "choices": [
+                    {
+                      "id": "q5a",
+                      "hint": "Le geste pressé expose le dos et se voit.",
+                      "text": "Je la soulève vite, pour ne pas le faire attendre",
+                      "correct": false
+                    },
+                    {
+                      "id": "q5b",
+                      "hint": "Exact : au-delà de 15 kg, chariot ou portage à deux.",
+                      "text": "Je prends un chariot, ou je demande de l’aide",
+                      "correct": true
+                    },
+                    {
+                      "id": "q5c",
+                      "hint": "Torsion et poids : la combinaison la plus risquée.",
+                      "text": "Je la soulève et la tourne d’un coup de buste",
+                      "correct": false
+                    }
+                  ],
+                  "feedback": {
+                    "correct": {
+                      "text": "Bien vu.",
+                      "image": ""
+                    },
+                    "incorrect": {
+                      "text": "Pas tout à fait.",
+                      "image": ""
+                    },
+                    "try_again": {
+                      "text": "Réessayez.",
+                      "image": ""
+                    }
+                  },
+                  "solution": "<p>Au-delà de 15 kg, ou en cas de doute : chariot ou portage à deux. Forcer se voit toujours, et expose le dos.</p>",
+                  "description": "Une seule réponse.",
+                  "choiceDisplay": "rows"
+                },
+                {
+                  "id": "q6",
+                  "type": "MultipleChoice",
+                  "title": "<p>Vous arrivez au véhicule. Quelle installation proposez-vous ?</p>",
+                  "choices": [
+                    {
+                      "id": "q6a",
+                      "hint": "La place d’honneur est à l’arrière droit, et on ne repart pas tout de suite.",
+                      "text": "Avant passager, je referme et je repars",
+                      "correct": false
+                    },
+                    {
+                      "id": "q6b",
+                      "hint": "C’est à vous d’ouvrir, et la place d’honneur est à droite.",
+                      "text": "Arrière gauche, il ouvre lui-même",
+                      "correct": false
+                    },
+                    {
+                      "id": "q6c",
+                      "hint": "Exact : place d’honneur, protection, constance jusqu’au bout.",
+                      "text": "Arrière droit, main sur le cadre, je reste jusqu’au départ",
+                      "correct": true
+                    }
+                  ],
+                  "feedback": {
+                    "correct": {
+                      "text": "Bien vu.",
+                      "image": ""
+                    },
+                    "incorrect": {
+                      "text": "Pas tout à fait.",
+                      "image": ""
+                    },
+                    "try_again": {
+                      "text": "Réessayez.",
+                      "image": ""
+                    }
+                  },
+                  "solution": "<p>L’arrière droit est la place d’honneur. Votre main protège le haut du cadre pendant qu’il s’installe, et vous restez en position jusqu’à ce que la voiture ait disparu.</p>",
+                  "description": "Une seule réponse.",
+                  "choiceDisplay": "rows"
+                }
+              ],
+              "description": "M. Delcourt sort de la livraison bagages. Six décisions, une seule bonne réponse à chaque fois. Seuil de réussite : 70 %.",
+              "display_mode": "stacks",
+              "grade_required": 0.7,
+              "problemSettings": {
+                "weight": null,
+                "showAnswer": "always",
+                "maxAttempts": 2
+              },
+              "show_navigation": true,
+              "display_intro_page": true,
+              "display_summary_page": true
+            },
+            "custom_layout_id": null,
+            "position": 1,
+            "id": "b39",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "47bbe505-786c-49e1-b7bd-0ceb8aadee68",
+            "title": "",
+            "type": "embed",
+            "variant": "iframe",
+            "content": {
+              "html": "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Votre médaille</title>\n<link href=\"https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Poppins:wght@500;600&display=swap\" rel=\"stylesheet\">\n<style>\n:root{--navy:#0f1b3d;--gold:#c9a24a;--muted:#586178;--line:#e6e1d6}\n*{box-sizing:border-box}\nhtml,body{margin:0;background:transparent}\nbody{font-family:'Poppins',system-ui,sans-serif;font-weight:500;color:#1b2233;font-size:16px;line-height:1.45;text-align:center}\n.card{position:relative;overflow:hidden;max-width:720px;margin:10px auto;border-radius:24px;background:#fff;border:2px solid var(--gold);padding:26px 24px 24px;box-shadow:0 14px 34px rgba(15,27,61,.12)}\nsmall{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}\nh3{font-family:'League Spartan',sans-serif;font-weight:800;font-size:36px;line-height:1.05;color:var(--navy);margin:6px 0 6px}\n.sc{font-family:'League Spartan';font-weight:800;font-size:22px;color:var(--gold);margin-bottom:10px}\np{margin:0 auto 14px;max-width:520px;color:var(--muted)}\n.scale{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 16px}\n.scale span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--muted)}\n.scale span.on{background:var(--navy);border-color:var(--navy);color:#fff}\nsvg.m{display:block;width:140px;height:164px;margin:0 auto 6px;animation:pop .9s}\n.btn{font:inherit;font-family:'League Spartan';font-weight:700;font-size:17px;border:0;cursor:pointer;background:var(--gold);color:var(--navy);padding:11px 22px;border-radius:14px;box-shadow:0 5px 0 #9c7a2c}\n.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9c7a2c}\n.conf{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;animation:fall 2.2s ease-in forwards}\n@keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}\n@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}\n@media (max-width:600px){.card{padding:20px 16px}h3{font-size:28px}.sc{font-size:19px}p{font-size:15px}svg.m{width:116px;height:136px}}\n</style>\n</head>\n<body>\n<div class=\"card\" id=\"card\"><div id=\"out\"></div></div>\n<script>\n(function(){\n  var QUIZ='e8b55091-5f72-4e6a-9a30-36bb05b402e0';\n  function api(){try{return window.SCORMSTACK||(window.parent!==window&&window.parent.SCORMSTACK)||null}catch(e){return null}}\n  function call(m){var a=[].slice.call(arguments,1),A=api();if(!A||typeof A[m]!=='function')return Promise.resolve(null);try{return Promise.resolve(A[m].apply(A,a)).catch(function(){return null})}catch(e){return Promise.resolve(null)}}\n  function pct(o,depth){depth=depth||0;if(o==null||depth>4)return null;\n    if(typeof o==='number')return o<=1?o*100:o;\n    if(typeof o!=='object')return null;\n    var ks=['percentage','percent','scorePercentage','scaled','scaledScore'];for(var j=0;j<ks.length;j++){var v=o[ks[j]];if(typeof v==='number')return v<=1?v*100:v}\n    var raw=o.raw!=null?o.raw:(typeof o.score==='number'?o.score:(o.earned!=null?o.earned:o.points)),max=o.max!=null?o.max:(o.maxScore!=null?o.maxScore:(o.totalPoints!=null?o.totalPoints:(o.total!=null?o.total:o.max_score)));\n    if(typeof raw==='number'&&typeof max==='number'&&max>0)return raw/max*100;\n    var sub=['score','data','result','quiz'];for(var s=0;s<sub.length;s++){if(o[sub[s]]&&typeof o[sub[s]]==='object'){var r=pct(o[sub[s]],depth+1);if(r!=null)return r}}\n    if(Array.isArray(o)){for(var i=0;i<o.length;i++){var r2=pct(o[i],depth+1);if(r2!=null)return r2}}\n    return null}\n  function medal(m){return '<svg class=\"m\" viewBox=\"0 0 170 200\"><path d=\"M50 0h30l15 70-30 8z\" fill=\"#1c2c5a\"/><path d=\"M120 0H90L75 70l30 8z\" fill=\"#2a3d72\"/><path d=\"M62 0h8l13 66-8 2z\" fill=\"#c9a24a\"/><defs><radialGradient id=\"g\" cx=\"35%\" cy=\"30%\"><stop offset=\"0\" stop-color=\"'+m[1]+'\"/><stop offset=\".6\" stop-color=\"'+m[2]+'\"/><stop offset=\"1\" stop-color=\"'+m[3]+'\"/></radialGradient></defs><circle cx=\"85\" cy=\"128\" r=\"62\" fill=\"url(#g)\"/><circle cx=\"85\" cy=\"128\" r=\"48\" fill=\"none\" stroke=\"'+m[1]+'\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M85 96l9.5 19.3 21.3 3.1-15.4 15 3.6 21.2L85 144.6l-19 10 3.6-21.2-15.4-15 21.3-3.1z\" fill=\"'+m[1]+'\" stroke=\"'+m[3]+'\" stroke-width=\"2\"/></svg>'}\n  function scale(n){var L=['Bronze · 70 %','Argent · 80 %','Or · 90 %'];return '<div class=\"scale\">'+L.map(function(t,i){return '<span'+(i===n?' class=\"on\"':'')+'>'+t+'</span>'}).join('')+'</div>'}\n  function render(){\n    Promise.all([call('getQuizScore',QUIZ),call('getScore')]).then(function(r){\n      var p=pct(r[0]);if(p==null)p=pct(r[1]);\n      var out=document.getElementById('out');\n      if(p==null){out.innerHTML='<small>Votre médaille</small><h3>Encore une étape</h3><p>Répondez au test final « Mission Delcourt » juste au-dessus, puis révélez votre médaille.</p>'+scale(-1)+'<button class=\"btn\" id=\"b\">Révéler ma médaille</button>';document.getElementById('b').onclick=render;return}\n      if(p<70){out.innerHTML='<small>Test final · '+Math.round(p)+' %</small><h3>Pas encore de médaille</h3><p>Il faut 70 % pour décrocher le bronze. Relisez la leçon qui vous a posé problème, puis refaites le test : vous avez un deuxième essai.</p>'+scale(-1)+'<button class=\"btn\" id=\"b\">Mettre à jour</button>';document.getElementById('b').onclick=render;return}\n      var n=p>=90?2:p>=80?1:0;\n      var m=[['Bronze','#f2c9a6','#c07e4a','#7e4a25'],['Argent','#f4f6fa','#b9c0cc','#7f8796'],['Or','#f7e2a4','#c9a24a','#9c7a2c']][n];\n      out.innerHTML=medal(m)+'<small>Mission accomplie</small><h3>Médaille '+m[0]+' d’agent VIP</h3><div class=\"sc\">'+Math.round(p)+' % au test final</div>'+scale(n)+'<p>Vous avez les réflexes d’un agent VIP. Gardez-les sur le terrain : ils se perdent vite quand on ne les vérifie plus.</p><button class=\"btn\" id=\"b\">Mettre à jour</button>';\n      document.getElementById('b').onclick=render;\n      var cols=['#c9a24a','#e2c47a','#1c2c5a','#1d8f62','#f3d98f'],c=document.getElementById('card');for(var i=0;i<30;i++){var e=document.createElement('i');e.className='conf';e.style.left=(Math.random()*100)+'%';e.style.background=cols[i%5];e.style.animationDelay=(Math.random()*.6)+'s';c.appendChild(e)}\n    });\n  }\n  render();\n})();\n</script>\n</body>\n</html>\n",
+              "title": "Votre médaille",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "height": "",
+              "settings": {
+                "completionMode": "auto"
+              },
+              "dimension": "auto",
+              "aspectRatio": "16:9",
+              "description": ""
+            },
+            "custom_layout_id": null,
+            "position": 2,
+            "id": "b40",
+            "adaptiveCheckpointRefs": [],
+            "adaptiveCheckpointIndices": [],
+            "hasAdaptiveCheckpointRules": false
+          },
+          {
+            "originalId": "b25356c3-aee3-4a59-b300-dc5dc9fb01c1",
+            "title": "",
+            "type": "navigation_button",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "text": "L’essentiel à retenir",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "center",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "size": "large",
+                "width": "auto",
+                "variant": "filled",
+                "buttonColor": ""
+              },
+              "actionType": "next_slide",
+              "externalUrl": "",
+              "targetSlide": null,
+              "autoContinue": false,
+              "enablementCondition": "previous_block",
+              "reloadLmsPageOnFinish": false
+            },
+            "custom_layout_id": null,
+            "position": 3,
+            "id": "b41"
+          }
+        ],
+        "variantIndices": null
+      },
+      {
+        "id": "3a213012-e4db-47bf-8422-3179ad0216fe",
+        "title": "À retenir",
+        "content": {},
+        "duration": 0,
+        "course_id": "bb562c1e-ee3c-4610-9c90-d983beba2d9c",
+        "created_at": "2026-10-21T10:14:00.210771+00:00",
+        "objectives": [],
+        "section_id": null,
+        "slide_type": "content",
+        "updated_at": "2026-10-21T10:14:00.210771+00:00",
+        "order_index": 6,
+        "variant_ids": null,
+        "blocks": [
+          {
+            "originalId": "373fcec1-f2f5-4f5c-a54b-fe97213b1950",
+            "title": "",
+            "type": "slide_intro",
+            "variant": "default",
+            "content": {
+              "icon": "",
+              "title": "À retenir",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "showLesson": false,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "showObjectives": false,
+                "backgroundColor": "",
+                "contentMaxWidth": 3,
+                "showTableOfContent": false
+              },
+              "duration": 60,
+              "objectives": []
+            },
+            "custom_layout_id": null,
+            "position": 0,
+            "id": "b42"
+          },
+          {
+            "originalId": "dcec7e85-0274-4038-a47b-9dfda810df98",
+            "title": "",
+            "type": "accordion",
+            "variant": "accordion_with_icon",
+            "content": {
+              "items": [
+                {
+                  "icon": "",
+                  "title": "1 · Le premier regard",
+                  "content": "<p>Le client juge en trois secondes, avant tout mot. La check-list en 8 points se refait avant chaque mission. Badge visible et droit, téléphone invisible.</p>"
+                },
+                {
+                  "icon": "",
+                  "title": "2 · L’attente",
+                  "content": "<p>Six points de contrôle : dos, mains, pieds, regard, distance, marche. Jamais adossé, bras croisés ou yeux au sol. La posture se dégrade dès la 10e minute : on se recontrôle.</p>"
+                },
+                {
+                  "icon": "",
+                  "title": "3 · Le parcours",
+                  "content": "<p>Chaque placement sert à guider ou à protéger. Ascenseur : en dernier, puis en premier. Escalator : toujours en contrebas. On reste jusqu’à ce que la voiture ait disparu.</p>"
+                },
+                {
+                  "icon": "",
+                  "title": "4 · Les bagages",
+                  "content": "<p>Six temps : approcher, plier, saisir, se relever, pivoter, poser. On pivote avec les pieds. Au-delà de 15 kg : chariot ou portage à deux.</p>"
+                }
+              ],
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "options": {
+                "type": "single"
+              },
+              "settings": {
+                "completionMode": "tried"
+              }
+            },
+            "custom_layout_id": null,
+            "position": 1,
+            "id": "b43"
+          },
+          {
+            "originalId": "f078e1de-2a35-4a8a-abc9-fa89ef7cd668",
+            "title": "",
+            "type": "list",
+            "variant": "numbered",
+            "content": {
+              "items": [
+                {
+                  "id": "n1",
+                  "icon": "",
+                  "content": "<p><strong>Avant de partir</strong> : refaites la check-list des 8 points, à chaque mission de la journée.</p>"
+                },
+                {
+                  "id": "n2",
+                  "icon": "",
+                  "content": "<p><strong>Pendant l’attente</strong> : recontrôlez votre posture toutes les dix minutes.</p>"
+                },
+                {
+                  "id": "n3",
+                  "icon": "",
+                  "content": "<p><strong>À chaque passage</strong> : demandez-vous « je guide ou je protège ? », et placez-vous en conséquence.</p>"
+                }
+              ],
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "start",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "options": {
+                "columns": 1,
+                "markerSize": 32,
+                "markerColor": "",
+                "markerStyle": "disc",
+                "startNumber": 1,
+                "showDividers": false,
+                "numberingStyle": "decimal"
+              }
+            },
+            "custom_layout_id": null,
+            "position": 2,
+            "id": "b44"
+          },
+          {
+            "originalId": "ed435a67-09dc-4e69-8a02-576361bf3264",
+            "title": "",
+            "type": "reactions",
+            "variant": "rating",
+            "content": {
+              "title": "Cette mission vous a-t-elle été utile ?",
+              "format": {
+                "gap": 24,
+                "width": 100,
+                "textAlign": "center",
+                "paddingTop": 32,
+                "accentColor": "",
+                "paddingBottom": 32,
+                "paddingLinked": true,
+                "backgroundType": "LIGHT",
+                "backgroundColor": "",
+                "contentMaxWidth": 3
+              },
+              "settings": {
+                "displayMode": "compact",
+                "completionMode": "viewed",
+                "showCommentBox": true,
+                "hideIfNotEnabled": false,
+                "enablementCondition": "previous_block"
+              }
+            },
+            "custom_layout_id": null,
+            "position": 3,
+            "id": "b45"
+          }
+        ],
+        "variantIndices": null
+      }
+    ],
+    "sections": [],
+    "variants": [],
+    "checkpoints": [],
+    "linearOrder": [
+      {
+        "type": "slide",
+        "linearIndex": 0,
+        "id": "f93e5db6-ba5c-4307-92f1-c8ae286486c3",
+        "sectionId": null,
+        "variantIndices": null
+      },
+      {
+        "type": "slide",
+        "linearIndex": 1,
+        "id": "59c32f4a-3fb3-4d7e-8be9-f1cf703daff9",
+        "sectionId": null,
+        "variantIndices": null
+      },
+      {
+        "type": "slide",
+        "linearIndex": 2,
+        "id": "f3c5f59a-d9a6-476a-abb3-bb6a29afc88c",
+        "sectionId": null,
+        "variantIndices": null
+      },
+      {
+        "type": "slide",
+        "linearIndex": 3,
+        "id": "3b009a17-de6d-4939-9bbd-39ae1f4a8f62",
+        "sectionId": null,
+        "variantIndices": null
+      },
+      {
+        "type": "slide",
+        "linearIndex": 4,
+        "id": "81931dcb-3b24-4b27-b53e-513933f5764b",
+        "sectionId": null,
+        "variantIndices": null
+      },
+      {
+        "type": "slide",
+        "linearIndex": 5,
+        "id": "614b7785-3d38-43d9-8ca6-c14f368447cc",
+        "sectionId": null,
+        "variantIndices": null
+      },
+      {
+        "type": "slide",
+        "linearIndex": 6,
+        "id": "3a213012-e4db-47bf-8422-3179ad0216fe",
+        "sectionId": null,
+        "variantIndices": null
+      }
+    ],
+    "totalAssessments": 6,
+    "assessmentIds": [
+      "b12",
+      "b21",
+      "b28",
+      "b34",
+      "b35",
+      "b39"
+    ],
+    "settings": {
+      "export": {
+        "scorm_version": "1.2",
+        "trackProgress": true,
+        "include_assets": true,
+        "learnerIdentificationType": "none"
+      },
+      "branding": {
+        "hideScormStackLogo": true
+      },
+      "navigation": {
+        "showScore": true,
+        "sidebarColor": "var(--background)",
+        "navigationType": "SIDEBAR",
+        "showCoverImage": false,
+        "navigationEnabled": true,
+        "restrictNavigation": true,
+        "slideNavigationBar": "DISABLED",
+        "showScrollTopButton": true,
+        "showFullscreenButton": true,
+        "navigationButtonStyle": "FULL",
+        "showNavigationButtons": true,
+        "sidebarExpandedByDefault": true
+      },
+      "grading_policy": {
+        "GRADER": [
+          {
+            "id": "grader_1792587616353",
+            "type": "Quiz",
+            "weight": 1,
+            "drop_count": 0,
+            "description": "Regular quizzes for learning",
+            "short_label": "Quiz"
+          }
+        ],
+        "enabled": false,
+        "GRADE_CUTOFFS": {
+          "Pass": 0.6
+        },
+        "completionMode": "both",
+        "completionThreshold": 100,
+        "completion_requirements": {
+          "require_all_graders": true,
+          "require_minimum_counts": true
+        }
+      },
+      "completionDialog": {
+        "compact": true,
+        "enabled": true,
+        "showScore": true,
+        "autoCloseDelay": 1000
+      },
+      "cover_image_data": {
+        "alt": "empty gray airport seats during daytime",
+        "src": "https://images.unsplash.com/photo-1549897411-b06572cdf806?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3ODMzNjl8MHwxfGFsbHx8fHx8fHx8fDE3OTI1ODc0ODB8&ixlib=rb-4.1.0&q=80&w=1080",
+        "width": 100,
+        "height": "",
+        "caption": "<p class=\"m-0 inline\">Photo by <a href=\"https://unsplash.com/@dannis?utm_source=scormstack&utm_medium=referral\" target=\"_blank\" class=\"underline text-white\" rel=\"noopener\" style=\"color:white;\">Dennis Gecaj</a> on <a href=\"https://unsplash.com/?utm_source=scormstack&utm_medium=referral\" target=\"_blank\" rel=\"noopener\" style=\"color:white;\">Unsplash</a></p>",
+        "mediaId": null,
+        "metadata": {
+          "source": "unsplash",
+          "fileName": "unsplash_jVvtCCycgcQ_cee3ef50-7f81-4b44-ada9-a0455212d142.jpg",
+          "fileSize": 0,
+          "fileType": "image/jpeg",
+          "unsplashId": "jVvtCCycgcQ",
+          "photographer": "Dennis Gecaj"
+        },
+        "position": "center"
+      },
+      "scorm": {
+        "enableDebugging": false
+      }
+    },
+    "gradingData": {
+      "policy": {
+        "GRADER": [
+          {
+            "id": "grader_1792587616353",
+            "type": "Quiz",
+            "weight": 1,
+            "drop_count": 0,
+            "description": "Regular quizzes for learning",
+            "short_label": "Quiz"
+          }
+        ],
+        "enabled": false,
+        "GRADE_CUTOFFS": {
+          "Pass": 0.6
+        },
+        "completionMode": "both",
+        "completionThreshold": 100,
+        "completion_requirements": {
+          "require_all_graders": true,
+          "require_minimum_counts": true
+        }
+      },
+      "enabled": false,
+      "graders": [
+        {
+          "id": "grader_1792587616353",
+          "type": "Quiz",
+          "weight": 1,
+          "drop_count": 0,
+          "description": "Regular quizzes for learning",
+          "short_label": "Quiz"
+        }
+      ],
+      "gradeCutoffs": {
+        "Pass": 0.6
+      },
+      "metadata": {
+        "hasGradingPolicy": false,
+        "totalGraders": 1,
+        "graderTypes": [
+          "Quiz"
+        ],
+        "exportedAt": "2026-10-21T13:56:57.972Z"
+      }
+    },
+    "assessmentMapping": {
+      "b9": {
+        "individualWeight": 0,
+        "assessmentInfo": {
+          "name": "Le test des trois secondes",
+          "description": "",
+          "gradeRequired": 0,
+          "totalQuestions": 1
+        },
+        "isSimpleWeight": true,
+        "isUngraded": true
+      },
+      "b12": {
+        "individualWeight": 1,
+        "isOptionalForCompletion": false,
+        "isViewedCompletion": false,
+        "isSimpleWeight": true,
+        "assessmentInfo": {
+          "name": "Test - Conforme ou écart ?",
+          "description": "",
+          "gradeRequired": 0.7,
+          "totalQuestions": 1
+        }
+      },
+      "b21": {
+        "individualWeight": 1,
+        "isOptionalForCompletion": false,
+        "isViewedCompletion": false,
+        "isSimpleWeight": true,
+        "assessmentInfo": {
+          "name": "Test - À chaque minute son écart",
+          "description": "",
+          "gradeRequired": 0.75,
+          "totalQuestions": 1
+        }
+      },
+      "b26": {
+        "individualWeight": 0,
+        "assessmentInfo": {
+          "name": "Où se place l’agent ?",
+          "description": "",
+          "gradeRequired": 0,
+          "totalQuestions": 1
+        },
+        "isSimpleWeight": true,
+        "isUngraded": true
+      },
+      "b28": {
+        "individualWeight": 1,
+        "isOptionalForCompletion": false,
+        "isViewedCompletion": false,
+        "isSimpleWeight": true,
+        "assessmentInfo": {
+          "name": "Test - Le bon placement",
+          "description": "",
+          "gradeRequired": 0.7,
+          "totalQuestions": 1
+        }
+      },
+      "b34": {
+        "individualWeight": 1,
+        "isOptionalForCompletion": false,
+        "isViewedCompletion": false,
+        "isSimpleWeight": true,
+        "assessmentInfo": {
+          "name": "Test - Remettez les six temps dans l’ordre",
+          "description": "",
+          "gradeRequired": 1,
+          "totalQuestions": 1
+        }
+      },
+      "b35": {
+        "individualWeight": 1,
+        "isOptionalForCompletion": false,
+        "isViewedCompletion": false,
+        "isSimpleWeight": true,
+        "assessmentInfo": {
+          "name": "Test - Geste sûr ou geste à risque ?",
+          "description": "",
+          "gradeRequired": 0.7,
+          "totalQuestions": 1
+        }
+      },
+      "b39": {
+        "individualWeight": 1,
+        "isOptionalForCompletion": false,
+        "isViewedCompletion": false,
+        "isSimpleWeight": true,
+        "assessmentInfo": {
+          "name": "Test final - Mission Delcourt",
+          "description": "M. Delcourt sort de la livraison bagages. Six décisions, une seule bonne réponse à chaque fois. Seuil de réussite : 70 %.",
+          "gradeRequired": 0.7,
+          "totalQuestions": 6
+        }
+      },
+      "b40": {
+        "individualWeight": 0,
+        "assessmentInfo": {
+          "name": "Votre médaille",
+          "description": "",
+          "gradeRequired": 0,
+          "totalQuestions": 1
+        },
+        "isSimpleWeight": true,
+        "isUngraded": true
+      }
+    }
+  },
+  "settings": {
+    "themeCSS": "@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');\n@import url('https://fonts.googleapis.com/css2?family=League+Spartan:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');\n\n:root {\n  --dark-color: #0f1b3d;\n  --dark: #0f1b3d;\n  --gray-color: #f7f5f0;\n  --gray: #f7f5f0;\n  --accent-color: #c9a24a;\n  --accent: #c9a24a;\n  --danger-color: #c8443b;\n  --danger: #c8443b;\n  --primary-color: #1c2c5a;\n  --primary: #1c2c5a;\n  --success-color: #1d8f62;\n  --success: #1d8f62;\n  --warning-color: #e2c47a;\n  --warning: #e2c47a;\n  --background-color: #ffffff;\n  --background: #ffffff;\n  --foreground-color: #1b2233;\n  --foreground: #1b2233;\n  --primary-foreground: white;\n  --gray-foreground: #1b2233;\n  --font-body: \"Poppins\", system-ui, sans-serif;\n  --font-heading: \"League Spartan\", system-ui, sans-serif;\n  --radius: 0.875rem;\n  --heading-weight: 700;\n}\n\n.font-heading { font-family: var(--font-heading); }\n.font-body { font-family: var(--font-body); }\n\n/* Override heading weight */\nh1, h2, h3, h4, h5, h6 { font-weight: var(--heading-weight) !important; }\n\n/* Theme custom CSS */\n[data-slot=\"slide-intro-title\"]{font-size:clamp(34px,5vw,52px)!important;line-height:1.05!important}\n[data-slot=\"text-block-heading-text\"]{font-size:clamp(30px,4vw,42px)!important;line-height:1.08!important}\n[data-slot=\"callout-title\"],[data-slot=\"accordion-trigger-title\"],[data-slot=\"tabs-trigger-title\"],[data-slot=\"timeline-event-title\"],[data-slot=\"flow-step-title\"],[data-slot=\"reactions-title\"]{font-size:clamp(20px,2.4vw,24px)!important;line-height:1.2!important}\n[data-slot=\"matching-title\"],[data-slot=\"categorization-title\"],[data-slot=\"sorting-title\"],[data-slot=\"assessment-intro-title\"],[data-slot=\"slide-intro-objectives-title\"]{font-size:clamp(24px,3vw,32px)!important;line-height:1.15!important}\n[data-slot=\"assessment-question-title\"]{font-size:clamp(20px,2.4vw,24px)!important;line-height:1.3!important}\n[data-slot*=\"content\"] h2{font-size:clamp(26px,3.2vw,34px)!important;line-height:1.1!important}\n[data-slot*=\"content\"] h3{font-size:clamp(22px,2.6vw,28px)!important;line-height:1.15!important}\n[data-slot*=\"content\"] h4{font-size:clamp(19px,2.2vw,22px)!important}\n[data-slot=\"sorting-move-buttons\"]{opacity:1!important}\n@media (max-width:640px){[data-slot=\"sorting-move-buttons\"]{flex-direction:column!important}[data-slot=\"sorting-item\"]{gap:8px!important}}\n",
+    "locale": "fr",
+    "direction": "ltr",
+    "customLayouts": {}
+  }
+}

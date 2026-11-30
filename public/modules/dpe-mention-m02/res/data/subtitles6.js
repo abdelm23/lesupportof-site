@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:02.671\nSituons les principales étapes. En 2006,\n\n00:02.931 --> 00:07.011\nles textes initiaux organisent le DPE. L\'arrêté du 15 septembre 2006\n\n00:07.511 --> 00:11.131\nsubsiste aujourd\'hui pour les bâtiments autres que d\'habitation. En 2021,\n\n00:11.291 --> 00:15.031\nles deux arrêtés du 31 mars refondent le DPE des logements, dont le calcul\n\n00:15.531 --> 00:18.551\nrepose sur la 3CL DPE 2021. En 2023,\n\n00:18.851 --> 00:22.311\nl\'arrêté du 20 juillet définit les critères de certification et\n\n00:22.811 --> 00:26.865\ndistingue les missions avec et sans mention. En 2024, de nouvelles dispositions\n\n00:27.365 --> 00:30.825\ns\'appliquent à la surface de référence et au seuil des petits logements. En 2025,\n\n00:30.985 --> 00:35.145\nla production des rapports est sécurisée et les résultats ne s\'affichent qu\'après transmission\n\n00:35.645 --> 00:39.285\nà l\'ADEME. Enfin, en 2026, le calendrier du DPE collectif\n\n00:39.785 --> 00:43.445\natteint sa dernière étape en métropole et le calcul intègre le nouveau facteur de\n\n00:43.945 --> 00:45.065\nconversion de l\'électricité.\n\n"
+		};
+	window["st_{855EFFFF-AFE7-4711-8E2D-433971F24F59}"]?.("sndAsset6", subtitles);
+})();

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="MANIFEST-bb562c1e-ee3c-4610-9c90-d983beba2d9c" version="1" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG-bb562c1e-ee3c-4610-9c90-d983beba2d9c">
+    <organization identifier="ORG-bb562c1e-ee3c-4610-9c90-d983beba2d9c">
+      <title>Module 3 : Les gestes qui font la différence.</title>
+      <item identifier="ITEM-bb562c1e-ee3c-4610-9c90-d983beba2d9c" identifierref="RESOURCE-bb562c1e-ee3c-4610-9c90-d983beba2d9c">
+        <title>Module 3 : Les gestes qui font la différence.</title>
+        <adlcp:masteryscore>60</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RESOURCE-bb562c1e-ee3c-4610-9c90-d983beba2d9c" type="webcontent" href="index.html" adlcp:scormtype="sco">
+      <file href="index.html"/>
+      <file href="assets/PasswordEntryDialog.js"/>
+      <file href="assets/__vite-browser-external.js"/>
+      <file href="assets/index.css"/>
+      <file href="assets/index.js"/>
+      <file href="assets/index2.js"/>
+      <file href="assets/mathRendering.css"/>
+      <file href="assets/mathRendering.js"/>
+      <file href="assets/scormstack-logo.svg"/>
+      <file href="assets/vendor.js"/>
+      <file href="assets/video.es.js"/>
+    </resource>
+  </resources>
+</manifest>

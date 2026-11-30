@@ -1,0 +1,2 @@
+// published-content-manifest:{}
+(function(){var loadHandler=window['sl_{39C430E4-D83A-4C89-852C-FB451599EB23}'];loadHandler&&loadHandler(7, '<div id="spr0_79d2e3"><div id="spr1_79d2e3" class="kern slide"><img id="img0_79d2e3" src="data/img1.png" width="1280px" height="720px" alt="" style="left:0px;top:0px;"/></div><div id="spr2_79d2e3" class="kern slide"><div id="yt0" aria-label="L\'intégration opérationnelle de l\'IA en entreprise" role="group" style="left:2.333px;"></div></div></div>', '{"s":[]}');})();

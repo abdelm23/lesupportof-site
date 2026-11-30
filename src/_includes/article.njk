@@ -1,0 +1,17 @@
+---
+layout: base.njk
+type: article
+---
+<div class="wrap">
+  <header class="article-head">
+    <a class="back" href="/blog/">{% icon "back", 16 %}Tous les articles</a>
+    <h1>{{ titre }}</h1>
+    <div class="meta">{{ page.date | dateFr }} · {{ lecture or (content | lecture) }} min de lecture</div>
+  </header>
+  <article class="prose">
+    {{ content | safe }}
+  </article>
+</div>
+{% set cta = { eyebrow: "Un projet de formation en tête ?", titre: "Parlons-en 30 minutes",
+  texte: "Vous me présentez la formation, nous choisissons ensemble le format et la durée. Vous recevez votre devis sous 48 heures." } %}
+{% include "cta.njk" %}

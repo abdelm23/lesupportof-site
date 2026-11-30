@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="MANIFEST-dc2c3a92-e936-443e-beb8-061ca51fa013" version="1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd" xmlns:imsss="http://www.imsglobal.org/xsd/imsss" xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3" xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p3">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 4th Edition</schemaversion>
+  </metadata>
+  <organizations default="ORG-dc2c3a92-e936-443e-beb8-061ca51fa013">
+    <organization identifier="ORG-dc2c3a92-e936-443e-beb8-061ca51fa013">
+      <title>Définir les objectifs webmarketing de l’entreprise</title>
+      <item identifier="ITEM-dc2c3a92-e936-443e-beb8-061ca51fa013" identifierref="RESOURCE-dc2c3a92-e936-443e-beb8-061ca51fa013">
+        <title>Définir les objectifs webmarketing de l’entreprise</title>
+        <imsss:sequencing>
+          <imsss:objectives>
+            <imsss:primaryObjective satisfiedByMeasure="true" objectiveID="primary_obj">
+              <imsss:minNormalizedMeasure>0.6</imsss:minNormalizedMeasure>
+            </imsss:primaryObjective>
+          </imsss:objectives>
+          <imsss:deliveryControls completionSetByContent="true" objectiveSetByContent="true"/>
+        </imsss:sequencing>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RESOURCE-dc2c3a92-e936-443e-beb8-061ca51fa013" type="webcontent" href="index.html" adlcp:scormType="sco">
+      <file href="index.html"/>
+      <file href="assets/PasswordEntryDialog.js"/>
+      <file href="assets/__vite-browser-external.js"/>
+      <file href="assets/index.css"/>
+      <file href="assets/index.js"/>
+      <file href="assets/index2.js"/>
+      <file href="assets/mathRendering.css"/>
+      <file href="assets/mathRendering.js"/>
+      <file href="assets/scormstack-logo.svg"/>
+      <file href="assets/vendor.js"/>
+      <file href="assets/video.es.js"/>
+    </resource>
+  </resources>
+</manifest>

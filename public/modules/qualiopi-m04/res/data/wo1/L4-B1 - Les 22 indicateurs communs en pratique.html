@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les 22 indicateurs communs en pratique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Moteur des blocs interactifs — RS7344 (charte Compétence 1)
+   Scène 1280×720 centrée et mise à l'échelle comme une slide
+   ========================================================== */
+:root{
+  --navy:#081B46; --blue:#347FF4; --blue-700:#1F5FCC; --sky:#99C5FB; --sky-2:#BFD8FB;
+  --cyan:#00B0F0; --ice:#EEF4FE; --ice-2:#F6F9FE;
+  --ink:#10193A; --ink-soft:#3A4A63; --muted:#6A7790; --line:#E3E9F4; --paper:#fff;
+  --green:#2FA85A; --green-bg:#E8F7ED; --orange:#E08A0B; --orange-bg:#FCF1DF;
+  --red:#D83A4A; --red-bg:#FCE9EB; --violet:#6A2BD9; --violet-bg:#F0E9FC;
+  --f-title:'League Spartan','Segoe UI',Roboto,sans-serif;
+  --f-ui:'Poppins','Segoe UI',Roboto,sans-serif;
+  --r-s:10px; --r-m:16px; --r-l:22px;
+  --sh-s:0 1px 2px rgba(8,27,70,.06),0 2px 8px rgba(8,27,70,.06);
+  --sh-m:0 10px 28px rgba(8,27,70,.12),0 2px 6px rgba(8,27,70,.06);
+  --s:1;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper)}
+body{font-family:var(--f-ui);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+b,strong{font-weight:600}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Scène ---------- */
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s));transform-origin:center center;overflow:hidden;background:var(--paper)}
+.screen{position:absolute;inset:0;padding:0 64px;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s .45s}
+.screen.active{visibility:visible;opacity:1;transition:opacity .45s ease,visibility 0s}
+/* Un écran masqué ne doit jamais capter de clic, même si un de ses éléments est visible */
+.screen:not(.active),.screen:not(.active) *{pointer-events:none!important}
+.body{position:absolute;left:64px;right:64px;top:138px;bottom:78px}
+
+/* Titre d'écran (étiquette bleu ciel, reprise des slides C1) */
+.ttl{position:absolute;left:0;top:30px;background:var(--sky);border-radius:0 14px 14px 0;padding:16px 44px 14px 64px;max-width:900px}
+.ttl h2{font-family:var(--f-title);font-weight:700;font-size:36px;line-height:1.08;color:var(--navy);letter-spacing:-.2px}
+.ttl p{font-family:var(--f-ui);font-weight:600;font-size:16px;color:var(--navy);opacity:.85;margin-top:4px}
+.lead{font-size:18px;color:var(--ink-soft);max-width:1080px}
+.lead b{color:var(--navy)}
+.src{position:absolute;right:64px;bottom:84px;font-size:12px;color:var(--muted)}
+
+/* Apparition en cascade à l'entrée d'un écran */
+.screen .a{opacity:0}
+.screen.active .a{animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms + 120ms)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,127,244,.55)}70%{box-shadow:0 0 0 14px rgba(52,127,244,0)}100%{box-shadow:0 0 0 0 rgba(52,127,244,0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Formes décoratives animées */
+.deco{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none;animation:float 7s ease-in-out infinite}
+.deco.d1{width:180px;height:180px;right:-60px;top:-50px;background:radial-gradient(circle at 30% 30%,var(--sky-2),transparent 70%)}
+.deco.d2{width:120px;height:120px;left:-40px;bottom:40px;background:radial-gradient(circle at 60% 40%,#D6E7FD,transparent 70%);animation-delay:-3s}
+
+/* ---------- Navigation (bas, centre) ---------- */
+.nav{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:50}
+.nav button{width:38px;height:38px;border-radius:50%;background:var(--paper);border:2px solid var(--navy);color:var(--navy);display:grid;place-items:center;transition:.2s}
+.nav button:hover:not(:disabled){background:var(--navy);color:#fff}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav button.hint{animation:pulse 1.8s infinite}
+.nav .count{font-size:13px;font-weight:600;color:var(--muted);min-width:44px;text-align:center;letter-spacing:.5px}
+
+/* ---------- Briques ---------- */
+.row{display:flex;gap:24px}
+.col{display:flex;flex-direction:column;gap:16px}
+.grow{flex:1;min-width:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--sh-s);padding:20px 22px}
+.card h3{font-family:var(--f-title);font-weight:700;font-size:21px;color:var(--navy);line-height:1.15;margin-bottom:6px}
+.card p{font-size:15.5px;color:var(--ink-soft)}
+.pastille{width:48px;height:48px;border-radius:14px;background:var(--ice);color:var(--blue);display:grid;place-items:center;flex:none}
+.pastille.dark{background:var(--navy);color:var(--sky)}
+.photo{border-radius:var(--r-l);overflow:hidden;box-shadow:var(--sh-m);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:var(--ice);color:var(--blue-700)}
+ul.dots{list-style:none}
+ul.dots li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px;color:var(--ink-soft)}
+ul.dots li:before{content:"";position:absolute;left:3px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+
+/* Boutons d'action (ouvrent une fenêtre) */
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:14px;font-weight:600;font-size:15px;background:var(--sky);color:var(--navy);transition:.2s;box-shadow:var(--sh-s)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh-m)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.warn{background:var(--orange-bg);color:#8A5200;border:1px solid #F3D19B}
+.btn svg.ic{width:20px;height:20px}
+.btn.seen:after,.seen-mark:after{content:"";width:16px;height:16px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat;display:inline-block;margin-left:2px}
+
+/* Encadrés */
+.callout{border-left:5px solid var(--blue);background:var(--ice-2);border-radius:0 var(--r-s) var(--r-s) 0;padding:14px 18px;font-size:15.5px;color:var(--ink-soft)}
+.callout h4{font-family:var(--f-title);font-size:14px;letter-spacing:.8px;text-transform:uppercase;color:var(--blue-700);margin-bottom:4px}
+.callout.warn{border-color:var(--orange);background:var(--orange-bg)}
+.callout.warn h4{color:#9A5B00}
+.callout.ok{border-color:var(--green);background:var(--green-bg)}
+.callout.ok h4{color:#1E7A40}
+.callout.red{border-color:var(--red);background:var(--red-bg)}
+.callout.red h4{color:#A5202E}
+
+/* ---------- Onglets verticaux (style slide C1 « Machine learning ») ---------- */
+.vtabs{display:flex;gap:28px;height:100%}
+.vtabs .list{display:flex;flex-direction:column;gap:12px;width:300px;flex:none}
+.vtabs .list button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--sky-2);color:var(--navy);font-weight:500;font-size:15.5px;line-height:1.25;transition:.25s}
+.vtabs .list button .pastille{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.6)}
+.vtabs .list button:hover{background:var(--sky)}
+.vtabs .list button.on{background:var(--navy);color:#fff;box-shadow:var(--sh-m)}
+.vtabs .list button.on .pastille{background:rgba(255,255,255,.12);color:var(--sky)}
+.vtabs .list button.seen:not(.on){background:#DCE9FD}
+.vtabs .panels{flex:1;position:relative}
+.vtabs .panel{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(16px);transition:.35s}
+.vtabs .panel.on{opacity:1;visibility:inherit;transform:none}
+.panel h3{font-family:var(--f-title);font-weight:700;font-size:28px;color:var(--navy);margin-bottom:10px;line-height:1.1}
+.panel p{font-size:16.5px;color:var(--ink-soft);margin-bottom:10px}
+.panel .k{font-weight:700;color:var(--navy)}
+
+/* ---------- Onglets horizontaux ---------- */
+.htabs .bar{display:flex;gap:10px;margin-bottom:18px}
+.htabs .bar button{padding:11px 20px;border-radius:12px;background:var(--sky-2);color:var(--navy);font-weight:600;font-size:15.5px;display:flex;gap:10px;align-items:center;transition:.2s}
+.htabs .bar button.on{background:var(--navy);color:#fff}
+.htabs .panel{display:none}
+.htabs .panel.on{display:block;animation:up .45s both}
+
+/* ---------- Accordéon (cartes empilées, style C1) ---------- */
+.acc{display:flex;flex-direction:column;gap:10px}
+.acc-item{border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh-s);overflow:hidden;transition:.25s}
+.acc-head{width:100%;display:flex;align-items:center;gap:12px;padding:13px 16px;text-align:left;font-weight:600;font-size:16px;color:var(--navy)}
+.acc-head .plus{margin-left:auto;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;transition:transform .3s;flex:none}
+.acc-item.open{border-color:var(--sky);box-shadow:var(--sh-m)}
+.acc-item.open .plus{transform:rotate(45deg);background:var(--navy);color:#fff}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body>div{overflow:hidden}
+.acc-body p{padding:0 18px 14px 66px;font-size:15px;color:var(--ink-soft)}
+
+/* ---------- Cartes recto-verso ---------- */
+.flips{display:grid;gap:18px}
+.flip{perspective:1200px;height:100%;min-height:150px;position:relative}
+.flip .in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:var(--r-m);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:18px 20px;display:flex;flex-direction:column}
+.flip .f{background:var(--navy);color:#fff;justify-content:center;align-items:flex-start;gap:12px;box-shadow:var(--sh-m)}
+.flip:nth-child(3n+2) .f{background:var(--blue)}
+.flip:nth-child(3n+3) .f{background:#0E2C6B}
+.flip .f .pastille{background:rgba(255,255,255,.14);color:var(--sky)}
+.flip .f h3{font-family:var(--f-title);font-size:21px;line-height:1.15}
+.flip .f .turn{position:absolute;right:14px;bottom:12px;font-size:12px;opacity:.7;display:flex;gap:6px;align-items:center}
+.flip .b{background:var(--paper);border:2px solid var(--sky);transform:rotateY(180deg);font-size:14.5px;color:var(--ink-soft);overflow:hidden}
+.flip .b h4{font-family:var(--f-title);font-size:17px;color:var(--navy);margin-bottom:6px}
+
+/* ---------- Fenêtre modale ---------- */
+.modal{position:absolute;inset:0;background:rgba(8,27,70,.55);display:grid;place-items:center;z-index:80;opacity:0;visibility:hidden;transition:.3s}
+.modal.open{opacity:1;visibility:visible}
+.modal .box{width:760px;max-height:560px;overflow:auto;background:var(--paper);border-radius:var(--r-l);box-shadow:0 30px 70px rgba(8,27,70,.35);padding:30px 36px 28px;position:relative;transform:translateY(20px) scale(.97);transition:.35s}
+.modal.open .box{transform:none}
+.modal .box h3{font-family:var(--f-title);font-size:27px;color:var(--navy);margin-bottom:10px;padding-right:40px;line-height:1.1}
+.modal .box p{font-size:16px;color:var(--ink-soft);margin-bottom:10px}
+.modal .x{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.modal .box .kick{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.modal.warn .box{border-top:6px solid var(--orange)}
+.modal.ex .box{border-top:6px solid var(--blue)}
+
+/* ---------- Processus / étapes ---------- */
+.steps{display:flex;justify-content:space-between;position:relative;margin:6px 10px 0}
+.steps:before{content:"";position:absolute;left:40px;right:40px;top:31px;height:4px;background:var(--sky-2);border-radius:4px}
+.steps .bar{position:absolute;left:40px;top:31px;height:4px;background:var(--blue);border-radius:4px;transition:width .5s;width:0}
+.steps button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;width:170px;text-align:center}
+.steps .num{width:66px;height:66px;border-radius:50%;background:var(--paper);border:3px solid var(--sky);color:var(--navy);font-family:var(--f-title);font-weight:800;font-size:26px;display:grid;place-items:center;transition:.25s}
+.steps button:hover .num{border-color:var(--blue)}
+.steps button.on .num{background:var(--navy);border-color:var(--navy);color:#fff;animation:pop .4s}
+.steps button.seen:not(.on) .num{background:var(--ice);border-color:var(--blue)}
+.steps .lbl{font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.25}
+.step-panel{margin-top:22px;min-height:190px}
+.step-panel>div{display:none}
+.step-panel>div.on{display:block;animation:up .45s both}
+
+/* ---------- Frise chronologique ---------- */
+.tl{position:relative;display:flex;justify-content:space-between;padding:0 20px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:linear-gradient(90deg,var(--sky),var(--blue))}
+.tl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:190px}
+.tl .dot{width:44px;height:44px;border-radius:50%;background:var(--paper);border:3px solid var(--blue);display:grid;place-items:center;color:var(--blue);transition:.25s}
+.tl button.on .dot{background:var(--blue);color:#fff;animation:pulse 1.8s infinite}
+.tl .date{font-family:var(--f-title);font-weight:700;font-size:17px;color:var(--navy)}
+.tl .what{font-size:13.5px;color:var(--muted);text-align:center;line-height:1.3}
+.tl-panel>div{display:none}
+.tl-panel>div.on{display:block;animation:up .4s both}
+
+/* ---------- Zones cliquables (schéma / image interactive) ---------- */
+.hot{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;box-shadow:0 2px 8px rgba(8,27,70,.25);animation:pulse 2s infinite;z-index:3}
+.hot.seen{background:var(--green);color:#fff;animation:none}
+.hot svg.ic{width:18px;height:18px;stroke-width:3}
+
+/* ---------- Tuiles de navigation ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tile{position:relative;border-radius:var(--r-l);padding:24px 22px 22px;text-align:left;color:#fff;background:var(--navy);min-height:250px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh-m);transition:.25s;overflow:hidden}
+.tile:nth-child(2){background:var(--blue)}
+.tile:nth-child(3){background:#0E2C6B}
+.tile:nth-child(4){background:#1B66D8}
+.tile:hover{transform:translateY(-6px)}
+.tile .pastille{background:rgba(255,255,255,.14);color:var(--sky);width:56px;height:56px;border-radius:16px}
+.tile .pastille svg.ic{width:28px;height:28px}
+.tile h3{font-family:var(--f-title);font-size:23px;line-height:1.1}
+.tile p{font-size:14px;opacity:.85;line-height:1.4}
+.tile .go{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--sky)}
+.tile:after{content:"";position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;border:18px solid rgba(255,255,255,.06)}
+
+/* ---------- Compteurs ---------- */
+.stat{display:flex;flex-direction:column;gap:6px}
+.stat .n{font-family:var(--f-title);font-weight:800;font-size:58px;line-height:1;color:var(--blue)}
+.stat .n small{font-size:30px}
+.stat .t{font-size:14.5px;color:var(--ink-soft);line-height:1.35}
+
+/* ---------- Formule à compléter ---------- */
+.formula{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.formula .slot{flex:1 1 200px;border-radius:14px;border:2px dashed var(--sky);padding:12px 14px;background:var(--ice-2);min-height:92px;transition:.35s}
+.formula .slot .w{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--blue-700)}
+.formula .slot .v{font-size:16px;color:var(--muted);margin-top:4px;line-height:1.3}
+.formula .slot.fill{border-style:solid;border-color:var(--blue);background:var(--paper);box-shadow:var(--sh-s)}
+.formula .slot.fill .v{color:var(--navy);font-weight:600;animation:up .45s both}
+
+/* Aperçu figé (contrôle visuel) */
+.static *,.static *:before,.static *:after{animation-delay:0s!important;animation-duration:.001s!important;transition-duration:0s!important;transition-delay:0s!important}
+
+/* Illustration ronde (icône en orbite) */
+.illus{width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--ice) 70%);display:grid;place-items:center;position:relative;flex:none;margin:0 auto}
+.illus>svg.ic{width:92px;height:92px;color:var(--blue);stroke-width:1.6}
+.illus .orb{position:absolute;inset:-12px;border-radius:50%;border:2px dashed var(--sky);animation:spin 26s linear infinite}
+.illus .orb:before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+
+/* Les éléments purement décoratifs ou animés ne captent pas les clics */
+.deco,.pk,.token,.lnk,.dot.d2{pointer-events:none}
+
+/* ---------- Écran de lecture (texte développé en début de chapitre) ----------
+   <section class="screen rd"> … <span class="rd-pg a"><i data-ic="book"></i>Lecture 1 / 3</span>
+   <div class="body row" style="top:160px;gap:28px"><article class="rd-tx a">…</article><aside class="rd-as">…</aside></div> */
+.rd-pg{position:absolute;right:64px;top:46px;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:20px;padding:7px 16px;font-size:14px;font-weight:600}
+.rd-pg svg.ic{width:17px;height:17px;color:var(--sky)}
+.rd-tx{flex:1;min-width:0;font-size:16.5px;line-height:1.58;color:var(--ink)}
+.rd-tx .rd-in{font-size:18px;font-weight:600;color:var(--navy);line-height:1.45;margin-bottom:10px;padding-left:16px;border-left:4px solid var(--sky)}
+.rd-tx h3{display:flex;align-items:center;gap:10px;font-family:var(--f-title);font-size:20px;line-height:1.2;color:var(--blue-700);margin:12px 0 3px}
+.rd-tx h3:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--blue);flex:none}
+.rd-tx p{margin-bottom:6px}
+.rd-tx ul{list-style:none;margin:2px 0 6px}
+.rd-tx li{position:relative;padding-left:20px;margin:3px 0}
+.rd-tx li:before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.rd-tx b{color:var(--navy)}
+.rd-as{width:330px;flex:none;display:flex;flex-direction:column;gap:12px}
+.rd-box{background:var(--ice-2);border-radius:var(--r-m);padding:14px 18px;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.rd-box h4{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--blue-700);margin-bottom:6px}
+.rd-box h4 svg.ic{width:16px;height:16px}
+.rd-box.nv{background:var(--navy);color:#DCE6F7}
+.rd-box.nv h4{color:var(--sky)}
+.rd-box.nv b{color:#fff}
+.rd-box.or{background:var(--orange-bg)}
+.rd-box.or h4{color:#8A5200}
+.rd-num{display:flex;flex-direction:column;gap:1px;margin:6px 0}
+.rd-num b{font-family:var(--f-title);font-weight:800;font-size:28px;color:var(--navy);line-height:1.05;white-space:nowrap}
+.rd-box.nv .rd-num b{color:#fff}
+.rd-num span{font-size:13.5px;line-height:1.35}
+.rd-fig{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--sh-s);padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rd-fig svg{display:block;width:100%;height:auto}
+.rd-fig small{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.35}
+.rd-ic{display:flex;flex-wrap:wrap;gap:8px}
+.rd-ic span{display:flex;align-items:center;gap:7px;background:#fff;border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:600;color:var(--navy);box-shadow:var(--sh-s)}
+.rd-ic svg.ic{width:16px;height:16px;color:var(--blue)}
+
+/* ===== Charte MAMIS Formation (bleu #188AC5, orange #FD6533, blanc) — surcouche du moteur RS7344 ===== */
+:root{
+  --navy:#0B3D5E; --blue:#188AC5; --blue-700:#11699A; --sky:#CBE7F6; --sky-2:#E0F1FA;
+  --cyan:#FD6533; --ice:#EAF5FB; --ice-2:#F4FAFD;
+  --ink:#10283A; --ink-soft:#3B5466; --muted:#667C8C; --line:#DDE9F1;
+  --orange:#E5521C; --orange-bg:#FFEDE5; --mamis-orange:#FD6533;
+}
+.ttl{background:var(--blue);border-bottom:4px solid var(--mamis-orange)}
+.ttl h2{color:#fff}
+.ttl p{color:#fff;opacity:.92}
+.rd-box.or h4{color:#B23A0C}
+.nav button{border-color:var(--blue);color:var(--blue)}
+.nav button:hover:not(:disabled){background:var(--blue);color:#fff}
+.flip:nth-child(3n+3) .f{background:#0F5E8A}
+.rd-box.nv{color:#DDEEF8}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,138,197,.55)}70%{box-shadow:0 0 0 12px rgba(24,138,197,0)}100%{box-shadow:0 0 0 0 rgba(24,138,197,0)}}
+.tile:nth-child(3){background:#0F5E8A}
+
+/* L4-B1 · Les 22 indicateurs communs en pratique — styles propres au bloc (charte MAMIS via les variables du moteur) */
+.scr{display:inline-block;background:var(--navy);color:#fff;border-radius:14px;padding:3px 12px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.nxt{display:none}
+.pgs{display:flex;gap:6px}
+.pgs span{display:block;width:14px;height:14px;border-radius:50%;background:var(--line);transition:background .3s}
+.pgs span.now{background:var(--blue);box-shadow:0 0 0 3px var(--sky)}.pgs span.ok{background:var(--green)}.pgs span.ko{background:var(--mamis-orange)}
+.sit{background:var(--navy);color:#fff;border-radius:20px;padding:22px 28px;font-family:var(--f-title);font-size:26px;line-height:1.3;min-height:132px;box-shadow:var(--sh-m);animation:up .4s both}
+.sit .n{display:block;font-family:var(--f-ui);font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
+.fb{display:none;border-radius:14px;padding:11px 16px;font-size:15.5px;line-height:1.45;border-left:5px solid}
+.fb.on{display:block;animation:up .35s both}
+.fb.ok{background:var(--green-bg);border-color:var(--green);color:#1E5E36}.fb.ko{background:var(--orange-bg);border-color:var(--mamis-orange);color:#8C3410}
+@keyframes ic-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes ic-dash{to{stroke-dashoffset:-24}}
+
+/* 1. Lecture : mini-grille des 22 */
+.ic-mini{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;width:100%}
+.ic-mini span{height:30px;border-radius:8px;background:var(--ice);color:var(--navy);font-family:var(--f-title);font-weight:700;font-size:15px;display:grid;place-items:center}
+.ic-mini span.m{background:var(--mamis-orange);color:#fff}
+.ic-mlg{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12.5px;color:var(--muted)}
+.ic-mlg i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--ice);margin-left:6px}.ic-mlg i.m{background:var(--mamis-orange);margin-left:0}
+
+/* 2. Lecture : chaîne procédure / document / preuve */
+.ic-ch3{display:flex;flex-direction:column;gap:8px;width:100%;position:relative}
+.ic-ch3>div{position:relative;text-align:left;background:var(--ice-2);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 48px;line-height:1.3}
+.ic-ch3>div:not(:last-child):after{content:"";position:absolute;left:25px;bottom:-9px;width:2px;height:10px;background:var(--blue)}
+.ic-ch3 b{display:block;font-family:var(--f-title);font-size:16px;color:var(--navy)}
+.ic-ch3 small{display:block;font-size:13px;color:var(--ink-soft)}
+.ic-c3n{position:absolute;left:12px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.ic-ch3>div:last-child .ic-c3n{background:var(--green)}
+
+/* Panneau de fiche (commun aux écrans 3 à 8) */
+.ic-pn{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-m);padding:16px 22px 14px;min-width:0}
+.ic-pn>div[data-sp]{display:none}
+.ic-pn>div[data-sp].on{display:block;animation:up .4s both}
+.ic-pn:has([data-sp].on) .ic-intro{display:none}
+.ic-intro{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.ic-ip{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--muted)}
+.ic-ip svg.ic{color:var(--blue);width:22px;height:22px;animation:ic-bob 2s ease-in-out infinite}
+.ic-legs{display:flex;gap:12px}
+.ic-legs>div{width:178px;background:var(--ice-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink-soft);text-align:left}
+.ic-legs b{display:flex;align-items:center;gap:7px;font-family:var(--f-title);font-size:18px;color:var(--navy);margin-bottom:2px}
+.ic-legs b svg.ic{width:18px;height:18px;color:var(--blue)}
+.ic-legs .ic-lo{background:var(--orange-bg);border-color:#FFD6C4}.ic-legs .ic-lo b svg.ic{color:var(--mamis-orange)}
+.ic-iw .ic-legs>div{width:220px}
+.ic-ph{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px solid var(--ice);margin-bottom:10px}
+.ic-no{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;font-family:var(--f-title);font-weight:800;font-size:24px;display:grid;place-items:center;flex:none}
+.ic-pl.mod .ic-no{background:var(--mamis-orange)}
+.ic-pt{flex:1;min-width:0}
+.ic-pt small{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--blue-700)}
+.ic-pt em{font-style:normal;background:#FFE7DC;color:#B23A0C;border-radius:20px;padding:2px 9px;letter-spacing:.4px}
+.ic-pt h3{font-family:var(--f-title);font-size:25px;line-height:1.12;color:var(--navy);margin-top:3px}
+.ic-ofb{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:12px;background:var(--ice);border:1px solid var(--line);color:var(--navy);font-weight:600;font-size:14px;flex:none;transition:.2s}
+.ic-ofb:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ic-ofb svg.ic{width:16px;height:16px;color:var(--blue)}.ic-ofb:hover svg.ic{color:#fff}
+.ic-s{margin-bottom:12px}
+.ic-s h4{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--blue-700);margin-bottom:4px}
+.ic-s h4 svg.ic{width:16px;height:16px}
+.ic-pr ul{list-style:none}
+.ic-pr li{position:relative;padding-left:18px;font-size:16px;line-height:1.45;color:var(--ink-soft);margin:2px 0}
+.ic-pr li:before{content:"";position:absolute;left:3px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.ic-pr li b{color:var(--navy)}
+.ic-ch{display:flex;flex-wrap:wrap;gap:6px}
+.ic-ch span{background:var(--green-bg);color:#1E5E36;border-radius:9px;padding:3px 10px;font-size:15px;font-weight:500;line-height:1.35}
+.ic-ne{margin-top:7px;font-size:15px;color:var(--ink-soft)}
+.ic-ne b{background:var(--navy);color:#fff;border-radius:6px;padding:1px 7px;font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;margin-right:4px}
+.ic-pg{background:var(--orange-bg);border-radius:12px;padding:9px 14px;margin-bottom:0}
+.ic-pg h4{color:#B23A0C}
+.ic-pg p{font-size:16px;line-height:1.42;color:#8C3410}
+.ic-w .ic-bd{display:grid;grid-template-columns:1.35fr 1fr .9fr;gap:18px;align-items:start}
+.ic-w .ic-s{margin:0}
+.ic-w .ic-pg{align-self:stretch}
+.modal .box .ic-q{font-size:17px;line-height:1.6;color:var(--ink);font-style:italic;background:var(--ice-2);border-left:4px solid var(--blue);border-radius:12px;padding:14px 18px}
+.ic-bm{display:table;margin-top:6px;font-family:var(--f-ui);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#FFE7DC;color:#B23A0C;border-radius:20px;padding:3px 10px}
+
+/* 3. Informer : deux grandes cartes */
+.ic-big{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 16px;border-radius:var(--r-m);background:#fff;border:2px solid var(--line);box-shadow:var(--sh-s);transition:.25s;position:relative}
+.ic-big:hover{transform:translateY(-3px);box-shadow:var(--sh-m)}
+.ic-bn{width:58px;height:58px;border-radius:16px;background:var(--mamis-orange);color:#fff;font-family:var(--f-title);font-weight:800;font-size:30px;display:grid;place-items:center;flex:none}
+.ic-bt{flex:1;font-family:var(--f-title);font-weight:700;font-size:20px;line-height:1.15;color:var(--navy)}
+.ic-bt small{display:block;font-family:var(--f-ui);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#B23A0C;margin-bottom:4px}
+.ic-bi svg.ic{width:26px;height:26px;color:var(--blue)}
+.ic-big.on{background:var(--navy);border-color:var(--navy)}.ic-big.on .ic-bt{color:#fff}.ic-big.on .ic-bt small{color:#FFC2A8}.ic-big.on .ic-bi svg.ic{color:var(--sky)}
+.ic-big.seen:not(.on){border-color:var(--green)}
+.ic-big.seen:after,.ic-chain button.seen:after,.ic-tg button.seen:after,.ic-hub button.seen:after,.ic-cy button.seen:after{content:"";position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px #fff}
+
+/* 4. Concevoir : chaîne horizontale */
+.ic-chain{display:flex;align-items:center;gap:10px}
+.ic-chain button{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-radius:var(--r-m);background:var(--ice-2);border:2px solid var(--sky);transition:.25s;position:relative;min-height:70px}
+.ic-chain button:hover{transform:translateY(-3px);box-shadow:var(--sh-s)}
+.ic-cn{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--blue);color:var(--navy);font-family:var(--f-title);font-weight:800;font-size:22px;display:grid;place-items:center;flex:none}
+.ic-cl{flex:1;font-weight:600;font-size:16px;line-height:1.2;color:var(--navy)}
+.ic-cl small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--blue-700)}
+.ic-ci svg.ic{width:24px;height:24px;color:var(--blue)}
+.ic-chain button.on{background:var(--navy);border-color:var(--navy)}.ic-chain button.on .ic-cl,.ic-chain button.on .ic-cl small{color:#fff}.ic-chain button.on .ic-cn{border-color:var(--sky)}.ic-chain button.on .ic-ci svg.ic{color:var(--sky)}
+.ic-chain button.seen:not(.on){border-color:var(--green)}
+.ic-arr{flex:none;color:var(--blue);display:grid;place-items:center}
+.ic-arr svg.ic{width:24px;height:24px}
+
+/* 5. Accompagner : frise verticale */
+.ic-vt{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:4px}
+.ic-vt:before{content:"";position:absolute;left:27px;top:24px;bottom:24px;width:3px;border-radius:3px;background:linear-gradient(var(--sky),var(--blue))}
+.ic-vt button{position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:8px 12px 8px 0;border-radius:14px;transition:.25s;min-height:78px}
+.ic-vt button:hover .ic-vl{box-shadow:var(--sh-m)}
+.ic-vd{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;background:#fff;border:3px solid var(--blue);color:var(--navy);font-family:var(--f-title);font-weight:800;font-size:20px;display:grid;place-items:center;flex:none;transition:.25s}
+.ic-vt button.mod .ic-vd{border-color:var(--mamis-orange)}
+.ic-vl{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-weight:600;font-size:15.5px;line-height:1.25;color:var(--navy);box-shadow:var(--sh-s);transition:.25s}
+.ic-vl small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--blue-700);margin-bottom:2px}
+.ic-vt button.mod .ic-vl small{color:#B23A0C}
+.ic-vt button.on .ic-vd{background:var(--navy);border-color:var(--navy);color:#fff}
+.ic-vt button.on .ic-vl{background:var(--navy);border-color:var(--navy);color:#fff}.ic-vt button.on .ic-vl small{color:var(--sky)}
+.ic-vt button.seen:not(.on) .ic-vd{background:var(--green);border-color:var(--green);color:#fff}
+
+/* 6. Moyens et compétences : tuiles */
+.ic-tg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ic-tg button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;border-radius:var(--r-m);color:#fff;min-height:118px;transition:.25s;box-shadow:var(--sh-s)}
+.ic-tg button.c4{background:var(--blue)}.ic-tg button.c5{background:var(--navy)}
+.ic-tg button.mod{box-shadow:inset 0 0 0 3px var(--mamis-orange),var(--sh-s)}
+.ic-tg button:hover{transform:translateY(-3px);box-shadow:var(--sh-m)}
+.ic-tg button.mod:hover{box-shadow:inset 0 0 0 3px var(--mamis-orange),var(--sh-m)}
+.ic-ti svg.ic{width:24px;height:24px;color:#fff;opacity:.9}
+.ic-tg button b{font-family:var(--f-title);font-weight:800;font-size:24px;line-height:1}
+.ic-tl{font-size:15px;font-weight:600;line-height:1.25}
+.ic-tg button.on{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 3px var(--navy),var(--sh-m)}.ic-tg button.on .ic-ti svg.ic{color:var(--blue)}
+.ic-tlg{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px 6px;font-size:13.5px;color:var(--ink-soft)}
+.ic-tlg span{display:flex;align-items:center;gap:8px}
+.ic-tlg i{display:inline-block;width:14px;height:14px;border-radius:4px}.ic-tlg i.c4{background:var(--blue)}.ic-tlg i.c5{background:var(--navy)}.ic-tlg i.mo{background:#fff;box-shadow:inset 0 0 0 3px var(--mamis-orange)}
+
+/* 7. Veille et réseau : hub */
+.ic-hub{position:relative;width:420px;height:370px}
+.ic-hl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ic-hl line{stroke:var(--sky);stroke-width:3;stroke-dasharray:6 6;animation:ic-dash 1.6s linear infinite}
+.ic-hc{position:absolute;left:150px;top:130px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--blue),var(--navy));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;box-shadow:var(--sh-m);pointer-events:none}
+.ic-hc svg.ic{width:28px;height:28px;color:var(--sky)}
+.ic-hc b{font-family:var(--f-title);font-size:16px;line-height:1.1}
+.ic-hub button{position:absolute;width:134px;min-height:62px;padding:7px 8px;border-radius:14px;background:#fff;border:2px solid var(--sky);box-shadow:var(--sh-s);font-size:14.5px;font-weight:600;line-height:1.2;color:var(--navy);transition:.25s;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ic-hub button b{font-family:var(--f-title);font-weight:800;font-size:20px;color:var(--blue);line-height:1}
+.ic-hub button.mod{border-color:var(--mamis-orange)}.ic-hub button.mod b{color:var(--mamis-orange)}
+.ic-hub button:hover{transform:translateY(-3px);box-shadow:var(--sh-m)}
+.ic-hub button.on{background:var(--navy);border-color:var(--navy);color:#fff}.ic-hub button.on b{color:var(--sky)}
+.ic-hub button.seen:not(.on){border-color:var(--green)}
+
+/* 8. Amélioration : cycle */
+.ic-cy{position:relative;display:flex;align-items:center;gap:10px;padding:0 120px 26px}
+.ic-cyl{position:absolute;left:0;top:0;width:100%;height:100px;pointer-events:none;overflow:visible}
+.ic-cyl path{fill:none;stroke:var(--sky);stroke-width:3;stroke-dasharray:7 6;animation:ic-dash 1.6s linear infinite}
+.ic-cyl path.hd{stroke:var(--blue);stroke-dasharray:none;animation:none}
+.ic-cy button{position:relative;flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 16px 8px 8px;border-radius:40px;background:#fff;border:2px solid var(--sky);box-shadow:var(--sh-s);transition:.25s;font-weight:600;font-size:15.5px;line-height:1.2;color:var(--navy);min-height:68px}
+.ic-cy button b{display:block;font-family:var(--f-title);font-weight:800;font-size:19px;color:var(--blue)}
+.ic-cy button.mod{border-color:var(--mamis-orange)}.ic-cy button.mod b{color:var(--mamis-orange)}
+.ic-yd{width:50px;height:50px;border-radius:50%;background:var(--ice);display:grid;place-items:center;flex:none}
+.ic-yd svg.ic{width:24px;height:24px;color:var(--blue)}
+.ic-cy button:hover{transform:translateY(-3px);box-shadow:var(--sh-m)}
+.ic-cy button.on{background:var(--navy);border-color:var(--navy);color:#fff}.ic-cy button.on b{color:var(--sky)}.ic-cy button.on .ic-yd{background:rgba(255,255,255,.14)}.ic-cy button.on .ic-yd svg.ic{color:var(--sky)}
+.ic-cy button.seen:not(.on){border-color:var(--green)}
+.ic-cy button.seen:after{top:6px;right:14px}
+
+/* 9. Jeu */
+.ic-go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ic-go button{display:flex;align-items:center;gap:12px;text-align:left;padding:9px 14px;border-radius:14px;background:#fff;border:2px solid var(--sky);box-shadow:var(--sh-s);transition:.2s;min-height:72px}
+.ic-go button b{width:50px;height:50px;border-radius:13px;background:var(--ice);color:var(--navy);font-family:var(--f-title);font-weight:800;font-size:23px;display:grid;place-items:center;flex:none}
+.ic-go button span{font-weight:600;font-size:17px;color:var(--navy);line-height:1.2}
+.ic-go button small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--blue-700)}
+.ic-go button.good small,.ic-go button.bad small{color:#fff;opacity:.85}
+.ic-go button:hover{transform:translateY(-2px)}
+.ic-go button.good{background:var(--green);border-color:var(--green)}.ic-go button.good span{color:#fff}.ic-go button.good b{background:rgba(255,255,255,.2);color:#fff}
+.ic-go button.bad{background:var(--red);border-color:var(--red)}.ic-go button.bad span{color:#fff}.ic-go button.bad b{background:rgba(255,255,255,.2);color:#fff}
+.ic-go button.dim:not(.bad){opacity:.4}
+.ic-gf{display:flex;align-items:flex-start;gap:14px;margin-top:12px}
+.ic-gf .fb{flex:1}
+.ic-gf .nxt{flex:none;margin-top:4px}
+.ic-il{position:absolute;right:0;bottom:0;font-size:12.5px;color:var(--muted)}
+
+/* 10. Prêt pour l'audit ? */
+.ic-kg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.ic-kg button{display:flex;align-items:center;gap:9px;text-align:left;padding:7px 10px;border-radius:12px;background:var(--ice-2);border:2px solid var(--line);min-height:54px;transition:.2s}
+.ic-kg button:hover{border-color:var(--blue)}
+.ic-kg button.mod{border-color:#FFC2A8;background:#FFF7F3}
+.ic-kg .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--sky);background:#fff;display:grid;place-items:center;flex:none;transition:.2s}
+.ic-kg .bx svg.ic{width:15px;height:15px;color:#fff;opacity:0;transition:.2s}
+.ic-kg button b{font-family:var(--f-title);font-weight:800;font-size:18px;color:var(--navy);min-width:24px}
+.ic-kg button.mod b{color:var(--mamis-orange)}
+.ic-kg .tx{font-size:15px;font-weight:600;line-height:1.2;color:var(--ink-soft)}
+.ic-kg button.on{background:var(--green-bg);border-color:var(--green)}
+.ic-kg button.on .bx{background:var(--green);border-color:var(--green)}.ic-kg button.on .bx svg.ic{opacity:1}
+.ic-kr{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-m);padding:18px 18px 14px;position:relative;min-height:452px}
+.ic-ring{position:relative;width:168px;height:168px}
+.ic-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ic-ring circle{fill:none;stroke-width:12}
+.ic-ring .bg{stroke:var(--ice)}
+.ic-ring .fg{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .6s,stroke .3s}
+.ic-ring .fg.full{stroke:var(--green)}
+.ic-rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ic-rv b{font-family:var(--f-title);font-weight:800;font-size:48px;line-height:1;color:var(--navy)}
+.ic-rv span{font-size:14px;color:var(--muted);font-weight:600}
+.ic-km{font-size:15px;line-height:1.45;color:var(--ink-soft);text-align:center}
+.ic-km b{display:block;font-family:var(--f-title);font-size:20px;color:var(--navy)}
+.ic-kp{width:100%;background:var(--orange-bg);border-radius:12px;padding:8px 12px;font-size:15px;color:#8C3410;text-align:center}
+.ic-kp b{display:block;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;color:#B23A0C}
+.ic-il2{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--muted)}
+.ic-kz{grid-column:span 2;justify-content:center;background:#fff!important;border:2px dashed var(--sky)!important;color:var(--blue-700);font-weight:600;font-size:15px}
+.ic-kz .bx{display:none!important}
+.ic-kp.ok{background:var(--green-bg);color:#1E5E36}.ic-kp.ok b{color:#1E7A40}
+.ic-ch3 b,.ic-ch3 small{text-align:left}
+
+</style>
+</head>
+<body>
+<main id="stage">
+<!-- L4-B1 · Les 22 indicateurs communs en pratique — bloc interactif (MAMIS Formation) -->
+
+<!-- ================= 1. Lecture&nbsp;: 22 indicateurs, une logique ================= -->
+<section class="screen rd">
+  <div class="ttl a"><h2>22 indicateurs, une logique</h2><p>Le socle commun à tous les organismes certifiés Qualiopi</p></div>
+  <span class="rd-pg a"><i data-ic="book"></i>Lecture 1 / 2</span>
+  <div class="body row" style="top:160px;gap:30px">
+    <article class="rd-tx a">
+      <p class="rd-in">Formation, bilan de compétences, VAE ou apprentissage&nbsp;: quelle que soit votre activité, 22 indicateurs du référentiel s'appliquent à vous. Ils forment le socle de votre audit.</p>
+      <h3>Six familles d'indicateurs</h3>
+      <ul>
+        <li><b>Informer</b> (critère 1)&nbsp;: indicateurs 1 et 2.</li>
+        <li><b>Concevoir</b> (critère 2)&nbsp;: indicateurs 4, 5 et 6.</li>
+        <li><b>Accompagner et évaluer</b> (critère 3)&nbsp;: indicateurs 9, 10, 11 et 12.</li>
+        <li><b>Moyens et compétences</b> (critères 4 et 5)&nbsp;: indicateurs 17, 18, 19, 21 et 22.</li>
+        <li><b>Veille et réseau</b> (critère 6)&nbsp;: indicateurs 23 à 27.</li>
+        <li><b>Amélioration</b> (critère 7)&nbsp;: indicateurs 30, 31 et 32.</li>
+      </ul>
+      <h3>Et les autres indicateurs&nbsp;?</h3>
+      <p>Les indicateurs 3, 7, 8, 13 à 16, 20, 28, 29 et 33 sont <b>spécifiques</b>&nbsp;: ils dépendent de votre activité. L'indicateur 8 (positionnement à l'entrée) concerne les actions de formation et l'apprentissage&nbsp;: un organisme de formation valide donc <b>au moins 23 indicateurs</b>.</p>
+    </article>
+    <aside class="rd-as">
+      <div class="rd-fig a">
+        <div class="ic-mini">
+          <span class="m">1</span><span class="m">2</span><span>4</span><span>5</span><span>6</span><span>9</span><span>10</span><span>11</span>
+          <span class="m">12</span><span>17</span><span>18</span><span class="m">19</span><span>21</span><span>22</span><span>23</span><span>24</span>
+          <span>25</span><span>26</span><span class="m">27</span><span>30</span><span>31</span><span class="m">32</span>
+        </div>
+        <small class="ic-mlg"><i class="m"></i>modifiés au 1er nov. 2026<i></i>inchangés</small>
+      </div>
+      <div class="rd-box or a"><h4><i data-ic="alert"></i>Modifié au 1er novembre 2026</h4><b>6 des 22</b> indicateurs communs ont été réécrits par le décret du 1er août 2026&nbsp;: 1, 2, 12, 19, 27 et 32.</div>
+      <div class="rd-box nv a"><h4><i data-ic="flag"></i>Nouvel entrant</h4>Indicateurs <b>2, 11, 19, 24, 25 et 26</b>&nbsp;: processus formalisé vérifié à l'audit initial, mise en œuvre à la surveillance. Les <b>22 et 32</b> sont audités à la surveillance (guide V10).</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= 2. Lecture&nbsp;: procédure, document, preuve ================= -->
+<section class="screen rd">
+  <div class="ttl a"><h2>Procédure, document, preuve</h2><p>Ce que l'auditeur attend pour chaque indicateur</p></div>
+  <span class="rd-pg a"><i data-ic="book"></i>Lecture 2 / 2</span>
+  <div class="body row" style="top:160px;gap:30px">
+    <article class="rd-tx a">
+      <p class="rd-in">Pour chaque indicateur, l'auditeur pose trois questions&nbsp;: comment faites-vous&nbsp;? Avec quels outils&nbsp;? Pouvez-vous le montrer&nbsp;?</p>
+      <h3>La procédure&nbsp;: comment vous faites</h3>
+      <p>Quelques lignes qui disent qui fait quoi, quand et avec quel outil. Une page suffit souvent&nbsp;: l'essentiel est qu'elle décrive ce que vous faites réellement.</p>
+      <h3>Les documents&nbsp;: vos outils</h3>
+      <p>Les modèles qui mettent la procédure en œuvre&nbsp;: fiche d'analyse du besoin, programme, convocation, questionnaire, tableau de suivi. Chacun porte une référence, un numéro de version et une date&nbsp;; un tableau de suivi les recense.</p>
+      <h3>Les preuves&nbsp;: ce que vous montrez</h3>
+      <p>Les documents remplis, datés et rattachés à une session&nbsp;: la fiche d'analyse complétée, l'émargement, le relevé de connexions, le registre des réclamations. Sans preuve, une procédure ne vaut rien à l'audit.</p>
+    </article>
+    <aside class="rd-as">
+      <div class="rd-fig a">
+        <div class="ic-ch3">
+          <div><span class="ic-c3n">1</span><b>Procédure</b><small>«&nbsp;Toute demande sur mesure donne lieu à un recueil du besoin.&nbsp;»</small></div>
+          <div><span class="ic-c3n">2</span><b>Document</b><small>Modèle de fiche «&nbsp;recueil de la demande&nbsp;», version 2</small></div>
+          <div><span class="ic-c3n">3</span><b>Preuve</b><small>La fiche remplie et datée pour la session de mars</small></div>
+        </div>
+        <small>Exemple pour l'indicateur 4 (illustratif)</small>
+      </div>
+      <div class="rd-box a"><h4><i data-ic="laptop"></i>Les outils&nbsp;: des exemples</h4>Digiforma, Zoom, Teams ou Padlet peuvent servir, mais <b>aucun outil n'est imposé</b>&nbsp;: un tableur bien tenu convient aussi.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= 3. Informer&nbsp;: indicateurs 1 et 2 ================= -->
+<section class="screen">
+  <div class="ttl a"><h2>Informer&nbsp;: indicateurs 1 et 2</h2><p>Une information complète, loyale, et des résultats expliqués</p></div>
+  <div class="body row" data-switch="none" style="top:160px;gap:26px;align-items:stretch">
+    <div class="col" style="width:360px;gap:14px;flex:none">
+      <p class="lead a" style="font-size:16px"><b>Cliquez sur chaque indicateur</b> pour voir la procédure, les preuves et le piège à éviter.</p>
+      <button class="ic-big a" data-s="1"><span class="ic-bn">1</span><span class="ic-bt"><small>Modifié au 1er nov. 2026</small>Une information complète et loyale</span><span class="ic-bi"><i data-ic="file-text"></i></span></button>
+      <button class="ic-big a" data-s="2"><span class="ic-bn">2</span><span class="ic-bt"><small>Modifié au 1er nov. 2026</small>Des résultats chiffrés et expliqués</span><span class="ic-bi"><i data-ic="chart"></i></span></button>
+      <div class="callout a" style="font-size:15px"><h4>Critère 1</h4>C'est souvent la première chose que l'auditeur vérifie, directement sur votre site.</div>
+    </div>
+    <div class="ic-pn grow a" id="ic3"></div>
+  </div>
+  <script>
+  (function(){
+    window.IC={d:{
+      1:{t:'Une information complète et loyale',m:1,
+        o:'Le prestataire diffuse une information accessible au public, détaillée et vérifiable sur les prestations proposées&nbsp;: prérequis, objectifs, type de reconnaissance de la formation délivrée, durée, modalités pédagogiques et de financements, délais d’accès, tarifs, contacts, méthodes mobilisées et modalités d’évaluation, accessibilité aux personnes en situation de handicap. Sa communication ne comporte aucune mention de nature à induire le public en erreur, notamment sur les conditions d’accès, le contenu, les modalités pédagogiques, le financement des formations, les droits ou l’absence de droits de poursuite d’études conférés par la formation préparée.',
+        p:['Chaque programme donne les <b>9 informations</b>&nbsp;: prérequis, objectifs, durée, modalités et délais d’accès, tarifs, contacts, méthodes, modalités d’évaluation, accessibilité handicap.','<b>Nouveau</b>&nbsp;: il précise aussi le <b>type de reconnaissance</b> et les <b>modalités de financement</b>, sans <b>aucune mention trompeuse</b>.','Programmes en ligne, ou envoyés avec la proposition pour le sur-mesure&nbsp;; référence, version et date, relus avant diffusion.'],
+        v:['Programmes en ligne datés','Catalogue','Proposition sur mesure','Tableau de suivi des versions'],
+        g:'«&nbsp;100&nbsp;% financé par votre CPF&nbsp;» ou «&nbsp;diplôme reconnu&nbsp;» pour une simple attestation&nbsp;: mention trompeuse, interdite.'},
+      2:{t:'Des résultats chiffrés et expliqués',m:1,
+        o:'Le prestataire diffuse des indicateurs de résultats adaptés à la nature des prestations mises en œuvre et des publics accueillis en précisant de manière transparente leurs modalités de calcul ou en s’appuyant sur des dispositifs existants.',
+        p:['Choisir des indicateurs adaptés&nbsp;: satisfaction, réussite, abandon, insertion…','Les calculer dans un tableau et les mettre à jour régulièrement (par exemple chaque trimestre).','<b>Nouveau</b>&nbsp;: les publier avec leur <b>mode de calcul</b> (période, nombre de répondants), sur le site et les programmes envoyés.'],
+        v:['Page web des résultats','Tableau de calcul','Programmes envoyés aux prospects'],
+        g:'«&nbsp;98&nbsp;% de satisfaction&nbsp;» sans période, sans nombre de réponses&nbsp;: le résultat n’est pas vérifiable.',
+        n:'indicateurs identifiés à l’audit initial, publiés et vérifiés à la surveillance.'},
+      4:{t:'Analyser le besoin',
+        o:'Le prestataire analyse le besoin du bénéficiaire en lien avec l’entreprise et/ou le financeur concerné(s).',
+        p:['Catalogue&nbsp;: fiche d’analyse des besoins envoyée au futur stagiaire ou à son entreprise quand c’est possible.','Sur mesure&nbsp;: formulaire de recueil de la demande, puis entretien avec le commanditaire ou l’apprenant, sans oublier une éventuelle situation de handicap.','Noter le niveau de départ, l’objectif visé et la finalité dans le dossier.'],
+        v:['Fiche d’analyse des besoins','Recueil de la demande','Compte rendu d’entretien','Cahier des charges'],
+        g:'Une formation sur mesure vendue sans aucune trace du besoin recueilli.'},
+      5:{t:'Fixer des objectifs évaluables',
+        o:'Le prestataire définit les objectifs opérationnels et évaluables de la prestation.',
+        p:['Rédiger chaque objectif avec un <b>comportement observable</b> (verbe d’action), ses <b>conditions</b> et son <b>critère de réussite</b>.','Sur mesure&nbsp;: définir les objectifs avec le commanditaire, à partir de l’analyse du besoin.','Repère pratique&nbsp;: pas plus de 4 objectifs par jour de formation.'],
+        v:['Programmes','Déroulés pédagogiques'],
+        g:'«&nbsp;Sensibiliser à…&nbsp;» seul&nbsp;: un objectif flou, impossible à évaluer.'},
+      6:{t:'Adapter contenus et modalités',
+        o:'Le prestataire établit les contenus et les modalités de mise en œuvre de la prestation, adaptés aux objectifs définis et aux publics bénéficiaires.',
+        p:['Construire un scénario&nbsp;: des séquences reliées chacune à un objectif.','Choisir les modalités et les supports selon le public et les contraintes.','Tenir compte des retours des sessions précédentes.'],
+        v:['Déroulé pédagogique','Guide d’animation','Version adaptée pour un intra'],
+        g:'Un contenu identique quel que soit le public annoncé.'},
+      9:{t:'Informer des conditions de déroulement',
+        o:'Le prestataire informe les publics bénéficiaires sur les conditions de déroulement de la prestation.',
+        p:['Avant la formation&nbsp;: convocation (horaires, lieu ou lien de connexion), livret d’accueil, règlement intérieur.','Prévoir une version du livret adaptée aux personnes en situation de handicap.','Faire signer une attestation de réception&nbsp;; si l’apprenant est mineur, informer aussi ses représentants légaux.'],
+        v:['Modèle de convocation','Livret d’accueil','Règlement intérieur','Attestation de réception signée'],
+        g:'Une convocation sans horaires, sans lieu ou sans lien de connexion.'},
+      10:{t:'Adapter la prestation et le suivi',
+        o:'Le prestataire met en œuvre et adapte la prestation, l’accompagnement et le suivi aux publics bénéficiaires.',
+        p:['Avant&nbsp;: groupes de niveau ou ressources complémentaires si l’analyse du besoin révèle des écarts.','Pendant&nbsp;: ajuster le rythme, ajouter des exercices ou approfondir un point.','Après&nbsp;: tirer parti des retours&nbsp;; noter chaque adaptation dans un tableau de suivi.'],
+        v:['Tableau de suivi des adaptations','Tableau des aléas et difficultés','Supports adaptés'],
+        g:'Des ajustements faits «&nbsp;à l’oral&nbsp;»&nbsp;: sans trace, l’auditeur ne peut rien vérifier.'},
+      11:{t:'Évaluer l’atteinte des objectifs',
+        o:'Le prestataire évalue l’atteinte par les publics bénéficiaires des objectifs de la prestation.',
+        p:['Évaluer en cours et en fin de formation&nbsp;: quiz, études de cas, mises en situation.','Auto-positionnement avant et après pour mesurer la progression.','Consigner les résultats, qui figurent sur l’attestation de fin de formation.'],
+        v:['Évaluations remplies','Grille de mise en situation','Tableau de suivi des acquis'],
+        g:'Le questionnaire de satisfaction utilisé comme seule évaluation&nbsp;: ce n’est pas une évaluation des acquis.',
+        n:'processus formalisé vérifié à l’audit initial, mise en œuvre à la surveillance.'},
+      12:{t:'Engagement, ruptures et violences',m:1,
+        o:'Le prestataire décrit et met en œuvre les mesures pour favoriser l’engagement des bénéficiaires et prévenir les ruptures de parcours. Il s’assure de la prévention et du traitement de toute situation de violence, dont les violences sexistes et sexuelles, de harcèlement ou de discrimination dans le cadre de leur formation.',
+        p:['Engagement&nbsp;: entretien préalable, référent joignable, relance à chaque absence ou retard de connexion, appel en cas d’abandon.','<b>Nouveau</b>&nbsp;: une <b>procédure de signalement</b> des violences, du harcèlement et des discriminations, connue des stagiaires, avec un <b>référent</b> identifié.','La mentionner dans le règlement intérieur et le livret d’accueil&nbsp;; tracer chaque signalement traité.'],
+        v:['Procédure anti-abandon','Relances tracées','Procédure de signalement','Registre des signalements'],
+        g:'Rien de prévu pour recueillir un signalement de harcèlement&nbsp;: non conforme depuis le 1er novembre 2026.'},
+      17:{t:'Des moyens adaptés',
+        o:'Le prestataire met à disposition ou s’assure de la mise à disposition des moyens humains et techniques adaptés et d’un environnement approprié (conditions, locaux, équipements, plateaux techniques…).',
+        p:['Présentiel&nbsp;: salle adaptée au groupe, accessible et équipée (vidéoprojecteur, tableau, connexion).','Distanciel&nbsp;: outil de visioconférence et plateforme d’apprentissage (par exemple Zoom, Teams, Digiforma), avec une assistance technique.','Des formateurs qualifiés pour chaque prestation.'],
+        v:['Photos des locaux','Captures des outils','Historique de l’assistance','Avis sur les moyens'],
+        g:'Une salle louée sans vérifier son accessibilité ni son équipement.'},
+      18:{t:'Coordonner les intervenants',
+        o:'Le prestataire mobilise et coordonne les différents intervenants internes et/ou externes (pédagogiques, administratifs, logistiques, commerciaux…).',
+        p:['Lister les fonctions nécessaires&nbsp;: pédagogie, administration, commercial, qualité, handicap…','Dire qui les assure&nbsp;; une même personne peut en cumuler plusieurs.','Coordonner&nbsp;: réunions, documents de suivi, consignes écrites aux intervenants externes.'],
+        v:['Organigramme fonctionnel','Fiches de poste ou de mission','Comptes rendus de réunion'],
+        g:'Des formateurs externes jamais réunis ni informés des règles de l’organisme.'},
+      19:{t:'Ressources et suivi à distance',m:1,
+        o:'Le prestataire met à disposition du bénéficiaire des ressources pédagogiques et permet à celui-ci de se les approprier. Lorsque des modules pédagogiques sont réalisés à distance, le prestataire vérifie l’effectivité de leur suivi par les apprenants. Au-delà d’un nombre d’intervenants par formation, fixé par arrêté du ministre chargé de la formation professionnelle, le prestataire dispose d’un référent pédagogique par formation chargé d’assurer la coordination pédagogique entre les intervenants.',
+        p:['Donner accès aux ressources (espace en ligne, supports, quiz) et les faire pratiquer&nbsp;: cas, travaux de groupe.','<b>Nouveau</b>&nbsp;: <b>vérifier le suivi réel</b> des modules à distance (connexions, progression, temps passé, relances).','<b>Nouveau</b>&nbsp;: au-delà de <b>8 intervenants</b> par formation, un <b>référent pédagogique</b> désigné dans son contrat ou sa fiche de poste.'],
+        v:['Relevés de connexion','Progression et temps passé','Relances','Évaluations intermédiaires'],
+        g:'Ouvrir un accès e-learning sans jamais vérifier que l’apprenant suit les modules.',
+        n:'processus formalisé vérifié à l’audit initial, mise en œuvre à la surveillance.'},
+      21:{t:'Vérifier les compétences des intervenants',
+        o:'Le prestataire détermine, mobilise et évalue les compétences des différents intervenants internes et/ou externes, adaptées aux prestations.',
+        p:['Définir les compétences requises par prestation&nbsp;: qualifications, pédagogie, expertise technique, savoir-être.','Les vérifier au recrutement&nbsp;: entretien, séquence d’animation test.','Les évaluer ensuite&nbsp;; formateur seul&nbsp;: documenter ses qualifications et ses mises à jour.'],
+        v:['Tableau des compétences','CV et diplômes','Compte rendu de séquence test','Évaluations des formateurs'],
+        g:'Un sous-traitant retenu sans vérifier sa compétence sur le thème.'},
+      22:{t:'Développer les compétences',
+        o:'Le prestataire entretient et développe les compétences de ses salariés, adaptées aux prestations qu’il délivre.',
+        p:['Chaque année, identifier les besoins&nbsp;: entretiens, évolutions du secteur et de la réglementation.','Établir un plan de développement des compétences et le mettre en œuvre&nbsp;: formations, webinaires, tutorat.','Évaluer les acquis et tenir un tableau de suivi.'],
+        v:['Plan de développement validé','Attestations de formation','Tableau de suivi des compétences'],
+        g:'Un plan bien écrit, mais aucune action suivie dans l’année.',
+        n:'audité à la surveillance, pas à l’audit initial.'},
+      23:{t:'Veille légale et réglementaire',
+        o:'Le prestataire réalise une veille légale et réglementaire sur le champ de la formation professionnelle et en exploite les enseignements.',
+        p:['Sources&nbsp;: travail-emploi.gouv.fr, Légifrance, France compétences, Mon Compte Formation (espace des organismes), Carif-Oref et réseaux régionaux, syndicats ou fédérations.','Un tableau&nbsp;: source, date, information, action décidée&nbsp;; revu au moins deux fois par an et diffusé aux intervenants.','<b>Nouveau (guide V10)</b>&nbsp;: l’auditeur vérifie le <b>dépôt des comptes</b> au greffe si votre forme de société l’impose&nbsp;; à défaut, non-conformité majeure.'],
+        v:['Tableau de veille','Abonnements','Notes de diffusion','Procédure mise à jour'],
+        g:'Collecter sans exploiter&nbsp;: l’auditeur cherche ce que la veille a changé.'},
+      24:{t:'Veille métiers et compétences',
+        o:'Le prestataire réalise une veille sur les évolutions des compétences, des métiers et des emplois dans ses secteurs d’intervention et en exploite les enseignements.',
+        p:['Sources&nbsp;: observatoires de branche, fiches métiers de France Travail, France compétences, fiches RNCP.','Noter dans le tableau de veille les évolutions et les actions décidées.','Informer les formateurs concernés et mettre à jour les contenus.'],
+        v:['Tableau de veille','Programme mis à jour','Note aux formateurs'],
+        g:'Une veille sans lien avec vos secteurs d’intervention.',
+        n:'processus formalisé vérifié à l’audit initial, mise en œuvre à la surveillance.'},
+      25:{t:'Veille pédagogique et technologique',
+        o:'Le prestataire réalise une veille sur les innovations pédagogiques et technologiques permettant une évolution de ses prestations et en exploite les enseignements.',
+        p:['Sources&nbsp;: salons et webinaires e-learning, associations professionnelles du digital learning, revues spécialisées.','Tableau&nbsp;: source, tendance repérée, action, impact sur les formations.','Tester une méthode ou un outil, puis partager le résultat avec les formateurs.'],
+        v:['Tableau de veille','Compte rendu d’essai','Support modifié'],
+        g:'Lister des outils à la mode sans dire ce qui a changé dans vos formations.',
+        n:'processus formalisé vérifié à l’audit initial, mise en œuvre à la surveillance.'},
+      26:{t:'Accueillir les personnes handicapées',
+        o:'Le prestataire mobilise les expertises, outils et réseaux nécessaires pour accueillir, accompagner/former ou orienter les publics en situation de handicap.',
+        p:['Poser la question du handicap dès le premier contact ou à l’analyse du besoin&nbsp;; un référent handicap identifié.','Adapter supports, rythme, évaluations et locaux quand c’est possible.','Un réseau mobilisable (Cap emploi, France Travail, mission locale…)&nbsp;; orienter si l’adaptation est impossible.'],
+        v:['Rubrique handicap de l’analyse','Livret d’accueil adapté','Liste des partenaires','Trace d’une adaptation'],
+        g:'«&nbsp;Formation accessible à tous&nbsp;», sans référent ni réseau identifié.',
+        n:'processus formalisé vérifié à l’audit initial, mise en œuvre à la surveillance.'},
+      27:{t:'Sous-traitance et portage tracés',m:1,
+        o:'Lorsque le prestataire fait appel à la sous-traitance ou au portage salarial, il s’assure du respect de la conformité au présent référentiel et en assure la traçabilité dans les contrats de sous-traitance.',
+        p:['<b>Nouveau</b>&nbsp;: un <b>contrat de sous-traitance</b> qui trace la conformité au référentiel (engagements, documents à rendre).','Transmettre programme, objectifs et modèles&nbsp;; récupérer émargements, évaluations et bilan de session.','Faire un point après chaque session&nbsp;; conserver les documents <b>10 ans par prudence</b>.'],
+        v:['Contrat avec clauses qualité','Engagement qualité signé','Émargements retournés','Compte rendu de débriefing'],
+        g:'Une sous-traitance sur simple devis, sans clause sur le référentiel.'},
+      30:{t:'Recueillir les appréciations',
+        o:'Le prestataire recueille les appréciations des parties prenantes&nbsp;: bénéficiaires, financeurs (le cas échéant), équipes pédagogiques et entreprises concernées.',
+        p:['Interroger toutes les parties prenantes&nbsp;: stagiaires (à chaud, à froid), entreprises, intervenants, financeurs le cas échéant.','Fixer un calendrier et relancer les questionnaires sans réponse.','Laisser une place à la libre expression (question ouverte).'],
+        v:['Questionnaires à chaud et à froid','Questionnaires entreprises et financeurs','Relances','Synthèse des résultats'],
+        g:'Seuls les stagiaires sont interrogés, une fois, sans relance.'},
+      31:{t:'Traiter réclamations et aléas',
+        o:'Le prestataire met en œuvre des modalités de traitement des difficultés rencontrées par les parties prenantes, des réclamations exprimées par ces dernières ainsi que des aléas survenus en cours de prestation.',
+        p:['Ouvrir des canaux&nbsp;: formulaire, adresse dédiée, téléphone, échange avec le formateur.','Accuser réception, analyser, corriger, puis prévenir la récidive&nbsp;; répondre à la personne.','Un registre distingue réclamations, difficultés et aléas, avec dates et solutions.'],
+        v:['Registre des réclamations et aléas','Réponses écrites','Comptes rendus d’analyse'],
+        g:'Une réclamation réglée oralement, sans aucune trace.'},
+      32:{t:'Améliorer et analyser les risques',m:1,
+        o:'Le prestataire met en place une démarche d’amélioration continue à partir de l’analyse des appréciations et des réclamations, ainsi qu’une analyse des risques sur la qualité des formations délivrées.',
+        p:['Analyser régulièrement avis et réclamations&nbsp;; décider des actions, avec un responsable et une échéance.','Mesurer l’effet des actions menées.','<b>Nouveau</b>&nbsp;: une <b>analyse des risques</b> (abandon, formateur absent, panne de plateforme, sous-traitant défaillant) avec des actions de prévention.'],
+        v:['Plan d’amélioration','Revue annuelle','Cartographie des risques'],
+        g:'Améliorer sans jamais anticiper&nbsp;: sans analyse des risques, non conforme depuis le 1er novembre 2026.',
+        n:'audité à la surveillance, pas à l’audit initial.'}
+    },
+    mount:function(id,ks,w){var z=document.getElementById(id),sc=z.closest('.screen'),mid=id+'m',h='';
+      h+='<div class="ic-intro'+(w?' ic-iw':'')+'"><p class="ic-ip"><i data-ic="pointer"></i>Cliquez sur un indicateur&nbsp;: sa fiche s’affiche ici.</p><div class="ic-legs"><div><b><i data-ic="list-checks"></i>Procédure</b>ce que vous faites</div><div><b><i data-ic="folder"></i>Preuves</b>ce que vous montrez</div><div class="ic-lo"><b><i data-ic="alert"></i>Piège</b>la non-conformité fréquente</div></div></div>';
+      ks.forEach(function(k){var d=IC.d[k];
+        h+='<div data-sp="'+k+'" class="ic-pl'+(w?' ic-w':'')+(d.m?' mod':'')+'"><div class="ic-ph"><span class="ic-no">'+k+'</span><div class="ic-pt"><small>Indicateur '+k+(d.m?'<em>Modifié au 1er novembre 2026</em>':'')+'</small><h3>'+d.t+'</h3></div><button class="ic-ofb" data-modal="'+mid+'" data-k="'+k+'"><i data-ic="quote"></i>Texte officiel</button></div>'
+         +'<div class="ic-bd"><div class="ic-s ic-pr"><h4><i data-ic="list-checks"></i>Procédure</h4><ul>'+d.p.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'
+         +'<div class="ic-s ic-pv"><h4><i data-ic="folder"></i>Preuves</h4><div class="ic-ch">'+d.v.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'+(d.n?'<p class="ic-ne"><b>Nouvel entrant</b> '+d.n+'</p>':'')+'</div>'
+         +'<div class="ic-s ic-pg"><h4><i data-ic="alert"></i>Piège</h4><p>'+d.g+'</p></div></div></div>';});
+      z.innerHTML=h;
+      sc.insertAdjacentHTML('beforeend','<div class="modal ex" id="'+mid+'" role="dialog" aria-modal="true" aria-labelledby="'+mid+'t"><div class="box"><button class="x" aria-label="Fermer"><i data-ic="x"></i></button><div class="kick"><span class="tag">Texte officiel · décret du 1er août 2026</span></div><h3 id="'+mid+'t"></h3><p class="ic-q"></p></div></div>');}
+    };
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ic-ofb');if(!b)return;var k=b.getAttribute('data-k'),d=IC.d[k],m=document.getElementById(b.getAttribute('data-modal'));
+      m.querySelector('h3').innerHTML='Indicateur '+k+'&nbsp;: '+d.t.toLowerCase()+(d.m?'<span class="ic-bm">Modifié au 1er novembre 2026</span>':'');m.querySelector('.ic-q').innerHTML='«&nbsp;'+d.o+'&nbsp;»';},true);
+    IC.mount('ic3',[1,2],0);
+  })();
+  </script>
+</section>
+
+<!-- ================= 4. Concevoir&nbsp;: indicateurs 4, 5, 6 ================= -->
+<section class="screen">
+  <div class="ttl a"><h2>Concevoir&nbsp;: indicateurs 4, 5 et 6</h2><p>Du besoin recueilli à une formation sur mesure</p></div>
+  <div class="body col" data-switch="none" style="top:160px;gap:14px">
+    <p class="lead a" style="font-size:16px"><b>Suivez la chaîne de conception</b>&nbsp;: cliquez sur chaque étape pour ouvrir la fiche de l'indicateur.</p>
+    <div class="ic-chain a">
+      <button data-s="4"><span class="ic-cn">4</span><span class="ic-cl"><small>Étape 1</small>Analyser le besoin</span><span class="ic-ci"><i data-ic="search"></i></span></button>
+      <span class="ic-arr"><i data-ic="arrow-right"></i></span>
+      <button data-s="5"><span class="ic-cn">5</span><span class="ic-cl"><small>Étape 2</small>Fixer des objectifs évaluables</span><span class="ic-ci"><i data-ic="target"></i></span></button>
+      <span class="ic-arr"><i data-ic="arrow-right"></i></span>
+      <button data-s="6"><span class="ic-cn">6</span><span class="ic-cl"><small>Étape 3</small>Adapter contenus et modalités</span><span class="ic-ci"><i data-ic="layers"></i></span></button>
+    </div>
+    <div class="ic-pn grow a" id="ic4"></div>
+  </div>
+  <script>IC.mount('ic4',[4,5,6],1);</script>
+</section>
+
+<!-- ================= 5. Accompagner et évaluer&nbsp;: 9, 10, 11, 12 ================= -->
+<section class="screen">
+  <div class="ttl a"><h2>Accompagner et évaluer&nbsp;: 9 à 12</h2><p>Avant, pendant et après la formation</p></div>
+  <div class="body row" data-switch="none" style="top:160px;gap:26px;align-items:stretch">
+    <div class="col" style="width:350px;gap:12px;flex:none">
+      <p class="lead a" style="font-size:16px"><b>Parcourez la frise</b>&nbsp;: chaque moment du parcours correspond à un indicateur.</p>
+      <div class="ic-vt a">
+        <button data-s="9"><span class="ic-vd">9</span><span class="ic-vl"><small>Avant la formation</small>Informer des conditions de déroulement</span></button>
+        <button data-s="10"><span class="ic-vd">10</span><span class="ic-vl"><small>Pendant la formation</small>Adapter la prestation et le suivi</span></button>
+        <button data-s="11"><span class="ic-vd">11</span><span class="ic-vl"><small>En fin de parcours</small>Évaluer l'atteinte des objectifs</span></button>
+        <button data-s="12" class="mod"><span class="ic-vd">12</span><span class="ic-vl"><small>Tout au long · modifié</small>Engagement, ruptures et violences</span></button>
+      </div>
+    </div>
+    <div class="ic-pn grow a" id="ic5"></div>
+  </div>
+  <script>IC.mount('ic5',[9,10,11,12],0);</script>
+</section>
+
+<!-- ================= 6. Moyens et compétences&nbsp;: 17, 18, 19, 21, 22 ================= -->
+<section class="screen">
+  <div class="ttl a"><h2>Moyens et compétences</h2><p>Indicateurs 17, 18, 19 (critère 4) et 21, 22 (critère 5)</p></div>
+  <div class="body row" data-switch="none" style="top:160px;gap:26px;align-items:stretch">
+    <div class="col" style="width:380px;gap:12px;flex:none">
+      <p class="lead a" style="font-size:16px"><b>Ouvrez chaque tuile</b>&nbsp;: les moyens mis à disposition, puis les compétences des personnes.</p>
+      <div class="ic-tg a">
+        <button data-s="17" class="c4"><span class="ic-ti"><i data-ic="building"></i></span><b>17</b><span class="ic-tl">Moyens humains et techniques</span></button>
+        <button data-s="18" class="c4"><span class="ic-ti"><i data-ic="users"></i></span><b>18</b><span class="ic-tl">Coordination des intervenants</span></button>
+        <button data-s="19" class="c4 mod"><span class="ic-ti"><i data-ic="laptop"></i></span><b>19</b><span class="ic-tl">Ressources et suivi à distance</span></button>
+        <button data-s="21" class="c5"><span class="ic-ti"><i data-ic="user-check"></i></span><b>21</b><span class="ic-tl">Compétences des intervenants</span></button>
+        <button data-s="22" class="c5"><span class="ic-ti"><i data-ic="graduation"></i></span><b>22</b><span class="ic-tl">Développement des compétences</span></button>
+        <div class="ic-tlg"><span><i class="c4"></i>Critère 4&nbsp;: moyens</span><span><i class="c5"></i>Critère 5&nbsp;: compétences</span><span><i class="mo"></i>Modifié au 1er nov.</span></div>
+      </div>
+    </div>
+    <div class="ic-pn grow a" id="ic6"></div>
+  </div>
+  <script>IC.mount('ic6',[17,18,19,21,22],0);</script>
+</section>
+
+<!-- ================= 7. Veille et réseau&nbsp;: 23 à 27 ================= -->
+<section class="screen">
+  <div class="ttl a"><h2>Veille et réseau&nbsp;: 23 à 27</h2><p>L'organisme dans son environnement professionnel (critère 6)</p></div>
+  <div class="body row" data-switch="none" style="top:160px;gap:22px;align-items:stretch">
+    <div class="col" style="width:420px;gap:6px;flex:none">
+      <p class="lead a" style="font-size:16px"><b>Cliquez sur chaque relais</b> autour de votre organisme&nbsp;: trois veilles et deux réseaux.</p>
+      <div class="ic-hub a">
+        <svg class="ic-hl" viewBox="0 0 420 370" aria-hidden="true">
+          <line x1="210" y1="190" x2="210" y2="50"/><line x1="210" y1="190" x2="353" y2="144"/><line x1="210" y1="190" x2="298" y2="311"/><line x1="210" y1="190" x2="122" y2="311"/><line x1="210" y1="190" x2="67" y2="144"/>
+        </svg>
+        <div class="ic-hc"><i data-ic="building"></i><b>Votre organisme</b></div>
+        <button data-s="23" style="left:143px;top:20px"><b>23</b>Veille réglementaire</button>
+        <button data-s="24" style="left:286px;top:114px"><b>24</b>Veille métiers</button>
+        <button data-s="25" style="left:231px;top:281px"><b>25</b>Veille pédagogique</button>
+        <button data-s="26" style="left:55px;top:281px"><b>26</b>Réseau handicap</button>
+        <button data-s="27" class="mod" style="left:0;top:114px"><b>27</b>Sous-traitance</button>
+      </div>
+    </div>
+    <div class="ic-pn grow a" id="ic7"></div>
+  </div>
+  <script>IC.mount('ic7',[23,24,25,26,27],0);</script>
+</section>
+
+<!-- ================= 8. Amélioration&nbsp;: 30, 31, 32 ================= -->
+<section class="screen">
+  <div class="ttl a"><h2>Amélioration&nbsp;: 30, 31 et 32</h2><p>Recueillir, traiter, améliorer… et anticiper (critère 7)</p></div>
+  <div class="body col" data-switch="none" style="top:160px;gap:12px">
+    <p class="lead a" style="font-size:16px"><b>Faites tourner la boucle</b>&nbsp;: cliquez sur chaque étape du cycle d'amélioration.</p>
+    <div class="ic-cy a">
+      <svg class="ic-cyl" viewBox="0 0 1152 100" preserveAspectRatio="none" aria-hidden="true"><path d="M894 82 C 894 100, 860 100, 576 100 C 292 100, 256 100, 256 86"/><path class="hd" d="M247 95 L256 84 L265 95"/></svg>
+      <button data-s="30"><span class="ic-yd"><i data-ic="inbox"></i></span><span><b>30</b>Recueillir les appréciations</span></button>
+      <span class="ic-arr"><i data-ic="arrow-right"></i></span>
+      <button data-s="31"><span class="ic-yd"><i data-ic="wrench"></i></span><span><b>31</b>Traiter réclamations et aléas</span></button>
+      <span class="ic-arr"><i data-ic="arrow-right"></i></span>
+      <button data-s="32" class="mod"><span class="ic-yd"><i data-ic="repeat"></i></span><span><b>32</b>Améliorer et analyser les risques</span></button>
+    </div>
+    <div class="ic-pn grow a" id="ic8"></div>
+  </div>
+  <script>IC.mount('ic8',[30,31,32],1);</script>
+</section>
+
+<!-- ================= 9. Jeu&nbsp;: quelle preuve pour quel indicateur&nbsp;? ================= -->
+<section class="screen">
+  <div class="ttl a"><h2>Quelle preuve pour quel indicateur&nbsp;?</h2><p>Huit preuves présentées à l'auditeur</p></div>
+  <div class="body" style="top:160px" id="icg">
+    <div class="row a" style="align-items:center;gap:14px;margin-bottom:12px"><p class="lead" style="font-size:16px;flex:1"><b>Lisez la preuve</b>, puis choisissez l'indicateur qu'elle permet de justifier.</p><div class="pgs" id="icgp"></div><span class="scr" id="icgs">0 / 8</span></div>
+    <div class="sit a" id="icgq"></div>
+    <div class="ic-go a" id="icgo"></div>
+    <div class="ic-gf"><div class="fb" id="icgf"></div><button class="btn navy nxt" id="icgn"><i data-ic="arrow-right"></i>Preuve suivante</button></div>
+    <p class="ic-il">Preuves illustratives.</p>
+  </div>
+  <script>
+  (function(){var g=function(i){return document.getElementById(i);},q=g('icgq'),o=g('icgo'),f=g('icgf'),s=g('icgs'),p=g('icgp'),nx=g('icgn'),i=0,sc=0,done=false;
+    var L={1:'Information du public',2:'Indicateurs de résultats',4:'Analyse du besoin',5:'Objectifs évaluables',6:'Contenus adaptés',9:'Conditions de déroulement',10:'Adaptation et suivi',11:'Évaluation des acquis',12:'Engagement et violences',17:'Moyens adaptés',18:'Coordination des intervenants',19:'Ressources et suivi à distance',21:'Compétences des intervenants',22:'Développement des compétences',23:'Veille réglementaire',24:'Veille métiers',25:'Veille pédagogique',27:'Sous-traitance',30:'Recueil des appréciations',31:'Réclamations et aléas',32:'Amélioration continue'};
+    var S=[['Un programme daté qui précise le type de reconnaissance et les modalités de financement.',[1,2,5,9],0,'Indicateur 1&nbsp;: depuis le 1er novembre 2026, le programme précise aussi le type de reconnaissance et les modalités de financement, sans mention trompeuse.'],
+      ['Un tableau qui calcule le taux de satisfaction, avec la période et le nombre de répondants.',[30,2,11,32],1,'Indicateur 2&nbsp;: les résultats publiés s’accompagnent de leur mode de calcul. Le recueil des avis (30) n’en est que la source.'],
+      ['La fiche «&nbsp;recueil de la demande&nbsp;» remplie avec l’entreprise avant une formation sur mesure.',[5,6,4,10],2,'Indicateur 4&nbsp;: c’est la trace de l’analyse du besoin, menée avec l’entreprise ou le financeur.'],
+      ['Une procédure de signalement du harcèlement, citée dans le livret d’accueil, avec un référent nommé.',[9,31,23,12],3,'Indicateur 12&nbsp;: depuis le 1er novembre 2026, il couvre la prévention et le traitement des violences, du harcèlement et des discriminations. Le livret d’accueil (9) n’est que le support.'],
+      ['Les relevés de connexion et de progression d’un module e-learning, avec les relances envoyées.',[19,17,11,18],0,'Indicateur 19&nbsp;: il faut désormais vérifier l’effectivité du suivi des modules réalisés à distance.'],
+      ['Un tableau de veille qui relève le nouveau référentiel qualité et la mise à jour des procédures qui en découle.',[24,25,23,22],2,'Indicateur 23&nbsp;: veille légale et réglementaire, avec ses enseignements exploités, ici la mise à jour des procédures.'],
+      ['Un contrat de sous-traitance avec une clause de respect du référentiel et la liste des documents à rendre.',[18,21,27,31],2,'Indicateur 27&nbsp;: depuis le 1er novembre 2026, la conformité du sous-traitant est tracée dans le contrat.'],
+      ['Une cartographie des risques (abandon, panne de plateforme, formateur absent) avec des actions de prévention.',[31,30,17,32],3,'Indicateur 32&nbsp;: l’analyse des risques sur la qualité est nouvelle. Le 31 traite les aléas survenus&nbsp;; le 32 les anticipe.']];
+    p.innerHTML=S.map(function(){return '<span></span>';}).join('');var dots=p.children;
+    function show(){done=false;q.innerHTML='<span class="n">Preuve '+(i+1)+' / 8</span>'+S[i][0];f.innerHTML='';f.className='fb';nx.style.display='none';
+      o.innerHTML=S[i][1].map(function(k,j){return '<button data-j="'+j+'"><b>'+k+'</b><span><small>Indicateur '+k+'</small>'+L[k]+'</span></button>';}).join('');
+      [].forEach.call(dots,function(d,k){d.classList.toggle('now',k===i);});}
+    o.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||done)return;done=true;var j=+b.getAttribute('data-j'),c=S[i][2],ok=j===c;if(ok)sc++;
+      [].forEach.call(o.children,function(x,k){x.classList.add(k===c?'good':'dim');});if(!ok)b.classList.add('bad');dots[i].classList.add(ok?'ok':'ko');
+      f.className='fb on '+(ok?'ok':'ko');f.innerHTML=(ok?'<b>Bonne réponse.</b> ':'<b>Pas tout à fait.</b> ')+S[i][3];s.innerHTML=sc+' / 8';
+      if(i<7){nx.style.display='inline-flex';}else{f.innerHTML+=' <b>Entraînement terminé&nbsp;: '+sc+' bonne(s) réponse(s) sur 8.</b>';}});
+    nx.addEventListener('click',function(){if(i<7){i++;show();}});show();})();
+  </script>
+</section>
+
+<!-- ================= 10. Prêt pour l'audit&nbsp;? ================= -->
+<section class="screen">
+  <div class="ttl a"><h2>Prêt pour l'audit&nbsp;?</h2><p>Faites le point sur vos 22 indicateurs communs</p></div>
+  <div class="body row" style="top:160px;gap:26px;align-items:flex-start" id="ick">
+    <div class="col" style="width:852px;gap:12px;flex:none">
+      <p class="lead a" style="font-size:16px"><b>Cochez chaque indicateur</b> pour lequel vous avez à la fois une procédure et des preuves. Les cases orange sont modifiées au 1er novembre 2026.</p>
+      <div class="ic-kg a" id="ickg"></div>
+    </div>
+    <div class="ic-kr a">
+      <div class="ic-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="ickc"/></svg><div class="ic-rv"><b id="ickn">0</b><span>sur 22</span></div></div>
+      <p class="ic-km" id="ickm"></p>
+      <p class="ic-kp" id="ickp"></p>
+      <p class="ic-il2">Auto-diagnostic&nbsp;: rien n'est enregistré.</p>
+    </div>
+  </div>
+  <script>
+  (function(){var g=function(i){return document.getElementById(i);},kg=g('ickg'),c=g('ickc'),n=g('ickn'),m=g('ickm'),pp=g('ickp'),on={},M=[1,2,12,19,27,32],C=2*Math.PI*50;
+    var K=[[1,'Information complète'],[2,'Résultats expliqués'],[4,'Analyse du besoin'],[5,'Objectifs évaluables'],[6,'Contenus adaptés'],[9,'Déroulement annoncé'],[10,'Suivi adapté'],[11,'Acquis évalués'],[12,'Abandons et violences'],[17,'Moyens adaptés'],[18,'Intervenants coordonnés'],[19,'Suivi à distance'],[21,'Compétences vérifiées'],[22,'Compétences développées'],[23,'Veille réglementaire'],[24,'Veille métiers'],[25,'Veille pédagogique'],[26,'Réseau handicap'],[27,'Sous-traitance tracée'],[30,'Avis recueillis'],[31,'Réclamations traitées'],[32,'Amélioration et risques']];
+    var ck='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+    kg.innerHTML=K.map(function(x){return '<button data-k="'+x[0]+'" aria-pressed="false" class="'+(M.indexOf(x[0])>-1?'mod':'')+'"><span class="bx">'+ck+'</span><b>'+x[0]+'</b><span class="tx">'+x[1]+'</span></button>';}).join('')+'<button class="ic-kz" id="ickz"><span class="bx"></span>Tout décocher</button>';
+    c.style.strokeDasharray=C;
+    function upd(){var t=Object.keys(on).length,r=M.filter(function(k){return!on[k];});c.style.strokeDashoffset=C*(1-t/22);c.classList.toggle('full',t===22);n.innerHTML=t;
+      m.innerHTML=t===22?'<b>Prêt pour l’audit.</b> Vos 22 indicateurs communs sont couverts. Vérifiez aussi vos indicateurs spécifiques, comme le 8 pour les actions de formation.':t>=18?'<b>Presque prêt.</b> Complétez les derniers indicateurs avant l’audit.':t>=10?'<b>En bonne voie.</b> Il reste des procédures ou des preuves à construire.':'<b>À construire.</b> Commencez par les indicateurs modifiés&nbsp;: l’auditeur les regardera de près.';
+      pp.classList.toggle('ok',!r.length);pp.innerHTML=r.length?'<b>Modifiés à vérifier en priorité</b>'+r.join(', '):'<b>Indicateurs modifiés</b>tous couverts';}
+    kg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='ickz'){on={};[].forEach.call(kg.querySelectorAll('[data-k]'),function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});upd();return;}var k=b.getAttribute('data-k');if(on[k]){delete on[k];}else{on[k]=1;}b.classList.toggle('on',!!on[k]);b.setAttribute('aria-pressed',!!on[k]);upd();});
+    upd();})();
+  </script>
+</section>
+
+</main>
+<script>
+/* Moteur des blocs interactifs — RS7344 (aucune dépendance externe) */
+(function(){
+"use strict";
+var ICONS={
+"chevron-left":'<path d="M15 18l-6-6 6-6"/>',
+"chevron-right":'<path d="M9 18l6-6-6-6"/>',
+"x":'<path d="M18 6 6 18M6 6l12 12"/>',
+"plus":'<path d="M12 5v14M5 12h14"/>',
+"check":'<path d="M20 6 9 17l-5-5"/>',
+"arrow-right":'<path d="M5 12h14M12 5l7 7-7 7"/>',
+"receipt":'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+"landmark":'<path d="M3 22h18"/><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="M12 2 20 7H4z"/>',
+"wallet":'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+"trending-up":'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+"file-text":'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/>',
+"pen":'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+"image":'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+"search":'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+"target":'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+"mail":'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+"star":'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+"bot":'<path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',
+"message":'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+"users":'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+"user":'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+"user-check":'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
+"headset":'<path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/>',
+"route":'<circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9M12 12v3"/>',
+"briefcase":'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+"truck":'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+"alert":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+"bulb":'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+"database":'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+"lock":'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+"scale":'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+"repeat":'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+"list-checks":'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+"shield":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+"gauge":'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+"calendar":'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+"building":'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+"sparkles":'<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/>',
+"megaphone":'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+"cog":'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+"layers":'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+"scan":'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h10M7 12h10M7 16h6"/>',
+"camera":'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+"chart":'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
+"inbox":'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+"quote":'<path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>',
+"graduation":'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+"package":'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+"rotate":'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+"eye":'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+"clock":'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+"pointer":'<path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2"/>',
+"phone":'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+"mic":'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+"bell":'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+"map-pin":'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+"cart":'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+"book":'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+"globe":'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+"code":'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+"music":'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+"video":'<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+"thumbs-up":'<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
+"tag":'<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
+"window":'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M7 6h.01M10 6h.01"/>',
+"shuffle":'<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h2a4 4 0 0 0 3.3-1.7l5.4-8.6A4 4 0 0 1 16 6h6"/><path d="M2 6h2a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6a4 4 0 0 1-3.3-1.8l-.4-.4"/>',
+"hand":'<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+"flag":'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+"handshake":'<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+"wrench":'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+"folder":'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+"hourglass":'<path d="M5 22h14M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>',
+"zap":'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+"pause":'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+"coins":'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+"calculator":'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>',
+"minus":'<path d="M5 12h14"/>',
+"timer":'<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+"map":'<path d="M14.1 5.9 9.9 3.8a2 2 0 0 0-1.8 0L3.6 6.1A1 1 0 0 0 3 7v12.4a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9V4.6a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0z"/><path d="M15 5.8v15M9 3.2v15"/>',
+"ban":'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+"gavel":'<path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>',
+"plane":'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+"home":'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+"filter":'<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>',
+"eye-off":'<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/>',
+"sliders":'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+"ear":'<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
+"keyboard":'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M7 16h10"/>',
+"droplet":'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/>',
+"leaf":'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+"server":'<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+"laptop":'<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>',
+"smartphone":'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+"volume":'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+"accessibility":'<circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1M5 8l3-3 5.5 3-2.36 3.5M4.24 14.5a5 5 0 0 0 6.88 6M13.76 17.5a5 5 0 0 0-6.88-6"/>',
+"recycle":'<path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L7.2 9.5M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1M14 16l-3 3 3 3M8.3 13.6 7.2 9.5l-4.1 1.1M9.3 5.8l1.1-1.8a1.8 1.8 0 0 1 3.1 0l3.9 6.9M13.4 10l4.1 1.1 1.1-4.1"/>',
+"power":'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>',
+"factory":'<path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/>',
+"cloud":'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+"type":'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+"captions":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/>',
+"heart":'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+"brain":'<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/>',
+"wind":'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+"pickaxe":'<path d="M14.5 6.5 3 18l3 3L17.5 9.5"/><path d="M5 9c3-3 9-6 15-4-2 6-1 12-4 15"/>'
+};
+function svg(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';}
+document.querySelectorAll('i[data-ic]').forEach(function(e){e.outerHTML=svg(e.getAttribute('data-ic'));});
+
+/* Mise à l'échelle : la scène 1280×720 est centrée et remplit le cadre comme une slide */
+var root=document.documentElement;
+function fit(){root.style.setProperty('--s',Math.min(window.innerWidth/1280,window.innerHeight/720));}
+window.addEventListener('resize',fit);fit();
+
+var stage=document.getElementById('stage');
+var screens=[].slice.call(stage.querySelectorAll('.screen'));
+screens.forEach(function(sc){[].slice.call(sc.querySelectorAll('.a')).forEach(function(e,i){if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',i);});});
+
+/* Navigation : deux flèches en bas au centre */
+var nav=document.createElement('nav');nav.className='nav';nav.setAttribute('aria-label','Navigation dans le contenu');
+nav.innerHTML='<button type="button" class="prev" aria-label="Écran précédent">'+svg('chevron-left')+'</button><span class="count" aria-live="polite"></span><button type="button" class="next" aria-label="Écran suivant">'+svg('chevron-right')+'</button>';
+stage.appendChild(nav);
+var bPrev=nav.querySelector('.prev'),bNext=nav.querySelector('.next'),count=nav.querySelector('.count');
+var cur=-1,visited={};
+function closeModals(){[].slice.call(stage.querySelectorAll('.modal.open')).forEach(function(m){m.classList.remove('open');});}
+function go(i){
+  if(i<0||i>=screens.length||i===cur)return;
+  closeModals();
+  if(cur>=0)screens[cur].classList.remove('active');
+  cur=i;var sc=screens[cur];
+  void sc.offsetWidth; sc.classList.add('active');
+  visited[i]=true;
+  bPrev.disabled=cur===0;bNext.disabled=cur===screens.length-1;
+  bNext.classList.toggle('hint',cur===0);
+  count.textContent=(cur+1)+' / '+screens.length;
+  [].slice.call(stage.querySelectorAll('[data-goto]')).forEach(function(b){if(visited[+b.getAttribute('data-goto')-1])b.classList.add('seen');});
+  [].slice.call(sc.querySelectorAll('[data-count]')).forEach(runCount);
+  [].slice.call(sc.querySelectorAll('[data-switch]')).forEach(function(g){refreshBar(g);});
+}
+bPrev.addEventListener('click',function(){go(cur-1);});
+bNext.addEventListener('click',function(){go(cur+1);});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeModals();return;}
+  if(stage.querySelector('.modal.open'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+});
+stage.addEventListener('click',function(e){
+  var t=e.target.closest('[data-goto]');if(t){go(+t.getAttribute('data-goto')-1);return;}
+  t=e.target.closest('[data-modal]');if(t){var m=document.getElementById(t.getAttribute('data-modal'));if(m){m.classList.add('open');t.classList.add('seen');var x=m.querySelector('.x');if(x)x.focus();}return;}
+  t=e.target.closest('.modal .x');if(t){t.closest('.modal').classList.remove('open');return;}
+  if(e.target.classList&&e.target.classList.contains('modal')){e.target.classList.remove('open');return;}
+  t=e.target.closest('.flip');if(t){t.classList.toggle('on');t.classList.add('seen');t.setAttribute('aria-pressed',t.classList.contains('on'));return;}
+  t=e.target.closest('.acc-head');if(t){var it=t.parentNode,acc=it.parentNode,open=!it.classList.contains('open');[].slice.call(acc.children).forEach(function(c){var hh=c.querySelector('.acc-head');if(!hh)return;c.classList.remove('open');hh.setAttribute('aria-expanded','false');});if(open){it.classList.add('open');t.setAttribute('aria-expanded','true');}return;}
+  t=e.target.closest('[data-s]');if(t){select(t.closest('[data-switch]'),t.getAttribute('data-s'));return;}
+  t=e.target.closest('[data-fill]');if(t){fillFormula(t);return;}
+});
+/* Onglets, étapes, frises : un groupe [data-switch] contient boutons [data-s] et panneaux [data-sp] */
+function select(g,k){
+  if(!g)return;
+  [].slice.call(g.querySelectorAll('[data-s]')).forEach(function(b){var on=b.getAttribute('data-s')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on)b.classList.add('seen');});
+  [].slice.call(g.querySelectorAll('[data-sp]')).forEach(function(p){p.classList.toggle('on',p.getAttribute('data-sp')===k);});
+  refreshBar(g);
+}
+function refreshBar(g){
+  var bar=g.querySelector('.steps .bar');if(!bar)return;var on=g.querySelector('.steps [data-s].on');
+  if(!on){bar.style.width='0';return;}
+  var steps=g.querySelector('.steps');bar.style.width=Math.max(0,on.offsetLeft+on.offsetWidth/2-40)+'px';
+  void steps;
+}
+[].slice.call(stage.querySelectorAll('[data-switch]')).forEach(function(g){
+  if(g.getAttribute('data-switch')!=='none'){var f=g.querySelector('[data-s]');if(f)select(g,f.getAttribute('data-s'));}
+});
+/* Compteurs animés */
+function runCount(el){
+  var end=parseFloat(el.getAttribute('data-count')),suf=el.getAttribute('data-suffix')||'',t0=null,dur=1300;
+  if(root.classList.contains('static')){el.innerHTML=end+(suf?'<small>'+suf+'</small>':'');return;}
+  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),v=Math.round(end*(1-Math.pow(1-p,3)));el.innerHTML=v+(suf?'<small>'+suf+'</small>':'');if(p<1)requestAnimationFrame(step);}
+  el.innerHTML='0'+(suf?'<small>'+suf+'</small>':'');setTimeout(function(){requestAnimationFrame(step);},350);
+}
+/* Formule de cas d'usage : chaque clic remplit les cases avec l'exemple suivant */
+function fillFormula(btn){
+  var f=document.getElementById(btn.getAttribute('data-fill'));var ex=JSON.parse(f.getAttribute('data-ex'));
+  var n=(+(f.getAttribute('data-n')||-1)+1)%ex.length;f.setAttribute('data-n',n);
+  var slots=[].slice.call(f.querySelectorAll('.slot'));
+  slots.forEach(function(s,i){s.classList.remove('fill');setTimeout(function(){s.querySelector('.v').textContent=ex[n][i];s.classList.add('fill');},120+i*260);});
+  var lab=btn.querySelector('span');if(lab)lab.textContent=btn.getAttribute('data-again')||lab.textContent;
+  btn.classList.add('seen');
+}
+/* Accessibilité des cartes et accordéons */
+[].slice.call(stage.querySelectorAll('.flip')).forEach(function(f){f.setAttribute('role','button');f.setAttribute('tabindex','0');f.setAttribute('aria-pressed','false');f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click();}});});
+[].slice.call(stage.querySelectorAll('.acc-head')).forEach(function(h){h.setAttribute('aria-expanded','false');});
+
+/* Paramètres de contrôle visuel (aperçu) : ?s=N ouvre l'écran N ; &static=1 fige les animations ; &t=sel1|sel2 simule des clics */
+var href=location.href,q=/[?&#]s=(\d+)/.exec(href);
+if(/[?&]static=1/.test(href))root.classList.add('static');
+go(q?Math.min(screens.length,+q[1])-1:0);
+var tq=/[?&]t=([^&#]+)/.exec(href);
+if(tq)decodeURIComponent(tq[1]).split('|').forEach(function(sel,i){setTimeout(function(){var el=screens[cur].querySelector(sel)||stage.querySelector(sel);if(el)el.click();},200+i*150);});
+})();
+
+</script>
+</body>
+</html>

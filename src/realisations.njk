@@ -1,0 +1,58 @@
+---
+layout: base.njk
+titre: Réalisations
+description: "Des modules e-learning interactifs à ouvrir dans votre navigateur : DPE, loi Carrez, CREP, IA au travail, Qualiopi, webmarketing, accueil client."
+permalink: /realisations/
+scripts: [realisations]
+---
+{%- set secteurs = realisations | secteurs -%}
+{%- set premier = realisations[0].modules[0] -%}
+<div class="wrap page-head" style="padding-bottom:28px">
+  <div class="eyebrow">Réalisations</div>
+  <h1>Ouvrez les modules, comme vos stagiaires</h1>
+  <p>Tout a l'air de bien marcher sur une présentation PowerPoint. Je préfère que vous regardiez les modules eux-mêmes. Choisissez-en un dans le sommaire.</p>
+</div>
+<div class="wrap lms">
+  <aside class="lms-side glass" aria-label="Sommaire des réalisations">
+    <div class="prog">
+      <div class="prog-top"><span>Progression</span><span class="tnum" id="prog-txt">0 %</span></div>
+      <div class="prog-bar"><span id="prog-bar"></span></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer par secteur">
+      <button type="button" data-f="Tous" aria-pressed="true">Tous</button>
+      {%- for s in secteurs %}
+      <button type="button" data-f="{{ s }}" aria-pressed="false">{{ s }}</button>
+      {%- endfor %}
+    </div>
+    {%- for f in realisations %}
+    {%- set gi = loop.index0 %}
+    <div class="group" data-secteur="{{ f.secteur }}">
+      <div class="group-h"><div><small>{{ f.secteur }}</small><strong>{{ f.formation }}</strong></div><span class="cnt tnum" data-cnt="{{ gi }}">0/{{ f.modules.length }}</span></div>
+      {%- for m in f.modules %}
+      <button type="button" class="mod" data-id="{{ gi }}-{{ loop.index0 }}"{% if gi == 0 and loop.first %} aria-current="true"{% endif %}>
+        <span class="st">{% icon "tick" %}</span>
+        <span><span class="t">{{ m.titre }}</span><span class="m tnum"><span class="etat">À consulter</span> · {{ m.taille }}</span></span>
+      </button>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </aside>
+  <div class="stage glass">
+    <div class="stage-top">
+      <div><small id="st-sector">{{ realisations[0].secteur }}</small><h2 id="st-title">{{ premier.titre }}</h2></div>
+      <div class="stage-tools">
+        <button class="btn btn-ghost" id="btn-full" type="button" disabled>{% icon "full" %}Plein écran</button>
+        <button class="btn btn-ghost" id="btn-tab" type="button" disabled>{% icon "ext" %}Nouvel onglet</button>
+        <button class="btn btn-primary" id="mark" type="button">Marquer comme vu</button>
+      </div>
+    </div>
+    <div class="screen" id="screen">
+      <small id="sc-formation">{{ realisations[0].formation }}</small>
+      <h3 id="sc-title">{{ premier.titre }}</h3>
+      <p id="sc-desc">Le module s'ouvre ici, en plein cadre, avec sa voix off et ses interactions.</p>
+      <button class="btn btn-primary" id="btn-launch" type="button">{% icon "play" %}Lancer le module</button>
+      <span class="hint tnum" id="sc-size">Module autonome de {{ premier.taille }}, comptez quelques secondes de chargement.</span>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="data-realisations">{{ realisations | json | safe }}</script>

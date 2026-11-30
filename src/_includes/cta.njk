@@ -1,0 +1,15 @@
+{#- Encadré d'appel de fin de page. Variables : cta = { eyebrow, titre, texte, secondaire: {href,label}, fine } -#}
+<section class="block tight" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta">
+      {% if cta.eyebrow %}<div class="eyebrow">{{ cta.eyebrow }}</div>{% endif %}
+      <h2>{{ cta.titre }}</h2>
+      <p>{{ cta.texte }}</p>
+      <div class="actions">
+        <a href="/contact/" class="btn btn-primary">Réserver {{ site.rdvDuree }}</a>
+        {% if cta.secondaire %}<a href="{{ cta.secondaire.href }}" class="btn btn-ghost">{{ cta.secondaire.label }}</a>{% endif %}
+      </div>
+      {% if cta.fine %}<p class="fine">{{ cta.fine }}</p>{% endif %}
+    </div>
+  </div>
+</section>

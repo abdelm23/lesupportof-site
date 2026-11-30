@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ID unité : IMB-BAT-02-M05-L04-E11 · Mini-calculateur commenté : rectangle contrôlé par la diagonale, triangle par la formule de Héron,
+     bande sous rampant, avec un défi par onglet (cas de la chambre et de la pièce sous toiture, exemple du rampant). Récapitulatif : aucune notion nouvelle.
+     Version charte « Le Support OF » pour objet web ActivePresenter (cadre 1620 × 656, mise à l'échelle automatique).
+     Fin de l'activité : les trois défis relevés. -->
+<title>Mini-calculateur commenté : rectangle, Héron, rampant</title>
+<style>
+  @font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Poppins"; src: url("../fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/PlusJakartaSans-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/PlusJakartaSans-ExtraBold.ttf"); font-weight: 800; }
+  :root {
+    --quartz: #2C63E0; --quartz-fond: #EDF2FD; --quartz-clair: #C9D8F8;
+    --graphite: #233042; --encre: #182231; --ardoise: #48515F; --doux: #6B7482;
+    --ligne: #E3E8F0; --surface: #F6F8FB; --alerte: #B5452F; --alerte-fond: #FBEDEA; --vert: #2E7D32; --vert-fond: #E8F3E9;
+    --titres: "Plus Jakarta Sans", "Poppins", "Segoe UI", Arial, sans-serif;
+    --texte: "Poppins", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; color: var(--encre); font-family: var(--texte); font-size: 18px; line-height: 1.4; overflow: hidden; }
+  main { transform-origin: 0 0; display: grid; grid-template-columns: 790px 1fr; grid-template-rows: auto 1fr; gap: 14px 26px; height: 652px; width: 1616px; padding: 2px 2px 0; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--quartz); outline-offset: 2px; }
+  svg { flex: none; }
+
+  /* ----- Onglets ----- */
+  .haut { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+  .onglets { display: flex; gap: 10px; }
+  .onglets button { display: flex; align-items: center; gap: 10px; padding: 8px 20px 8px 10px; border-radius: 999px; background: #fff; border: 2px solid var(--ligne); font-weight: 600; font-size: 18px; color: var(--graphite); }
+  .onglets button .ico { width: 36px; height: 36px; border-radius: 50%; background: var(--quartz-fond); display: grid; place-items: center; }
+  .onglets button[aria-selected="true"] { background: var(--graphite); border-color: var(--graphite); color: #fff; }
+  .onglets button[aria-selected="true"] .ico { background: rgba(255,255,255,.16); }
+  .onglets .etat { color: var(--vert); font-weight: 700; }
+  .onglets button[aria-selected="true"] .etat { color: #9BE0A2; }
+  .compteur { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--ardoise); font-size: 17px; }
+  .compteur strong { color: var(--quartz); font-family: var(--titres); font-size: 20px; }
+  .jauge { height: 10px; width: 150px; background: var(--quartz-fond); border-radius: 6px; overflow: hidden; }
+  .jauge span { display: block; height: 100%; background: var(--quartz); border-radius: 6px; transition: width .3s; }
+
+  /* ----- Colonne gauche : saisie et défi ----- */
+  .gauche { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .saisie { background: var(--surface); border-radius: 20px; padding: 12px 18px 14px; }
+  .formule { margin: 0 0 8px; padding: 6px 14px; border-radius: 12px; background: #fff; border: 2px solid var(--quartz-clair); font-weight: 600; font-size: 17px; color: var(--graphite); }
+  .champs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 12px; }
+  .champ label { display: block; font-weight: 600; font-size: 15px; color: var(--ardoise); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .champ input { width: 100%; font: inherit; font-size: 18px; padding: 5px 12px; border: 2px solid var(--ligne); border-radius: 12px; background: #fff; color: var(--encre); }
+  .actions { display: flex; gap: 10px; margin-top: 10px; }
+  .btn { padding: 7px 26px; border-radius: 999px; font-weight: 600; font-size: 17px; }
+  .btn.plein { background: var(--quartz); color: #fff; box-shadow: 0 6px 16px rgba(44,99,224,.25); }
+  .btn.contour { border: 2px solid var(--quartz-clair); color: var(--quartz); background: #fff; }
+  .defi { flex: 1; min-height: 0; background: #fff; border: 2px solid var(--ligne); border-radius: 20px; padding: 12px 18px; display: flex; flex-direction: column; }
+  .defi-titre { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-family: var(--titres); font-weight: 800; font-size: 18px; color: var(--quartz); }
+  .question { margin: 0 0 8px; font-size: 17px; line-height: 1.38; }
+  .choix { display: flex; gap: 10px; }
+  .choix button { flex: 1; padding: 6px 10px; border-radius: 14px; border: 2px solid var(--ligne); background: #fff; font-weight: 600; font-size: 18px; color: var(--graphite); }
+  .choix button:hover { border-color: var(--quartz-clair); }
+  .choix button[aria-pressed="true"].ok { background: var(--vert-fond); border-color: var(--vert); }
+  .choix button[aria-pressed="true"].ko { background: var(--alerte-fond); border-color: var(--alerte); }
+  .fb { margin-top: 8px; padding: 8px 14px; border-radius: 12px; font-size: 16px; line-height: 1.38; }
+  .fb.ok { background: var(--vert-fond); }
+  .fb.ko { background: var(--alerte-fond); }
+  .fin { display: none; padding: 10px 16px; border-radius: 16px; background: var(--quartz); color: #fff; font-weight: 600; font-size: 17px; }
+  .fin.visible { display: block; }
+
+  /* ----- Colonne droite : calcul commenté ----- */
+  .detail { background: #fff; border: 2px solid var(--ligne); border-radius: 22px; padding: 18px 26px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+  .vide { margin: auto; text-align: center; color: var(--doux); font-size: 20px; max-width: 480px; }
+  .vide svg { display: block; margin: 0 auto 12px; }
+  .contexte { margin: 0 0 8px; padding: 7px 14px; border-radius: 12px; background: var(--quartz-fond); color: var(--graphite); font-size: 16px; }
+  .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .etapes li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.38; padding: 6px 0; border-bottom: 1px solid var(--ligne); }
+  .etapes li:last-child { border-bottom: 0; }
+  .etapes .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--quartz-fond); color: var(--quartz); font-family: var(--titres); font-weight: 800; font-size: 15px; display: grid; place-items: center; margin-top: 1px; }
+  .gros { font-family: var(--titres); font-weight: 800; color: var(--quartz); font-size: 21px; }
+  .verdict { margin-top: 10px; padding: 10px 16px; border-radius: 14px; font-size: 17px; line-height: 1.4; }
+  .verdict.oui { background: var(--vert-fond); }
+  .verdict.non { background: var(--alerte-fond); }
+  .verdict.info { background: var(--surface); }
+  .etiquette { display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px; border-radius: 999px; background: var(--quartz); color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .etiquette.erreur { background: var(--alerte); }
+  .etiquette.ok { background: var(--vert); }
+  .erreur-saisie { margin: auto; padding: 14px 18px; border-radius: 14px; background: var(--alerte-fond); color: var(--encre); font-size: 18px; }
+  .usage { margin: auto 0 0; padding-top: 8px; color: var(--doux); font-size: 15px; }
+  @media (prefers-reduced-motion: no-preference) { .apparait { animation: apparait .25s ease-out; } }
+  @keyframes apparait { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="haut">
+    <div class="onglets" role="tablist" aria-label="Formes à calculer" id="onglets"></div>
+    <div class="compteur" id="compteur" aria-live="polite"></div>
+    <div class="fin" id="fin" role="status">Trois défis relevés : passez à l'écran suivant.</div>
+  </div>
+  <section class="gauche">
+    <div class="saisie">
+      <p class="formule" id="formule"></p>
+      <div class="champs" id="champs"></div>
+      <div class="actions">
+        <button class="btn plein" id="calculer">Calculer</button>
+        <button class="btn contour" id="reprendre">Valeurs de la leçon</button>
+      </div>
+    </div>
+    <div class="defi">
+      <p class="defi-titre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C63E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#2C63E0"/></svg>Défi</p>
+      <p class="question" id="question"></p>
+      <div class="choix" id="choix"></div>
+      <div id="fb" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="detail" id="detail">
+    <div id="resultat" aria-live="polite" style="display:flex;flex-direction:column;min-height:0;flex:1"></div>
+    <p class="usage">Usage professionnel (sans valeur légale) : calculez avec toutes les décimales, arrondissez chaque pièce au centième de m², puis additionnez.</p>
+  </section>
+</main>
+
+<script>
+/* ===== Outils ===== */
+const $ = id => document.getElementById(id);
+function lire(id) {
+  const brut = String($(id).value).replace(/\s/g, "").replace(",", ".");
+  if (brut === "" || !/^\d+(\.\d+)?$/.test(brut)) { return NaN; }
+  return parseFloat(brut);
+}
+function f(n, d) { return n.toFixed(d).replace(".", ","); }
+const c4 = n => f(n, 4), c2 = n => f(n, 2);
+const li = (n, html) => `<li><span class="n">${n}</span><span>${html}</span></li>`;
+const ICO_OK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICO_ALERTE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>';
+const ICO_TEXTE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
+const etiq = (cls, ico, lib) => `<span class="etiquette ${cls}">${ico}${lib}</span>`;
+const ICONES = [
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C63E0" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 18L21 6" stroke-dasharray="2.5 2.5"/></svg>',
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C63E0" stroke-width="2" stroke-linejoin="round"><path d="M3 19L9 5l12 14z"/></svg>',
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C63E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20h18M3 20v-7l10-8h8v15"/><path d="M3 12.5h18" stroke-dasharray="2.5 2.5"/></svg>'
+];
+
+/* ===== Contenu : formules et valeurs de la leçon 4 ===== */
+const ONGLETS = [
+  {
+    nom: "Rectangle",
+    formule: "S = longueur × largeur · contrôle : diagonale théorique = √(longueur² + largeur²)",
+    champs: [
+      { id: "rL", label: "Longueur (m)", val: "3,42" },
+      { id: "rl", label: "Largeur (m)", val: "2,87" },
+      { id: "rd", label: "Diagonale mesurée (m)", val: "4,46" }
+    ],
+    calculer: function () {
+      const L = lire("rL"), l = lire("rl"), dm = lire("rd");
+      if (!(L > 0) || !(l > 0) || !(dm > 0)) { return { erreur: "Saisissez trois cotes positives (par exemple 3,42 ; 2,87 ; 4,46)." }; }
+      const somme = L * L + l * l, dt = Math.sqrt(somme), ecart = Math.abs(dm - dt) * 100, s = L * l, droit = ecart <= 2;
+      return {
+        contexte: "Pièce de " + c2(L) + " × " + c2(l) + " m, diagonale mesurée " + c2(dm) + " m.",
+        etapes: [
+          "<strong>Diagonale théorique :</strong> √(" + c2(L) + "² + " + c2(l) + "²) = √" + c4(somme) + " = " + c2(dt) + " m.",
+          "<strong>Écart avec la mesure :</strong> " + f(ecart, 1) + " cm.",
+          "<strong>Surface :</strong> " + c2(L) + " × " + c2(l) + " = " + c4(s) + " m².",
+          "<strong>Arrondi au centième :</strong> <span class=\"gros\">" + c2(s) + " m²</span>"
+        ],
+        verdict: droit
+          ? `<div class="verdict oui apparait">${etiq("ok", ICO_OK, "Pièce rectangulaire")}<br>1 à 2 cm d'écart s'attribuent aux défauts des murs (usage). La surface est retenue.</div>`
+          : `<div class="verdict non apparait">${etiq("erreur", ICO_ALERTE, "Angles non droits")}<br>Mesurez la seconde diagonale et calculez la pièce en deux triangles (Héron).</div>`
+      };
+    },
+    defi: {
+      question: "Une chambre mesure 3,42 × 2,87 m, diagonale mesurée 4,46 m. Quelle surface retenez-vous ?",
+      choix: ["9,81 m²", "9,82 m²", "10,01 m²"], bonne: 1,
+      ok: "Exact. Diagonale théorique : √(11,6964 + 8,2369) = √19,9333 = 4,46 m, la pièce est rectangulaire. 3,42 × 2,87 = 9,8154, arrondi au centième : 9,82 m².",
+      ko: "3,42 × 2,87 = 9,8154 s'arrondit au centième le plus proche : 9,82 m² (9,81 est une troncature). 10,01 m² vient de cotes arrondies à 5 cm (3,45 × 2,90) : jamais d'arrondi de cote à 5 ou 10 cm."
+    }
+  },
+  {
+    nom: "Triangle (Héron)",
+    formule: "p = (a + b + c) / 2 · S = √[p × (p − a) × (p − b) × (p − c)]",
+    champs: [
+      { id: "ha", label: "Côté a (m)", val: "4,00" },
+      { id: "hb", label: "Côté b (m)", val: "5,50" },
+      { id: "hc", label: "Côté c (m)", val: "6,50" }
+    ],
+    calculer: function () {
+      const a = lire("ha"), b = lire("hb"), c = lire("hc");
+      if (!(a > 0) || !(b > 0) || !(c > 0)) { return { erreur: "Saisissez trois côtés positifs (par exemple 4,00 ; 5,50 ; 6,50)." }; }
+      if (a + b <= c || a + c <= b || b + c <= a) { return { erreur: "Ces trois longueurs ne forment pas un triangle : chaque côté doit être plus court que la somme des deux autres. Vérifiez vos cotes." }; }
+      const p = (a + b + c) / 2, pa = p - a, pb = p - b, pc = p - c, prod = p * pa * pb * pc, s = Math.sqrt(prod);
+      return {
+        contexte: "Triangle de côtés " + c2(a) + " ; " + c2(b) + " ; " + c2(c) + " m.",
+        etapes: [
+          "<strong>Demi-périmètre :</strong> p = (" + c2(a) + " + " + c2(b) + " + " + c2(c) + ") / 2 = " + c4(p) + ".",
+          "<strong>Écarts :</strong> p − a = " + c4(pa) + " ; p − b = " + c4(pb) + " ; p − c = " + c4(pc) + ".",
+          "<strong>Produit :</strong> " + c4(p) + " × " + c4(pa) + " × " + c4(pb) + " × " + c4(pc) + " = " + c4(prod) + ".",
+          "<strong>Surface :</strong> √" + c4(prod) + " = " + c4(s) + " m², soit <span class=\"gros\">" + c2(s) + " m²</span>"
+        ],
+        verdict: `<div class="verdict info apparait">${etiq("", ICO_TEXTE, "Contrôle sur le terrain")}<br>Dans une pièce à quatre côtés, refaites le calcul avec la seconde diagonale : les deux totaux doivent concorder.</div>`
+      };
+    },
+    defi: {
+      question: "Pièce triangulaire sous toiture, murs de 4,30 m et 3,80 m, troisième côté mesuré 4,78 m. Quelle est sa surface ?",
+      choix: ["8,17 m²", "60,40 m²", "7,77 m²"], bonne: 2,
+      ok: "Exact. p = 12,88 / 2 = 6,44 ; produit 6,44 × 2,14 × 2,64 × 1,66 = 60,3965 ; √60,3965 = 7,7715, soit 7,77 m². Avec l'angle de 72° du plan de charpente : ½ × 4,30 × 3,80 × sin 72° = 7,77 m² aussi.",
+      ko: "8,17 correspond à ½ × 4,30 × 3,80 sans le sinus de l'angle ; 60,40 est le produit de Héron sans la racine carrée. Calcul juste : √60,3965 = 7,77 m²."
+    }
+  },
+  {
+    nom: "Rampant",
+    formule: "Pente = (h2 − h1) / D · bande exclue d = (1,80 − h1) / pente",
+    champs: [
+      { id: "h1", label: "h1 au pied du mur bas (m)", val: "0,80" },
+      { id: "h2", label: "h2 à la distance D (m)", val: "2,30" },
+      { id: "dD", label: "Distance D (m)", val: "2,00" },
+      { id: "mL", label: "Longueur du mur bas (m)", val: "4,00" },
+      { id: "mP", label: "Profondeur de la pièce (m)", val: "3,20" }
+    ],
+    calculer: function () {
+      const h1 = lire("h1"), h2 = lire("h2"), D = lire("dD"), Lm = lire("mL"), P = lire("mP");
+      if ([h1, h2, D, Lm, P].some(v => Number.isNaN(v)) || D === 0 || Lm === 0 || P === 0) { return { erreur: "Saisissez des cotes positives (D, longueur et profondeur non nulles)." }; }
+      if (h1 >= 1.8) { return { contexte: "h1 = " + c2(h1) + " m.", etapes: ["h1 atteint déjà 1,80 m : aucune bande n'est exclue sous ce rampant."], verdict: "" }; }
+      const pente = (h2 - h1) / D;
+      if (!(pente > 0)) { return { erreur: "h2 doit être plus grande que h1 : le rampant monte en s'éloignant du mur bas." }; }
+      const d = (1.8 - h1) / pente, plancher = Lm * P, dRet = Math.min(d, P), bande = Lm * dRet, retenu = plancher - bande;
+      const etapes = [
+        "<strong>Pente :</strong> (" + c2(h2) + " − " + c2(h1) + ") / " + c2(D) + " = " + c4(pente) + " m par mètre.",
+        "<strong>Bande à exclure :</strong> d = (1,80 − " + c2(h1) + ") / " + c4(pente) + " = " + c4(d) + " m (" + c2(d) + " m sur le croquis).",
+        "<strong>Plancher :</strong> " + c2(Lm) + " × " + c2(P) + " = " + c4(plancher) + " m² ; bande non retenue : " + c2(Lm) + " × " + c4(dRet) + " = " + c4(bande) + " m².",
+        "<strong>Surface retenue :</strong> " + c4(plancher) + " − " + c4(bande) + " = " + c4(retenu) + " m², soit <span class=\"gros\">" + c2(retenu) + " m²</span>"
+      ];
+      if (d >= P) { etapes.push("La ligne des 1,80 m passe au-delà du mur opposé : toute la pièce a moins de 1,80 m et n'est pas comptée."); }
+      return {
+        contexte: "Mur bas de " + c2(h1) + " m ; " + c2(h2) + " m à " + c2(D) + " m du mur ; plancher " + c2(Lm) + " × " + c2(P) + " m.",
+        etapes: etapes,
+        verdict: `<div class="verdict info apparait">${etiq("", ICO_TEXTE, "Méthode de référence")}<br>Sur place, la ligne des 1,80 m se mesure au télémètre ; ce calcul la contrôle. N'arrondissez d qu'à la fin.</div>`
+      };
+    },
+    defi: {
+      question: "Mur bas de 0,80 m ; à 2,00 m du mur, le rampant est à 2,30 m. À quelle distance du mur bas passe la ligne des 1,80 m ?",
+      choix: ["1,33 m", "1,00 m", "0,75 m"], bonne: 0,
+      ok: "Exact. Pente : (2,30 − 0,80) / 2,00 = 0,75 ; d = (1,80 − 0,80) / 0,75 = 1,33 m. Sur place, la ligne avait été trouvée à 1,33 m : le relevé est confirmé.",
+      ko: "1,00 m est la hauteur qui manque (1,80 − 0,80) : il faut encore la diviser par la pente. 0,75 est la pente elle-même. Calcul juste : d = 1,00 / 0,75 = 1,33 m."
+    }
+  }
+];
+
+/* ===== Mécanique ===== */
+let courant = 0;
+const releves = new Set();
+const reponses = {};
+
+function majCompteur() {
+  const n = releves.size;
+  $("compteur").innerHTML = `Défis relevés : <strong>${n} / 3</strong><span class="jauge"><span style="width:${n / 3 * 100}%"></span></span>`;
+  if (n >= 3) { $("compteur").style.display = "none"; $("fin").classList.add("visible"); }
+}
+
+function afficherOnglets() {
+  $("onglets").innerHTML = ONGLETS.map((o, k) =>
+    `<button role="tab" id="tab${k}" aria-selected="${k === courant}" data-k="${k}"><span class="ico">${ICONES[k]}</span>${o.nom}<span class="etat">${releves.has(k) ? "✓" : ""}</span></button>`
+  ).join("");
+  $("onglets").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { courant = +b.dataset.k; afficher(); }));
+}
+
+function afficher() {
+  const o = ONGLETS[courant];
+  afficherOnglets();
+  $("formule").textContent = o.formule;
+  $("champs").innerHTML = o.champs.map(c => `<div class="champ"><label for="${c.id}" title="${c.label}">${c.label}</label><input id="${c.id}" type="text" inputmode="decimal" autocomplete="off" value="${c.val}"></div>`).join("");
+  $("champs").querySelectorAll("input").forEach(i => i.addEventListener("keydown", ev => { if (ev.key === "Enter") { calculer(); } }));
+  $("question").textContent = o.defi.question;
+  $("choix").innerHTML = o.defi.choix.map((c, k) => `<button data-k="${k}" aria-pressed="false">${c}</button>`).join("");
+  $("choix").querySelectorAll("button").forEach(b => b.addEventListener("click", () => repondre(+b.dataset.k)));
+  $("fb").innerHTML = "";
+  if (reponses[courant] !== undefined) { repondre(reponses[courant]); }
+  calculer();
+}
+
+function calculer() {
+  const r = ONGLETS[courant].calculer();
+  if (r.erreur) { $("resultat").innerHTML = `<div class="erreur-saisie apparait">${r.erreur}</div>`; return; }
+  $("resultat").innerHTML = `<p class="contexte apparait">${r.contexte}</p><ol class="etapes apparait">${r.etapes.map((e, k) => li(k + 1, e)).join("")}</ol>${r.verdict}`;
+}
+
+function repondre(k) {
+  const d = ONGLETS[courant].defi, juste = k === d.bonne;
+  reponses[courant] = k;
+  $("choix").querySelectorAll("button").forEach((b, i) => { b.setAttribute("aria-pressed", i === k ? "true" : "false"); b.className = i === k ? (juste ? "ok" : "ko") : ""; });
+  $("fb").innerHTML = `<div class="fb ${juste ? "ok" : "ko"} apparait">${juste ? d.ok : d.ko}</div>`;
+  releves.add(courant);
+  $("tab" + courant).querySelector(".etat").textContent = "✓";
+  majCompteur();
+}
+
+$("calculer").addEventListener("click", calculer);
+$("reprendre").addEventListener("click", () => { ONGLETS[courant].champs.forEach(c => { $(c.id).value = c.val; }); calculer(); });
+afficher();
+majCompteur();
+
+function ajuster() { const k = Math.min(innerWidth / 1620, innerHeight / 656); document.querySelector("main").style.transform = "scale(" + k + ")"; }
+addEventListener("resize", ajuster); ajuster();
+</script>
+</body>
+</html>

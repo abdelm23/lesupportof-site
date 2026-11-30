@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:03.571\nBienvenue dans ce premier module de la formation DPE avec mention.\n\n00:03.971 --> 00:07.211\nIl s\'appuie sur les connaissances acquises dans le module sans mention.\n\n00:07.671 --> 00:10.591\nVous allez voir quelle mission relève de l\'ancien ordre de la mention,\n\n00:11.151 --> 00:14.851\nce qui distingue les logements d\'un même immeuble, comment les typologies\n\n00:15.351 --> 00:18.613\nconstructives aident à préparer la visite, puis comment\n\n00:19.113 --> 00:23.153\nconstituer un échantillon et générer les DPE des appartements à partir des données\n\n00:23.653 --> 00:27.193\nde l\'immeuble. A la fin de ce module, vous saurez distinguer les missions\n\n00:27.693 --> 00:30.993\nqui relèvent de la certification avec mention et repérer les particularités\n\n00:31.493 --> 00:34.793\nthermiques d\'un immeuble collectif. Vous saurez utiliser les typologies\n\n00:35.293 --> 00:38.733\nconstructives pour préparer vos observations, constituer un échantillon\n\n00:39.233 --> 00:42.593\nreprésentatif de logement et identifier les conditions qui permettent\n\n00:43.093 --> 00:45.733\nde générer des DPE d\'appartements à partir des données de l\'immeuble.\n\n"
+		};
+	window["st_{16BE0354-F5BE-4CD8-8943-EB29352072F8}"]?.("sndAsset0", subtitles);
+})();

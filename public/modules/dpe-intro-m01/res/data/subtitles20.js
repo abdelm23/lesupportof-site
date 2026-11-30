@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:03.491\nUn même plancher peut associer une structure porteuse, une isolation et un\n\n00:03.991 --> 00:07.711\nsystème de chauffage. Ces trois fonctions doivent être distinguées. L\'isolant peut\n\n00:08.211 --> 00:11.551\nêtre placé au-dessus du plancher, en sous-face ou entre ses éléments de structure,\n\n00:11.851 --> 00:15.991\nselon la technique utilisée. Son emplacement et ses caractéristiques s\'identifient\n\n00:16.491 --> 00:18.731\nà partir des observations et des justificatifs disponibles.\n\n00:19.531 --> 00:23.551\nCertains d\'entre vous participent à l\'isolation thermique du plancher. Mais les ponts thermiques\n\n00:24.051 --> 00:27.551\ndépendent aussi des poutrelles, des liaisons périphériques et des dispositions constructives.\n\n00:27.931 --> 00:31.578\nIls ne sont pas automatiquement supprimés. Enfin, le plancher chauffant\n\n00:32.078 --> 00:35.078\ndiffuse la chaleur grâce à des tubes d\'eau ou à des éléments électriques intégrés dans\n\n00:35.578 --> 00:38.798\nle sol. Attention, la présence d\'un plancher chauffant ne prouve\n\n00:39.298 --> 00:41.278\npas, à elle seule, le niveau d\'isolation du plancher.\n\n"
+		};
+	window["st_{4428B994-B57A-4683-BB06-A7BB74710BA4}"]?.("sndAsset20", subtitles);
+})();
