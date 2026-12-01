@@ -21,32 +21,15 @@ scripts: [contact]
     </ol>
     <a class="btn btn-primary" href="{{ site.rdv }}" target="_blank" rel="noopener" style="width:100%">Réserver un créneau de {{ site.rdvDuree }}</a>
     {% if site.tidycalEmbed %}<div class="cal">{{ site.tidycalEmbed | safe }}</div>{% endif %}
-    <div style="margin-top:16px">
+  </div>
+
+  <div class="c-card glass">
+    <h2>Contactez-moi</h2>
+    <p>Une question avant de réserver ? Écrivez-moi directement, je réponds sous 48 heures.</p>
+    <div style="margin-top:18px">
       <div class="c-line"><div><small>Email</small><span class="val" id="mail">{{ site.email }}</span></div><button class="copy" id="copy" type="button">Copier</button></div>
       <div class="c-line"><div><small>LinkedIn</small><a class="val link" href="{{ site.linkedin }}" target="_blank" rel="noopener">Voir le profil</a></div></div>
       <div class="c-line"><div><small>Malt</small><a class="val link" href="{{ site.malt }}" target="_blank" rel="noopener">Les avis clients</a></div></div>
     </div>
   </div>
-
-  <form class="c-card glass" id="form" data-key="{{ site.web3formsKey }}" data-email="{{ site.email }}">
-    <h2>Contactez-moi</h2>
-    <p style="font-size:14px;color:var(--slate);margin-bottom:18px">Je réponds sous 48 heures.</p>
-    <input type="hidden" name="subject" value="Nouveau message depuis lesupportof.fr">
-    <input type="hidden" name="from_name" value="Site Le Support OF">
-    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="row2">
-      <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
-      <div class="field"><label for="f-org">Organisme ou entreprise</label><input id="f-org" name="organisme" autocomplete="organization"></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="f-tel">Téléphone <span>(facultatif)</span></label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
-    </div>
-    <div class="field"><label for="f-besoin">Votre besoin</label>
-      <select id="f-besoin" name="besoin"><option>Concevoir une formation e-learning</option><option>Ingénierie de parcours</option><option>LMS et mise en ligne</option><option>IA pour mon organisme</option><option>Autre chose</option></select></div>
-    <div class="field"><label for="f-msg">Votre projet en quelques lignes</label><textarea id="f-msg" name="message" required placeholder="Le sujet, le public, ce que vous avez déjà (supports, programme…)"></textarea></div>
-    <p class="consent">Vos informations servent uniquement à vous répondre. <a href="/confidentialite/">En savoir plus</a>.</p>
-    <button class="btn btn-primary" type="submit" id="f-send">Envoyer le message</button>
-    <div class="form-msg" id="form-msg" role="status" hidden></div>
-  </form>
 </div>

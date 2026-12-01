@@ -13,8 +13,6 @@ export default {
   linkedin: 'https://www.linkedin.com/in/abdelmoumen-chouichi/',
   malt: 'https://www.malt.fr/profile/abdelmoumenchouichi',
   siret: '841 570 898 00046',
-  // Clé du service d'envoi du formulaire (Web3Forms). Vide : le formulaire propose l'email à la place.
-  web3formsKey: '',
   annee: new Date().getFullYear(),
   menu: [
     { href: '/', label: 'Accueil' },
