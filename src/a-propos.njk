@@ -3,8 +3,9 @@ layout: base.njk
 titre: À propos
 description: "Des formations e-learning exactes, conformes et suivies jusqu'au bout, pour les contenus techniques et réglementaires."
 permalink: /a-propos/
-# Chemin de la photo (ex. /images/abdel.jpg) quand elle sera fournie. Vide : emplacement provisoire.
-photo: ""
+# Photo de la page (vide : emplacement provisoire) et son texte alternatif.
+photo: "/images/a-propos.jpg"
+photoAlt: "Ordinateur portable affichant l'écran d'accueil d'un module e-learning"
 valeurs:
   - [shield, "Conformité", "Sources réglementaires et techniques citées, durées respectées, pièces Qualiopi livrées avec la formation."]
   - [target, "Précision", "Toute l'information métier est conservée. Une norme se découpe en objectifs, elle ne se résume pas."]
@@ -15,7 +16,7 @@ valeurs:
   <div class="wrap who-grid">
     <div class="photo-wrap">
       <div class="photo{% if photo %} has-img{% endif %}">
-        {% if photo %}<img src="{{ photo }}" alt="Abdel, concepteur pédagogique e-learning">{% else %}<div>{% icon "user" %}Photo à venir</div>{% endif %}
+        {% if photo %}<img src="{{ photo }}" alt="{{ photoAlt }}" width="1200" height="800">{% else %}<div>{% icon "user" %}Photo à venir</div>{% endif %}
       </div>
       <div class="float glass f1"><b class="tnum">36</b><span>formations conçues<br>et produites</span></div>
       <div class="float glass f2"><b class="tnum">7</b><span>organismes<br>et entreprises</span></div>
