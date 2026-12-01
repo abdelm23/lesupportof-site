@@ -19,8 +19,10 @@ scripts: [contact]
       <li><span class="n">2</span><div><b>Le devis sous 48 heures</b><span>Un prix ferme par formation, payé une seule fois.</span></div></li>
       <li><span class="n">3</span><div><b>Le scénario à valider</b><span>Vous validez le contenu avant la production.</span></div></li>
     </ol>
-    <a class="btn btn-primary" href="{{ site.rdv }}" target="_blank" rel="noopener" style="width:100%">Réserver un créneau de {{ site.rdvDuree }}</a>
-    {% if site.tidycalEmbed %}<div class="cal">{{ site.tidycalEmbed | safe }}</div>{% endif %}
+    {% if site.tidycalEmbed %}
+    <div class="cal" id="agenda">{{ site.tidycalEmbed | safe }}</div>
+    <p class="note-cal">Le calendrier ne s'affiche pas ? <a class="link" href="{{ site.rdv }}" target="_blank" rel="noopener">Ouvrez-le sur Tidycal</a>.</p>
+    {% else %}<a class="btn btn-primary" href="{{ site.rdv }}" target="_blank" rel="noopener" style="width:100%">Réserver un créneau de {{ site.rdvDuree }}</a>{% endif %}
   </div>
 
   <div class="c-card glass">

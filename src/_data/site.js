@@ -9,7 +9,7 @@ export default {
   rdv: 'https://tidycal.com/abdel-claritzy/echange-strategique',
   rdvDuree: '30 min',
   // Code d'intégration Tidycal : laisser vide tant qu'il n'est pas fourni (le bouton suffit).
-  tidycalEmbed: '',
+  tidycalEmbed: '<div class="tidycal-embed" data-path="abdel-claritzy/echange-strategique"></div><script src="https://asset-tidycal.b-cdn.net/js/embed.js" async></script>',
   linkedin: 'https://www.linkedin.com/in/abdelmoumen-chouichi/',
   malt: 'https://www.malt.fr/profile/abdelmoumenchouichi',
   siret: '841 570 898 00046',
