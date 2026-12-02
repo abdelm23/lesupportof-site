@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ version }}">
   <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "ProfessionalService", "name": site.nom, "url": site.url, "email": site.email, "description": site.description, "areaServed": "FR", "sameAs": [site.linkedin, site.malt]} | json | safe }}</script>
 </head>
 <body>
@@ -83,9 +83,9 @@
     </div>
   </footer>
 
-  <script src="/assets/js/menu.js" defer></script>
+  <script src="/assets/js/menu.js?v={{ version }}" defer></script>
   {%- for s in scripts %}
-  <script src="/assets/js/{{ s }}.js" defer></script>
+  <script src="/assets/js/{{ s }}.js?v={{ version }}" defer></script>
   {%- endfor %}
 </body>
 </html>
