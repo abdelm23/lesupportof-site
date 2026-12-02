@@ -408,7 +408,7 @@ table.mx{width:100%;min-width:640px;border-collapse:separate;border-spacing:0 4p
 .photo{aspect-ratio:4/5;width:100%;border-radius:28px;overflow:hidden;background:
   radial-gradient(90% 70% at 50% 100%,rgba(44,99,224,.22),transparent 70%),
   linear-gradient(160deg,#F7FAFE,#D9E6FA);border:1.5px dashed var(--marine-300);display:grid;place-items:center;text-align:center;color:var(--marine-700);font-weight:500;font-size:13.5px;padding:24px}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:52% 40%}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .photo.has-img{padding:0;border:0}
 .photo svg{width:64px;height:64px;margin:0 auto 10px;color:var(--marine-300)}
 .float{position:absolute;border-radius:16px;padding:11px 15px;display:flex;align-items:center;gap:11px;line-height:1.25;white-space:nowrap}
