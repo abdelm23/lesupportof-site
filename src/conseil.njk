@@ -1,0 +1,67 @@
+---
+layout: base.njk
+titre: Conseil
+description: "Conseil en digital learning : ingénierie de parcours, choix et paramétrage du LMS, IA pour les organismes de formation."
+permalink: /conseil/
+---
+<section class="block" style="padding-block:60px 40px">
+  <div class="wrap split-head">
+    <div>
+      <div class="eyebrow">Conseil</div>
+      <h1>Quand le blocage n'est pas dans le contenu</h1>
+      <p>Vous avez une équipe pédagogique, ou vous voulez produire en interne. Je vous aide sur ce qui se passe avant et après la production.</p>
+      <div class="actions"><a href="/contact/" class="btn btn-primary">Réserver {{ site.rdvDuree }}</a></div>
+    </div>
+    <div class="cs-visual" aria-hidden="true">
+      <div class="cs-card glass">
+        <div class="cs-label">{% icon "map" %}Parcours de formation</div>
+        <ol class="cs-path">
+          <li class="done"><i></i><span>Objectifs</span></li>
+          <li class="done"><i></i><span>Séquences</span></li>
+          <li class="now"><i></i><span>Évaluations</span></li>
+          <li><i></i><span>Mise en ligne</span></li>
+        </ol>
+      </div>
+      <div class="cs-card glass cs-lms">
+        <div class="cs-label">{% icon "lms" %}Suivi sur le LMS</div>
+        <div class="cs-row"><span>Séquence 1</span><b><i style="width:92%"></i></b></div>
+        <div class="cs-row"><span>Séquence 2</span><b><i style="width:70%"></i></b></div>
+        <div class="cs-row"><span>Séquence 3</span><b><i style="width:46%"></i></b></div>
+        <div class="cs-scorm">{% icon "tick" %}SCORM conforme</div>
+      </div>
+      <div class="cs-chip glass">{% icon "spark" %}Production assistée par l'IA</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="conseil">
+      <div class="svc glass">
+        <span class="ico-lg">{% icon "map" %}</span>
+        <h2 class="svc-t">Ingénierie de parcours</h2>
+        <p>Je conçois l'architecture de votre formation, sans forcément la produire.</p>
+        <ul><li>Découpage par objectif d'apprentissage</li><li>Séquences et modalités pédagogiques</li><li>Évaluations alignées sur les objectifs</li><li>Transposition d'un présentiel en distanciel</li></ul>
+        <p class="for"><b>Pour qui :</b> les OF qui produisent en interne, ou qui doivent tenir un référentiel imposé.</p>
+      </div>
+      <div class="svc glass">
+        <span class="ico-lg">{% icon "lms" %}</span>
+        <h2 class="svc-t">LMS et mise en ligne</h2>
+        <p>La formation est prête. Il reste à la faire tourner, et à suivre qui la termine.</p>
+        <ul><li>Choix de la plateforme selon vos besoins</li><li>Paramétrage et intégration des modules SCORM</li><li>Tests multi-navigateurs avant l'ouverture</li><li>Suivi de la complétion par apprenant</li></ul>
+        <p class="for"><b>Pour qui :</b> les OF et entreprises qui ouvrent ou reprennent une plateforme.</p>
+      </div>
+      <div class="svc glass">
+        <span class="ico-lg">{% icon "spark" %}</span>
+        <h2 class="svc-t">IA pour les organismes de formation</h2>
+        <p>Je montre à vos équipes comment utiliser l'IA pour concevoir et produire, et ce qu'il ne faut pas lui confier.</p>
+        <ul><li>Rédaction et scénarisation assistées</li><li>Voix off de synthèse</li><li>Illustrations et visuels</li><li>Méthode de relecture pour garder la précision</li></ul>
+        <p class="for"><b>Pour qui :</b> les équipes pédagogiques qui veulent produire plus, avec la même exigence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% set cta = { eyebrow: "Votre devis sous 48 heures", titre: "Discutons-en 30 minutes",
+  texte: "Vous me présentez votre besoin, je vous dis ce qui lui convient. Le devis suit, avec un prix ferme." } %}
+{% include "cta.njk" %}

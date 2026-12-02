@@ -16,7 +16,8 @@ export default {
   annee: new Date().getFullYear(),
   menu: [
     { href: '/', label: 'Accueil' },
-    { href: '/offres/', label: 'Offres' },
+    { href: '/conception/', label: 'Conception digital' },
+    { href: '/conseil/', label: 'Conseil' },
     { href: '/realisations/', label: 'Réalisations' },
     { href: '/a-propos/', label: 'À propos' },
     { href: '/blog/', label: 'Blog' },

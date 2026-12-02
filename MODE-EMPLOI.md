@@ -9,7 +9,8 @@ Le site est construit avec **Eleventy** (générateur de site statique en JavaSc
 | L'email, le lien de rendez-vous, LinkedIn, Malt, la durée de l'échange | `src/_data/site.js` |
 | La liste des modules de la page Réalisations | `src/_data/realisations.js` |
 | Les textes de l'accueil | `src/index.njk` |
-| Les offres et les 4 formats | `src/offres.njk` |
+| Conception digital (les 4 formats et le tableau comparatif) | `src/conception.njk` (textes dans l'en-tête du fichier) |
+| Conseil | `src/conseil.njk` |
 | La page À propos (et la photo) | `src/a-propos.njk` |
 | Les mentions légales | `src/mentions-legales.njk` |
 | Les couleurs, les polices, la mise en page | `public/assets/css/site.css` |

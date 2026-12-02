@@ -1,0 +1,134 @@
+---
+layout: base.njk
+titre: Conception digital learning
+description: "4 formats de conception e-learning (Essentielle, Intermédiaire, Avancée, Premium gamifiée), selon votre budget et ce que le stagiaire doit faire devant l'écran."
+permalink: /conception/
+formats:
+  - n: Essentielle
+    verbe: Lire
+    sous: Lire et comprendre
+    niveau: 1
+    illu: lire
+    desc: "Une formation claire et structurée qui transmet l'essentiel. Le stagiaire lit et avance écran par écran."
+    points: ["Lecture écran par écran", "Quelques exercices simples", "Voix off en introduction, ou format podcast", "Vidéos en ressource à consulter"]
+    ideal: "Une formation réglementaire courte ou une mise à jour."
+  - n: Intermédiaire
+    verbe: Manipuler
+    sous: "Lire, manipuler, s'exercer"
+    niveau: 2
+    illu: manipuler
+    desc: "Le stagiaire clique pour découvrir les notions, puis s'exerce sur des plans et des croquis, avec une correction expliquée."
+    points: ["Des éléments à cliquer dans chaque leçon", "Un atelier en fin de module : plans, croquis, cas", "Voix off dans chaque leçon", "Un cas pratique"]
+    ideal: "Les formations techniques et réglementaires."
+  - n: Avancée
+    verbe: Pratiquer
+    sous: Pratiquer et décider
+    niveau: 3
+    illu: pratiquer
+    desc: "Une formation interactive du début à la fin. Le stagiaire suit un cas pratique, fait des choix et se met en situation de terrain."
+    points: ["Schémas cliquables, éléments à déplacer", "Des exercices dans chaque leçon", "Des choix qui changent la suite", "Des situations de terrain à résoudre"]
+    ideal: "Apprendre à agir et à décider sur le terrain."
+  - n: Premium gamifiée
+    verbe: Jouer
+    sous: Jouer pour apprendre
+    niveau: 4
+    illu: jouer
+    desc: "Défis, mini-jeux et scénarios : le stagiaire joue, se trompe sans risque et retient."
+    points: ["Mini-jeux, défis et simulateurs", "Des scénarios à plusieurs fins", "Points et progression, comme dans un jeu", "Vidéos produites, cas mis en scène"]
+    ideal: "Une formation courte et gamifiée, de 20 minutes à 2 heures."
+matrice:
+  - ["Interactions", [1, 2, 3, 4]]
+  - ["Exercices pratiques", [1, 2, 3, 3]]
+  - ["Voix off", [1, 2, 3, 4]]
+  - ["Vidéos", [1, 1, 3, 4]]
+  - ["Scénarios à embranchements", [0, 0, 2, 4]]
+  - ["Mises en situation", [0, 0, 3, 3]]
+  - ["Gamification", [0, 0, 0, 4]]
+inclus:
+  - ["Un scénario validé par vous", "Avant toute production"]
+  - ["Des visuels", "Schémas, plans, croquis, photos"]
+  - ["Un accueil du stagiaire", "Avec test de positionnement"]
+  - ["Des quiz", "En fin de leçon ou de module"]
+  - ["Les pièces Qualiopi", "Évaluation finale, attestation, satisfaction"]
+  - ["Une fiche mémo par module", "Une page que le stagiaire garde"]
+  - ["Des sources citées", "Réglementaires ou techniques"]
+  - ["Une formation accessible", "Textes alternatifs, transcriptions"]
+  - ["À votre marque", "Logo, couleurs, SCORM compatible LMS"]
+---
+<div class="wrap page-head" style="padding-bottom:28px">
+  <div class="eyebrow">Conception digital learning</div>
+  <h1>4 formats de conception</h1>
+  <p>Selon votre budget et votre besoin, de la formation claire à lire jusqu'à la formation gamifiée. Le socle est le même partout : ce qui change, c'est ce que fait le stagiaire devant l'écran.</p>
+  <div class="scale-line" aria-hidden="true"><span>Moins d'interactivité</span><i></i><span>Plus d'interactivité</span></div>
+</div>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="fmts">
+      {%- for f in formats %}
+      <article class="fmt fmt-{{ f.niveau }}">
+        <div class="fmt-top">
+          <span class="fmt-step">Format {{ f.niveau }}</span>
+          <span class="fmt-dots" aria-label="Interactivité {{ f.niveau }} sur 4">{% for i in [1,2,3,4] %}<i{% if i <= f.niveau %} class="on"{% endif %}></i>{% endfor %}</span>
+        </div>
+        <div class="fmt-illu" aria-hidden="true">{% include "illus/" + f.illu + ".njk" %}</div>
+        <div class="fmt-verb">{{ f.verbe }}</div>
+        <h2>{{ f.n }}</h2>
+        <p class="fmt-desc">{{ f.desc }}</p>
+        <ul class="fmt-list">
+          {%- for p in f.points %}
+          <li>{% icon "tick" %}{{ p }}</li>
+          {%- endfor %}
+        </ul>
+        <div class="fmt-ideal"><b>Idéal pour</b>{{ f.ideal }}</div>
+        <a href="/contact/" class="btn fmt-btn">Demander un devis</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">En un coup d'œil</div><h2>Ce qui change d'un format à l'autre</h2></div>
+    <div class="mx-wrap glass">
+      <table class="mx">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Élément</span></th>{% for f in formats %}<th scope="col" class="mx-h mx-h-{{ f.niveau }}">{{ f.n }}<small>{{ f.verbe }}</small></th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {%- for r in matrice %}
+          <tr>
+            <th scope="row">{{ r[0] }}</th>
+            {%- for v in r[1] %}
+            {%- set col = loop.index %}
+            <td>{% if v == 0 %}<span class="mx-no">Non</span>{% else %}<span class="mx-pips c{{ col }}" role="img" aria-label="{{ v }} sur 4">{% for i in [1,2,3,4] %}<i{% if i <= v %} class="on"{% endif %}></i>{% endfor %}</span>{% endif %}</td>
+            {%- endfor %}
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Inclus dans chaque format</div><h2>Une formation livrée complète</h2></div>
+    <ul class="incl glass">
+      {%- for x in inclus %}
+      <li>{% icon "tick" %}<div><b>{{ x[0] }}</b><span>{{ x[1] }}</span></div></li>
+      {%- endfor %}
+    </ul>
+    <div class="promises3">
+      <div class="glass"><h3>Conçue pour vous</h3><p>À partir de vos programmes, avec votre logo et vos couleurs.</p></div>
+      <div class="glass"><h3>Elle vous appartient</h3><p>La formation livrée est à vous. Vous l'utilisez librement.</p></div>
+      <div class="glass"><h3>Un paiement unique</h3><p>Un prix ferme par formation, sans abonnement ni licence.</p></div>
+    </div>
+  </div>
+</section>
+
+{% set cta = { eyebrow: "Votre devis sous 48 heures", titre: "Discutons-en 30 minutes",
+  texte: "Vous me présentez votre formation, je vous dis quel format lui convient. Le devis suit, avec un prix ferme.",
+  secondaire: { href: "/realisations/", label: "Voir des modules" } } %}
+{% include "cta.njk" %}
