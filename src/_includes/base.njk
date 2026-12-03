@@ -32,7 +32,11 @@
 
   <header class="site-header">
     <div class="wrap nav">
+      {%- if marque == "abdel" %}
+      <a href="/" class="wordmark wm-abdel" aria-label="Abdel, digital learning freelance, accueil">Abdel<small>Digital learning freelance</small></a>
+      {%- else %}
       <a href="/" class="wordmark" aria-label="Le Support OF, accueil">Le Support <span class="of">OF</span></a>
+      {%- endif %}
       <nav class="nav-links" id="menu" aria-label="Menu principal">
         {%- for m in site.menu %}
         <a href="{{ m.href }}"{% if m.href | actif(page.url) %} aria-current="page"{% endif %}>{{ m.label }}</a>
