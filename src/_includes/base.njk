@@ -32,7 +32,7 @@
 
   <header class="site-header">
     <div class="wrap nav">
-      <a href="/" class="wordmark wm-abdel" aria-label="Abdel, digital learning freelance, accueil">Abdel<small>Digital learning freelance</small></a>
+      <a href="/" class="wordmark" aria-label="Le Support OF, accueil">Le Support <span class="of">OF</span></a>
       <nav class="nav-links" id="menu" aria-label="Menu principal">
         {%- for m in site.menu %}
         <a href="{{ m.href }}"{% if m.href | actif(page.url) %} aria-current="page"{% endif %}>{{ m.label }}</a>
@@ -53,7 +53,7 @@
     <div class="wrap">
       <div class="foot">
         <div>
-          <a href="/" class="wordmark wm-abdel">Abdel<small>Digital learning freelance</small></a>
+          <a href="/" class="wordmark">Le Support <span class="of">OF</span></a>
           <p>Conception e-learning et conseil pour les organismes de formation et les entreprises.</p>
         </div>
         <div>
