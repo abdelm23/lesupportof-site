@@ -1,6 +1,0 @@
-(function () {
-	const subtitles = {
-			data: "WEBVTT\n\n00:00.031 --> 00:03.451\nDeuxième question, comment établir le diagnostic?\n\n00:03.951 --> 00:07.111\nPour l\'habitation, deux arrêtés du 31 mars 2021,\n\n00:07.591 --> 00:10.011\nmodifiés depuis, se complètent. Le premier,\n\n00:10.411 --> 00:12.951\nrelatif au DPE des bâtiments à usage d\'habitation,\n\n00:13.531 --> 00:16.831\nfixe le contenu du diagnostic, les dispositions propres aux\n\n00:17.331 --> 00:20.751\nlogements et aux bâtiments collectifs, ainsi que les étiquettes et les modèles.\n\n00:21.243 --> 00:24.683\nLe second, relatif aux méthodes, procédures et logiciels,\n\n00:24.983 --> 00:29.183\ndéfinit la méthode 3CL DPE 2021, la validation des logiciels\n\n00:29.683 --> 00:33.443\net la transmission à l\'ADEME. Pour les bâtiments hôtes que d\'habitation, on se\n\n00:33.943 --> 00:37.823\nréfère à l\'arrêté du 15 septembre 2006 pour les bâtiments existants proposés\n\n00:38.323 --> 00:41.583\nà la vente et à l\'arrêté du 21 septembre 2007 pour les\n\n00:42.083 --> 00:45.443\nbâtiments neufs. Dans tous les cas, vérifiez le champ d\'application\n\n00:45.943 --> 00:47.303\ndu texte avant de choisir la procédure.\n\n"
-		};
-	window["st_{855EFFFF-AFE7-4711-8E2D-433971F24F59}"]?.("sndAsset3", subtitles);
-})();

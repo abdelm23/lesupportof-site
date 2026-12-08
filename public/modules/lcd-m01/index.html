@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 · Découvrir la location courte durée — Formation location courte durée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ocean:#0B4F6C; --ocean2:#08384D; --sea:#16B3C1; --sea2:#0E93A1; --sky:#E6F6FA;
+  --sand:#F7EEDD; --sand2:#EBDDC2; --sun:#FFC23D; --coral:#FF6B57; --coral2:#E9523F;
+  --ink:#16323F; --muted:#557282; --white:#fff; --ok:#1AA37A; --ko:#E5484D;
+  --r:22px; --shadow:0 14px 40px rgba(8,56,77,.18);
+  --fh:'Outfit',system-ui,sans-serif; --fb:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a2f40;overflow:hidden}
+body{font-family:var(--fb);color:var(--ink);font-weight:600}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 20%,#14607f,#082c3c 70%)}
+#stage{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--sky);
+  transform-origin:center center;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.screen{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}
+.screen.on{opacity:1;pointer-events:auto}
+h1,h2,h3{font-family:var(--fh);font-weight:800;letter-spacing:-.01em;color:var(--ocean)}
+b{font-weight:800;color:var(--ocean)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;
+  font-family:var(--fh);font-weight:700;font-size:20px;background:var(--coral);color:#fff;
+  box-shadow:0 8px 22px rgba(255,107,87,.4);transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--coral2)}
+.btn.sea{background:var(--sea);box-shadow:0 8px 22px rgba(22,179,193,.35)}
+.btn.sea:hover{background:var(--sea2)}
+.btn.ghost{background:rgba(255,255,255,.18);box-shadow:none;border:2px solid rgba(255,255,255,.6)}
+.btn.small{padding:10px 18px;font-size:17px}
+.btn:disabled{opacity:.4;pointer-events:none}
+
+/* ---------- COUVERTURE ---------- */
+#s-cover{background:url(assets/vacances.png) center/cover}
+#s-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,56,77,.92) 0%,rgba(8,56,77,.75) 40%,rgba(8,56,77,0) 75%)}
+.cover-in{position:absolute;left:80px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.brand-small{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.topbar .brand-small{color:var(--muted);font-size:13px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--fh);font-weight:800;font-size:24px;letter-spacing:.06em;color:#fff}
+.brand i{width:42px;height:42px;border-radius:12px;background:var(--sun);display:grid;place-items:center;font-style:normal;color:var(--ocean);font-size:24px}
+.kicker{margin-top:46px;display:inline-block;background:var(--sun);color:var(--ocean);font-family:var(--fh);font-weight:800;font-size:17px;padding:7px 16px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase;align-self:flex-start}
+.cover-in h1{color:#fff;font-size:64px;line-height:1.02;margin:18px 0 16px}
+.cover-in h1 span{color:var(--sun)}
+.cover-in p{font-size:22px;line-height:1.45;color:rgba(255,255,255,.9);max-width:540px}
+.cover-meta{display:flex;gap:22px;margin:26px 0 34px;font-size:18px;color:rgba(255,255,255,.85)}
+.cover-meta span{display:flex;align-items:center;gap:8px}
+.plane-fly{position:absolute;right:-120px;top:70px;font-size:54px;animation:fly 9s linear infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+@keyframes fly{0%{transform:translate(0,0)}100%{transform:translate(-1600px,120px)}}
+
+/* ---------- INTRO ANIMÉE ---------- */
+#s-intro{background:#000}
+.cam{position:absolute;inset:0;transform-origin:44% 34%;transform:scale(1.05)}
+#s-intro.on .cam{animation:kb 24s ease-in-out forwards}
+@keyframes kb{0%{transform:scale(1.05)}100%{transform:scale(1.13)}}
+.cam img{position:absolute;left:0;top:0;width:1280px;height:720px}
+.breath{position:absolute;inset:0;animation:breath 4.2s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.006) translateY(-1px)}}
+.lower{position:absolute;left:60px;bottom:150px;background:#fff;border-radius:16px;padding:14px 22px 14px 18px;display:flex;gap:14px;align-items:center;
+  box-shadow:var(--shadow);transform:translateX(-140%);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.lower.in{transform:none}
+.lower .bar{width:6px;height:46px;border-radius:4px;background:var(--coral)}
+.lower b{display:block;font-family:var(--fh);font-size:24px}
+.lower small{font-size:16px;color:var(--muted)}
+.subs{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:1000px;text-align:center;
+  font-size:26px;line-height:1.35;color:#fff;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.subs span{opacity:.55;transition:opacity .15s,color .15s}
+.subs span.said{opacity:1}
+.subs span.now{opacity:1;color:var(--sun)}
+.subs-bg{position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.intro-ui{position:absolute;right:28px;top:24px;display:flex;gap:10px}
+.intro-start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,56,77,.35)}
+.playbig{width:120px;height:120px;border-radius:50%;background:var(--coral);color:#fff;font-size:46px;display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,107,87,.3);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,87,.55)}60%{box-shadow:0 0 0 26px rgba(255,107,87,0)}}
+
+/* ---------- BARRE HAUTE ---------- */
+.topbar{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;z-index:30;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 2px 14px rgba(8,56,77,.08)}
+.topbar .brand{color:var(--ocean);font-size:19px}
+.topbar .brand i{width:34px;height:34px;font-size:19px}
+.topbar .mod{font-size:16px;color:var(--muted);border-left:2px solid var(--sand2);padding-left:16px}
+.topbar .sp{flex:1}
+.chip{display:flex;align-items:center;gap:8px;background:var(--sky);border-radius:999px;padding:7px 15px;font-weight:800;font-size:17px;color:var(--ocean)}
+.chip.miles{background:#FFF3D3}
+.chip.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.stamps{display:flex;gap:4px}
+.stamps i{width:20px;height:20px;border-radius:50%;border:2px dashed #9fc3cf;display:block}
+.stamps i.ok{background:var(--sea);border:2px solid var(--sea)}
+.topbtn{padding:9px 16px;border-radius:999px;background:var(--ocean);color:#fff;font-weight:800;font-size:16px}
+.topbtn:hover{background:var(--ocean2)}
+
+/* ---------- BILLET ---------- */
+#s-ticket{background:linear-gradient(180deg,#bfe9f2,#e9f8fb 60%,var(--sand) 60%)}
+.clouds{position:absolute;inset:0;background:
+  radial-gradient(ellipse 120px 40px at 15% 25%,#fff 60%,transparent 62%),
+  radial-gradient(ellipse 160px 50px at 80% 18%,#fff 60%,transparent 62%),
+  radial-gradient(ellipse 100px 34px at 60% 38%,#ffffffcc 60%,transparent 62%);animation:drift 30s linear infinite alternate}
+@keyframes drift{to{transform:translateX(-60px)}}
+.ticket{position:absolute;left:70px;top:112px;width:820px;height:470px;background:#fff;border-radius:28px;box-shadow:var(--shadow);display:flex;overflow:hidden;
+  transform:rotate(-1.5deg)}
+.t-main{flex:1;padding:34px 38px}
+.t-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--fh);font-weight:800;color:var(--sea2);letter-spacing:.12em;font-size:15px}
+.t-route{display:flex;align-items:center;gap:22px;margin:16px 0 14px}
+.t-route .city b{font-family:var(--fh);font-size:46px;display:block;line-height:1}
+.t-route .city small{font-size:16px;color:var(--muted)}
+.t-route .line{flex:1;border-top:3px dashed var(--sand2);position:relative}
+.t-route .line::after{content:"✈";position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-size:30px;color:var(--coral)}
+.t-obj{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.t-obj div{display:flex;gap:14px;align-items:center;background:var(--sky);border-radius:14px;padding:11px 16px;font-size:19px;opacity:0;transform:translateX(-20px);transition:.5s}
+.t-obj div.in{opacity:1;transform:none}
+.t-obj div em{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-family:var(--fh);font-weight:800;flex:none}
+.t-stub{width:220px;background:var(--ocean);color:#fff;padding:34px 22px;position:relative;display:flex;flex-direction:column;gap:14px}
+.t-stub::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:24px;background:radial-gradient(circle at 12px 14px,#e9f8fb 9px,transparent 10px) 0 0/24px 28px repeat-y}
+.t-stub small{display:block;font-size:13px;opacity:.7;letter-spacing:.1em;text-transform:uppercase}
+.t-stub b{color:#fff;font-family:var(--fh);font-size:22px}
+.barcode{margin-top:auto;height:58px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 5px,#fff 5px 6px,transparent 6px 10px);opacity:.85;border-radius:4px}
+.ticket-guide{position:absolute;right:20px;bottom:0;height:560px}
+.bubble{position:absolute;background:#fff;border-radius:22px;padding:16px 20px;font-size:19px;line-height:1.4;box-shadow:var(--shadow);max-width:330px;color:var(--ink)}
+.bubble::after{content:"";position:absolute;width:22px;height:22px;background:#fff;transform:rotate(45deg)}
+.bubble.r::after{right:-8px;top:34px}
+.bubble.l::after{left:-8px;top:34px}
+.bubble.b::after{left:40px;bottom:-8px}
+.pop{animation:popin .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes popin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- CARTE ---------- */
+#s-map{background:linear-gradient(135deg,#f7eedd,#efe2c8)}
+#geo{position:absolute;inset:0;z-index:1}
+#route{position:absolute;inset:0;z-index:2;pointer-events:none}
+.map-left{position:absolute;left:34px;top:88px;width:400px;z-index:5}
+.map-left h2{font-size:32px;line-height:1.05}
+.map-left p{font-size:17px;color:var(--muted);margin:6px 0 14px}
+.itin{display:flex;flex-direction:column;gap:8px}
+.itin button{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:9px 14px;font-size:17px;font-weight:800;color:var(--ocean);text-align:left;box-shadow:0 4px 12px rgba(8,56,77,.08);border:3px solid transparent}
+.itin button em{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);background:var(--sky);flex:none}
+.itin button small{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted)}
+.itin .done em{background:var(--sea);color:#fff}
+.itin .open{border-color:var(--coral)}
+.itin .open em{background:var(--coral);color:#fff}
+.itin .locked{opacity:.55}
+.pin{position:absolute;z-index:3;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.pin .dot{width:56px;height:56px;border-radius:50%;background:#fff;border:5px solid var(--coral);display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:24px;color:var(--coral);
+  box-shadow:0 10px 22px rgba(8,56,77,.28);transition:transform .2s}
+.pin:hover .dot{transform:scale(1.08)}
+.pin .lab{background:var(--ocean);color:#fff;border-radius:10px;padding:4px 10px;font-size:15px;font-weight:800;white-space:nowrap;box-shadow:0 6px 14px rgba(8,56,77,.25)}
+.pin.open .dot{animation:pulse 1.8s infinite}
+.pin.locked .dot{border-color:#a9bdc6;color:#a9bdc6;background:#eef3f5}
+.pin.locked .lab{background:#7d97a3}
+.pin.locked{cursor:not-allowed}
+.pin.done .dot{border-color:var(--sea);background:var(--sea);color:#fff}
+.pin.done .dot::after{content:"✓";font-size:28px}
+.pin.done .dot span{display:none}
+.pin.bonus .dot{border-color:var(--sun);color:var(--ocean)}
+.pin.bonus.locked .dot{border-color:#a9bdc6}
+#plane{position:absolute;z-index:4;font-size:34px;transform:translate(-50%,-50%);transition:left 1.6s ease-in-out,top 1.6s ease-in-out;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25));pointer-events:none}
+.map-guide{position:absolute;right:572px;bottom:-30px;height:470px;z-index:5;pointer-events:none}
+.map-bubble{left:440px;top:84px;z-index:6;max-width:250px;font-size:17px}
+.map-bubble.b::after{left:120px}
+.map-title{position:absolute;left:30px;top:84px;z-index:5;background:rgba(255,255,255,.94);border-radius:18px;padding:14px 20px;box-shadow:var(--shadow)}
+.map-title h2{font-size:28px}
+.map-title p{font-size:17px;color:var(--muted)}
+.modal{position:absolute;inset:0;z-index:40;background:rgba(8,56,77,.55);display:none;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.esc-card{width:620px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.esc-card .hd{background:var(--ocean);color:#fff;padding:22px 30px;display:flex;justify-content:space-between;align-items:center}
+.esc-card .hd small{letter-spacing:.14em;font-size:14px;opacity:.75;text-transform:uppercase}
+.esc-card .hd h3{color:#fff;font-size:30px}
+.esc-card .hd .num{font-family:var(--fh);font-size:58px;font-weight:800;color:var(--sun)}
+.esc-card .bd{padding:24px 30px 28px}
+.esc-card ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin:10px 0 20px}
+.esc-card li{font-size:19px;display:flex;gap:10px}
+.esc-card li::before{content:"✦";color:var(--coral)}
+.esc-card .ft{display:flex;justify-content:space-between;align-items:center}
+.esc-card .ft span{color:var(--muted);font-size:17px}
+
+/* ---------- ESCALE (contenu) ---------- */
+#s-esc{background:var(--sand)}
+.esc-top{position:absolute;left:0;right:0;top:64px;height:58px;display:flex;align-items:center;gap:16px;padding:0 30px;background:var(--ocean);color:#fff;z-index:20}
+.esc-top .tag{background:var(--sun);color:var(--ocean);font-family:var(--fh);font-weight:800;border-radius:10px;padding:5px 12px;font-size:16px}
+.esc-top h3{color:#fff;font-size:21px}
+.esc-top .steps{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:15px}
+.esc-top .steps i{width:34px;height:8px;border-radius:5px;background:rgba(255,255,255,.25);display:block}
+.esc-top .steps i.on{background:var(--sun)}
+.esc-top .steps i.done{background:var(--sea)}
+.page{position:absolute;left:0;right:0;top:122px;bottom:78px;padding:22px 40px 0;display:none}
+.page.on{display:block;animation:pagein .45s ease both}
+@keyframes pagein{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.page h2{font-size:34px;line-height:1.1;margin-bottom:6px}
+.page .lead{font-size:19px;line-height:1.45;color:var(--ink);max-width:880px}
+.esc-bot{position:absolute;left:0;right:0;bottom:0;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#fff;box-shadow:0 -4px 16px rgba(8,56,77,.06);z-index:20}
+.esc-bot .hint{font-size:17px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.esc-guide{position:absolute;right:6px;bottom:78px;height:300px;z-index:10;pointer-events:none;transition:opacity .3s}
+.esc-bubble{right:14px;bottom:384px;z-index:11;max-width:262px;font-size:17px}
+.esc-bubble.b::after{left:auto;right:110px}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 8px 24px rgba(8,56,77,.09);padding:18px 20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--sky);flex:none}
+.note{display:flex;gap:14px;align-items:flex-start;background:var(--ocean);color:#fff;border-radius:18px;padding:15px 20px;font-size:18px;line-height:1.4}
+.note b{color:var(--sun)}
+.note .ico{background:rgba(255,255,255,.14);width:44px;height:44px;font-size:22px}
+
+/* tuiles à révéler */
+.reveal{cursor:pointer;position:relative;min-height:150px;perspective:900px}
+.reveal .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .6s;transform-style:preserve-3d}
+.reveal.on .in{transform:rotateY(180deg)}
+.reveal .f,.reveal .bk{position:absolute;inset:0;border-radius:var(--r);backface-visibility:hidden;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.reveal .f{background:#fff;box-shadow:0 8px 24px rgba(8,56,77,.1);align-items:center;text-align:center;gap:8px}
+.reveal .f h3{font-size:24px}
+.reveal .f small{font-size:15px;color:var(--coral);font-weight:800}
+.reveal .bk{background:var(--sea);color:#fff;transform:rotateY(180deg);font-size:18px;line-height:1.4}
+.reveal .bk b{color:#fff}
+
+/* mini-jeu deviner */
+.game{background:#fff;border-radius:var(--r);padding:20px 24px;box-shadow:0 8px 24px rgba(8,56,77,.1);border:3px solid var(--sun);position:relative}
+.game .gtag{position:absolute;top:-15px;left:20px;background:var(--sun);color:var(--ocean);font-family:var(--fh);font-weight:800;font-size:15px;padding:4px 12px;border-radius:999px;letter-spacing:.06em}
+.game h3{font-size:22px;line-height:1.25;margin-bottom:10px}
+.opts{display:flex;gap:12px;flex-wrap:wrap}
+.opt{padding:13px 20px;border-radius:14px;background:var(--sky);font-size:19px;font-weight:800;color:var(--ocean);border:2px solid transparent;transition:.15s}
+.opt:hover{border-color:var(--sea)}
+.opt.good{background:var(--ok);color:#fff}
+.opt.bad{background:var(--ko);color:#fff}
+.opt.dim{opacity:.45}
+.res{margin-top:12px;font-size:18px;line-height:1.4;display:none}
+.res.on{display:block;animation:pagein .4s}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:8px;background:linear-gradient(90deg,var(--sea) var(--p,50%),#d8e9ee var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--coral);border:4px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+.slval{font-family:var(--fh);font-size:36px;font-weight:800;color:var(--coral);text-align:center}
+
+/* chiffres clés */
+.stat{background:#fff;border-radius:var(--r);padding:16px 18px;box-shadow:0 8px 24px rgba(8,56,77,.09);text-align:center}
+.stat .n{font-family:var(--fh);font-size:52px;font-weight:800;color:var(--coral);line-height:1}
+.stat p{font-size:17px;line-height:1.35;margin-top:6px}
+.stat.hide .n{filter:blur(12px)}
+.stat.hide{position:relative}
+
+/* valises loi Le Meur */
+.suit{background:#fff;border-radius:20px;box-shadow:0 8px 24px rgba(8,56,77,.1);cursor:pointer;overflow:hidden;transition:.2s}
+.suit .sh{display:flex;align-items:center;gap:14px;padding:14px 18px}
+.suit .sh h3{font-size:21px;flex:1}
+.suit .sh .ico{background:#FFF3D3}
+.suit .sh em{font-style:normal;font-size:26px;color:var(--coral);transition:transform .3s}
+.suit .sb{max-height:0;transition:max-height .45s;font-size:18px;line-height:1.4;padding:0 18px}
+.suit.on .sb{max-height:200px;padding-bottom:16px}
+.suit.on .sh em{transform:rotate(45deg)}
+.suit.on{box-shadow:0 0 0 3px var(--sea),0 8px 24px rgba(8,56,77,.1)}
+
+/* calendrier saisons */
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:12px 0}
+.mo{height:64px;border-radius:12px;background:var(--sky);font-weight:800;font-size:17px;color:var(--ocean);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid transparent}
+.mo.sel{background:var(--sun);border-color:#e7a91a}
+.mo.high{background:var(--coral);color:#fff}
+.mo.low{background:#cfe3ea;color:#6d8a96}
+.mo.wrong{outline:3px solid var(--ko);outline-offset:-3px}
+.mo small{font-size:12px;font-weight:700}
+
+/* hub acteurs */
+.hub{position:relative;width:520px;height:420px;flex:none}
+.hub .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:170px;height:170px;border-radius:50%;background:var(--ocean);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--fh);font-weight:800;font-size:19px;line-height:1.2;box-shadow:0 0 0 14px rgba(11,79,108,.12)}
+.hub .center span{font-size:40px;display:block}
+.hub .act{position:absolute;width:150px;transform:translate(-50%,-50%);background:#fff;border-radius:20px;padding:12px;text-align:center;box-shadow:0 8px 22px rgba(8,56,77,.14);border:3px solid transparent;transition:.2s}
+.hub .act span{font-size:36px;display:block}
+.hub .act b{font-size:18px}
+.hub .act.on{border-color:var(--coral);transform:translate(-50%,-50%) scale(1.06)}
+.hub .act.seen::after{content:"✓";position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-size:16px}
+.hub svg{position:absolute;inset:0}
+
+/* modèles */
+.sit{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 6px 18px rgba(8,56,77,.08)}
+.sit p{flex:1;font-size:18px;line-height:1.3}
+.sit .opts{gap:8px;flex-wrap:nowrap}
+.sit .opt{padding:9px 13px;font-size:16px}
+
+/* calculateur */
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.calc label{display:flex;justify-content:space-between;font-size:18px;margin:10px 0 8px}
+.calc label b{color:var(--coral);font-family:var(--fh);font-size:22px}
+.flow{display:flex;flex-direction:column;gap:10px}
+.flow .line{display:flex;justify-content:space-between;align-items:center;border-radius:14px;padding:12px 16px;font-size:18px;background:var(--sky)}
+.flow .line b{font-family:var(--fh);font-size:28px}
+.flow .line.c{background:#FFE9E5}
+.flow .line.c b{color:var(--coral2)}
+.flow .line.p{background:#DDF5EE}
+.flow .line.p b{color:var(--ok)}
+.flow .line.t{background:var(--ocean);color:#fff}
+.flow .line.t b{color:var(--sun)}
+.bars{display:flex;height:26px;border-radius:10px;overflow:hidden;margin-top:4px}
+.bars div{transition:width .3s}
+
+/* cycle */
+.cycle{position:relative;width:450px;height:450px;flex:none;margin-top:4px}
+.cycle .ring{position:absolute;inset:47px;border-radius:50%;border:4px dashed var(--sand2)}
+.cycle .node{position:absolute;width:86px;height:86px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 8px 20px rgba(8,56,77,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid var(--sand2);transition:.2s}
+.cycle .node span{font-size:30px;line-height:1}
+.cycle .node small{font-family:var(--fh);font-weight:800;font-size:14px;color:var(--muted)}
+.cycle .node.next{border-color:var(--coral);animation:pulse 1.8s infinite}
+.cycle .node.seen{border-color:var(--sea)}
+.cycle .node.on{border-color:var(--coral);transform:translate(-50%,-50%) scale(1.12);background:#FFF3D3}
+.cycle .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:250px;text-align:center}
+.cycle .mid h3{font-size:24px;margin-bottom:6px}
+.cycle .mid p{font-size:17px;line-height:1.38}
+
+/* onglets */
+.tabs{display:flex;gap:10px;margin:8px 0 14px}
+.tab{padding:11px 22px;border-radius:999px;background:#fff;font-weight:800;font-size:18px;color:var(--ocean);box-shadow:0 4px 12px rgba(8,56,77,.08)}
+.tab.on{background:var(--ocean);color:#fff}
+.chips{display:flex;flex-direction:column;gap:9px}
+.chipb{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:11px 16px;font-size:19px;font-weight:800;color:var(--ocean);text-align:left;border:3px solid transparent;box-shadow:0 4px 12px rgba(8,56,77,.07)}
+.chipb.on{border-color:var(--coral)}
+.chipb.seen::after{content:"✓";margin-left:auto;color:var(--sea)}
+
+/* quiz */
+.qz{max-width:930px}
+.qz .qh{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.qz .qh .prog{flex:1;height:12px;background:#e3d6bd;border-radius:8px;overflow:hidden}
+.qz .qh .prog div{height:100%;background:var(--sea);transition:width .4s}
+.qz h3{font-size:25px;line-height:1.25;margin-bottom:14px}
+.qz .ans{display:flex;flex-direction:column;gap:10px}
+.qz .ans button{text-align:left;background:#fff;border-radius:16px;padding:14px 18px;font-size:19px;font-weight:700;border:3px solid transparent;box-shadow:0 4px 12px rgba(8,56,77,.07);display:flex;gap:12px;align-items:center}
+.qz .ans button em{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-family:var(--fh);font-weight:800;color:var(--ocean);flex:none}
+.qz .ans button.sel{border-color:var(--sea)}
+.qz .ans button.good{border-color:var(--ok);background:#E3F7EF}
+.qz .ans button.bad{border-color:var(--ko);background:#FDE8E8}
+.qz .fb{margin-top:12px;font-size:18px;line-height:1.4;padding:12px 16px;border-radius:14px;display:none}
+.qz .fb.on{display:block}
+.qz .fb.ok{background:#E3F7EF}
+.qz .fb.ko{background:#FDE8E8}
+
+/* tampon */
+#stampOv{position:absolute;inset:0;z-index:60;background:rgba(8,56,77,.6);display:none;align-items:center;justify-content:center}
+#stampOv.on{display:flex}
+.passport{width:560px;height:380px;background:#fdf8ee;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative;padding:30px;
+  background-image:repeating-linear-gradient(0deg,transparent 0 30px,rgba(11,79,108,.05) 30px 31px)}
+.passport h3{font-size:22px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.stamp{position:absolute;left:150px;top:100px;width:250px;height:170px;border:6px double var(--coral);border-radius:20px;color:var(--coral);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;
+  transform:rotate(-12deg) scale(2.6);opacity:0;text-align:center}
+.stamp.go{animation:stampin .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stampin{to{transform:rotate(-12deg) scale(1);opacity:.92}}
+.stamp b{color:var(--coral);font-size:30px;line-height:1}
+.stamp small{font-size:15px;letter-spacing:.14em}
+.stamp span{font-size:44px;line-height:1}
+.pass-guide{position:absolute;right:-150px;bottom:-60px;height:430px}
+.pass-msg{position:absolute;left:30px;bottom:26px;font-size:20px;color:var(--ocean);font-weight:800}
+.miles-fly{position:absolute;z-index:70;font-family:var(--fh);font-weight:800;font-size:26px;color:var(--coral);pointer-events:none;animation:milesup 1.2s ease-out forwards}
+@keyframes milesup{to{transform:translateY(-70px);opacity:0}}
+
+/* fin */
+#s-end{background:linear-gradient(135deg,#0B4F6C,#0E93A1)}
+#s-end h2{color:#fff}
+.end-l{position:absolute;left:56px;top:96px;width:560px;color:#fff}
+.end-l .kicker{margin-top:0}
+.end-l h2{font-size:42px;margin:14px 0 10px}
+.end-l p{font-size:20px;line-height:1.45;color:rgba(255,255,255,.88)}
+.next{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.next div{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.12);border-radius:16px;padding:12px 16px}
+.next em{font-style:normal;width:42px;height:42px;border-radius:12px;background:var(--sun);color:var(--ocean);display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:22px;flex:none}
+.next b{color:#fff;font-size:19px;display:block}
+.next small{font-size:16px;color:rgba(255,255,255,.75)}
+.vip{position:absolute;right:44px;top:96px;width:420px;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);background:#0a2f40}
+.vip .ph{height:200px;background:url(assets/podcast-fond.jpg) center/cover;position:relative}
+.vip .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#0a2f40)}
+.vip .ph span{position:absolute;left:20px;top:18px;z-index:2;background:var(--sun);color:var(--ocean);font-family:var(--fh);font-weight:800;font-size:14px;letter-spacing:.12em;padding:5px 12px;border-radius:999px}
+.vip .bd{padding:0 24px 24px;color:#fff;margin-top:-30px;position:relative;z-index:2}
+.vip h3{color:#fff;font-size:25px;line-height:1.15}
+.vip p{font-size:16px;color:rgba(255,255,255,.75);margin:6px 0 14px}
+.player{display:flex;align-items:center;gap:14px}
+.player .pp{width:58px;height:58px;border-radius:50%;background:var(--coral);color:#fff;font-size:24px;display:grid;place-items:center;flex:none}
+.player .tr{flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.2);cursor:pointer;position:relative}
+.player .tr div{height:100%;width:0;background:var(--sun);border-radius:5px}
+.player .tm{font-size:15px;color:rgba(255,255,255,.8);min-width:92px;text-align:right}
+.eq{display:flex;gap:3px;align-items:flex-end;height:26px;margin-top:14px}
+.eq i{flex:1;background:rgba(255,194,61,.7);border-radius:2px;height:20%;transition:height .2s}
+.end-guide{position:absolute;right:462px;bottom:-30px;height:390px;pointer-events:none}
+.confetti{position:absolute;top:-20px;width:12px;height:18px;z-index:80;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(780px) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+  <!-- COUVERTURE -->
+  <section class="screen on" id="s-cover">
+    <div class="cover-in">
+      <div class="brand-small">Formation location courte durée</div>
+      <span class="kicker">Module 1 · Découverte & chiffres clés</span>
+      <h1>Découvrir la <span>location courte durée</span></h1>
+      <p>Un voyage en six escales pour comprendre le marché, ses chiffres clés et le métier de gestionnaire.</p>
+      <div class="cover-meta"><span>🧭 6 escales</span><span>🎯 mini-jeux</span><span>🛂 passeport à tamponner</span></div>
+      <div><button class="btn" id="goIntro">Embarquer ✈</button></div>
+    </div>
+  </section>
+
+  <!-- INTRO ANIMÉE -->
+  <section class="screen" id="s-intro">
+    <div class="cam"><div class="breath">
+      <img src="assets/agente-bureau.png" alt="Inès, conseillère voyages, à son bureau">
+    </div></div>
+    <div class="subs-bg"></div>
+    <div class="lower" id="lower"><div class="bar"></div><div><b>Inès</b><small>Votre conseillère voyages</small></div></div>
+    <div class="subs" id="subs"></div>
+    <div class="intro-ui"><button class="btn ghost small" id="replayIntro">↺ Revoir</button><button class="btn small" id="skipIntro">Passer l’intro ›</button></div>
+    <audio id="introAudio" src="assets/intro.mp3" preload="auto"></audio>
+  </section>
+
+  <!-- BARRE HAUTE (commune) -->
+  <div class="topbar" id="topbar" style="display:none">
+    <div class="brand-small">Formation location courte durée</div>
+    <div class="mod">Module 1 · Découvrir la location courte durée</div>
+    <div class="sp"></div>
+    <div class="chip" title="Tampons du passeport">🛂 <div class="stamps" id="stampsBar"></div></div>
+    <div class="chip miles" id="milesChip" title="Miles gagnés">✈ <span id="miles">0</span> miles</div>
+    <button class="topbtn" id="toMap">🗺 Carte</button>
+  </div>
+
+  <!-- BILLET -->
+  <section class="screen" id="s-ticket">
+    <div class="clouds"></div>
+    <div class="ticket">
+      <div class="t-main">
+        <div class="t-head"><span>CARTE D’EMBARQUEMENT</span><span>VOL MJ-001</span></div>
+        <div class="t-route">
+          <div class="city"><b>DÉBUTANT</b><small>Point de départ</small></div>
+          <div class="line"></div>
+          <div class="city"><b>EXPERT</b><small>Marché de la LCD</small></div>
+        </div>
+        <div style="font-size:17px;color:var(--muted);margin-bottom:8px">À l’arrivée, vous saurez :</div>
+        <div class="t-obj">
+          <div><em>1</em><span><b>Décrire le marché</b> de la location courte durée en France et au Maroc</span></div>
+          <div><em>2</em><span><b>Distinguer les modèles</b> d’exploitation : soi-même, co-hôte, conciergerie</span></div>
+          <div><em>3</em><span><b>Lister les missions</b> et les compétences du gestionnaire</span></div>
+        </div>
+      </div>
+      <div class="t-stub">
+        <div><small>Passager</small><b>Vous</b></div>
+        <div><small>Escales</small><b>6</b></div>
+        <div><small>Guide</small><b>Inès</b></div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+    <img class="ticket-guide" src="assets/guide-montre.png" alt="Inès vous présente votre billet">
+    <div class="bubble b pop" style="right:36px;top:80px;max-width:330px">Voici votre billet ! Trois objectifs, six escales. À chaque escale validée, je tamponne votre passeport.</div>
+    <div style="position:absolute;left:70px;bottom:40px"><button class="btn" id="toMapFromTicket">Voir la carte du voyage 🗺</button></div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="screen" id="s-map">
+    <svg id="geo" viewBox="0 0 1280 720"></svg>
+    <svg id="route" viewBox="0 0 1280 720"></svg>
+    <div class="map-left"><h2>Votre itinéraire</h2><p>Six escales pour découvrir le marché de la location courte durée.</p><div class="itin" id="itin"></div></div>
+    <div id="pins"></div>
+    <div id="plane">✈️</div>
+    <img class="map-guide" id="mapGuide" src="assets/guide-salut.png" alt="Inès">
+    <div class="bubble b map-bubble pop" id="mapBubble"></div>
+    <div class="modal" id="escModal"><div class="esc-card">
+      <div class="hd"><div><small id="mSmall">Escale</small><h3 id="mTitle"></h3></div><div class="num" id="mNum"></div></div>
+      <div class="bd"><div style="font-size:17px;color:var(--muted)">Au programme de cette escale :</div><ul id="mList"></ul>
+        <div class="ft"><span id="mMeta"></span><div style="display:flex;gap:10px"><button class="btn sea small" id="mClose">Plus tard</button><button class="btn small" id="mGo">Embarquer ✈</button></div></div></div>
+    </div></div>
+  </section>
+
+  <!-- ESCALE -->
+  <section class="screen" id="s-esc">
+    <div class="esc-top"><span class="tag" id="escTag">Escale 1</span><h3 id="escTitle"></h3><div class="steps" id="escSteps"></div></div>
+    <div id="pages"></div>
+    <img class="esc-guide" id="escGuide" src="assets/guide-montre.png" alt="Inès">
+    <div class="bubble b esc-bubble" id="escBubble"></div>
+    <div class="esc-bot">
+      <button class="btn sea small" id="prevPg">‹ Précédent</button>
+      <div class="hint" id="escHint"></div>
+      <button class="btn small" id="nextPg">Suivant ›</button>
+    </div>
+  </section>
+
+  <!-- FIN + PODCAST -->
+  <section class="screen" id="s-end">
+    <div class="end-l">
+      <span class="kicker">✓ Module 1 complété</span>
+      <h2>Passeport tamponné, bravo !</h2>
+      <p>Le terrain de jeu est posé : marché, modèles, métier. Prochaine destination : préparer concrètement un bien pour sa mise en location.</p>
+      <div class="next">
+        <div><em>2</em><span><b>Préparer son bien pour la location</b><small>Cadre légal France / Maroc, équipement, photos et mise en valeur</small></span></div>
+        <div><em>3</em><span><b>Les plateformes de réservation</b><small>Airbnb, Booking, Expedia : trois géants, trois stratégies</small></span></div>
+        <div><em>4</em><span><b>Maîtriser Airbnb</b><small>Algorithme, visibilité et méthode — avec tutoriels vidéo</small></span></div>
+      </div>
+      <div style="display:flex;gap:12px"><button class="btn sea" id="endMap">🗺 Revoir la carte</button><button class="btn ghost" id="endRestart">↺ Recommencer le voyage</button></div>
+    </div>
+    <div class="vip">
+      <div class="ph"><span>SALON VIP · PODCAST</span></div>
+      <div class="bd">
+        <h3>La location courte durée devient un métier</h3>
+        <p>Pour aller plus loin, installez-vous dans le salon et écoutez le podcast du module.</p>
+        <div class="player"><button class="pp" id="podPlay">▶</button><div class="tr" id="podTrack"><div id="podBar"></div></div><div class="tm" id="podTime">0:00 / 0:00</div></div>
+        <div class="eq" id="eq"></div>
+      </div>
+      <audio id="podAudio" src="assets/podcast.mp3" preload="metadata"></audio>
+    </div>
+    <img class="end-guide" src="assets/guide-bravo.png" alt="Inès vous félicite">
+  </section>
+
+  <!-- TAMPON -->
+  <div id="stampOv"><div class="passport">
+    <h3>Passeport du gestionnaire</h3>
+    <div class="stamp" id="stamp"><small>ESCALE VALIDÉE</small><span id="stampIco">✈</span><b id="stampTxt"></b></div>
+    <div class="pass-msg" id="passMsg">+50 miles</div>
+    <img class="pass-guide" src="assets/guide-bravo.png" alt="Inès vous félicite">
+  </div></div>
+
+</div></div>
+
+<script>
+/* ================= OUTILS ================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const stage = $('#stage');
+function fit(){ const k = Math.min(innerWidth/1280, innerHeight/720); stage.style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+let K = () => Math.min(innerWidth/1280, innerHeight/720);
+
+const SAVE_KEY = 'majelys-m1-ludique';
+const st = Object.assign({ done: [], miles: 0, seen: {}, quizBest: 0 }, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'));
+const save = () => localStorage.setItem(SAVE_KEY, JSON.stringify(st));
+
+function show(id){
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  $('#topbar').style.display = ['s-cover', 's-intro'].includes(id) ? 'none' : 'flex';
+  if (id !== 's-intro') stopIntro();
+  if (id !== 's-end') { const a = $('#podAudio'); a.pause(); }
+}
+function addMiles(n, el){
+  st.miles += n; save(); $('#miles').textContent = st.miles;
+  const c = $('#milesChip'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+  if (el){
+    const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = K();
+    const f = document.createElement('div'); f.className = 'miles-fly'; f.textContent = '+' + n + ' ✈';
+    f.style.left = ((r.left - s.left) / k + r.width / k / 2 - 30) + 'px'; f.style.top = ((r.top - s.top) / k - 10) + 'px';
+    stage.appendChild(f); setTimeout(() => f.remove(), 1300);
+  }
+}
+/* une récompense n'est donnée qu'une fois par interaction */
+function once(key, n, el){ if (st.seen[key]) return false; st.seen[key] = 1; addMiles(n, el); return true; }
+function renderStamps(){ $('#stampsBar').innerHTML = ESC.map((e, i) => '<i class="' + (st.done.includes(i) ? 'ok' : '') + '"></i>').join(''); $('#miles').textContent = st.miles; }
+function countUp(el){
+  const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '', pre = el.dataset.pre || '';
+  const t0 = performance.now(), d = 1300;
+  (function step(t){ const p = Math.min(1, (t - t0) / d), v = to * (1 - Math.pow(1 - p, 3));
+    el.textContent = pre + v.toFixed(dec).replace('.', ',') + suf; if (p < 1) requestAnimationFrame(step); })(t0);
+}
+function confetti(n = 70){
+  const cols = ['#FF6B57', '#FFC23D', '#16B3C1', '#0B4F6C', '#fff'];
+  for (let i = 0; i < n; i++){ const c = document.createElement('div'); c.className = 'confetti';
+    c.style.left = Math.random() * 1280 + 'px'; c.style.background = cols[i % cols.length];
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; c.style.animationDelay = Math.random() * .5 + 's';
+    stage.appendChild(c); setTimeout(() => c.remove(), 4200); }
+}
+
+/* ================= INTRO ANIMÉE ================= */
+let timing = null, introRaf = 0;
+const audio = $('#introAudio');
+const TIMING = {"mots": [["Bonjour,", 0.0], ["et", 0.685], ["bienvenue", 0.836], ["dans", 1.289], ["cette", 1.44], ["formation", 1.637], ["!", 2.229], ["Moi,", 2.403], ["c'est", 2.81], ["Inès,", 3.1], ["votre", 3.611], ["conseillère", 3.913], ["voyages.", 4.389], ["Chaque", 5.503], ["jour,", 5.828], ["je", 6.06], ["réserve", 6.2], ["des", 6.664], ["séjours", 6.803], ["pour", 7.233], ["des", 7.407], ["voyageurs", 7.535], ["du", 8.057], ["monde", 8.197], ["entier", 8.452], [":", 8.847], ["un", 9.009], ["appartement", 9.195], ["à", 9.787], ["Paris,", 9.868], ["un", 10.391], ["riad", 10.553], ["à", 10.902], ["Marrakech,", 10.971], ["une", 11.773], ["villa", 11.935], ["face", 12.399], ["à", 12.678], ["la", 12.736], ["mer.", 12.875], ["Ces", 13.595], ["locations", 13.781], ["de", 14.292], ["courte", 14.408], ["durée", 14.733], ["sont", 15.047], ["devenues", 15.244], ["un", 15.732], ["vrai", 15.906], ["métier.", 16.103], ["Alors,", 16.788], ["embarquez", 17.148], ["avec", 17.682], ["moi", 17.937], [":", 18.146], ["en", 18.309], ["six", 18.518], ["escales,", 18.773], ["découvrons", 19.377], ["ce", 19.911], ["marché", 20.05], ["et", 20.526], ["ses", 20.654], ["chiffres", 20.805], ["clés", 21.177], ["!", 21.455]], "fin": 21.734}; // début de chaque mot de la voix d'intro (sous-titres)
+timing = TIMING;
+let sentences = [];
+setTimeout(() => buildSubs());
+function buildSubs(){
+  sentences = []; let cur = [];
+  timing.mots.forEach((m, i) => { cur.push(i); if (/[.!?]$/.test(m[0]) || cur.length > 13 && /[,:]$/.test(m[0])) { sentences.push(cur); cur = []; } });
+  if (cur.length) sentences.push(cur);
+}
+function introLoop(){
+  const t = audio.currentTime, M = timing ? timing.mots : [];
+  let wi = -1; for (let i = 0; i < M.length; i++) if (M[i][1] <= t) wi = i; else break;
+  // sous-titres
+  if (sentences.length && wi >= 0){
+    const si = sentences.findIndex(s => s.includes(wi));
+    const s = sentences[si];
+    if ($('#subs').dataset.si != si){ $('#subs').dataset.si = si; $('#subs').innerHTML = s.map(i => '<span data-i="' + i + '">' + M[i][0] + '</span>').join(' '); }
+    $$('#subs span').forEach(sp => { const i = +sp.dataset.i; sp.className = i < wi ? 'said' : i === wi ? 'now' : ''; });
+  }
+  if (!audio.ended) introRaf = requestAnimationFrame(introLoop);
+}
+function playIntro(){
+  show('s-intro'); $('#subs').innerHTML = ''; $('#subs').dataset.si = '';
+  const s = $('#s-intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
+  $('#lower').classList.remove('in'); setTimeout(() => $('#lower').classList.add('in'), 900);
+  audio.currentTime = 0; audio.play().catch(() => {});
+  cancelAnimationFrame(introRaf); introRaf = requestAnimationFrame(introLoop);
+}
+function stopIntro(){ audio.pause(); cancelAnimationFrame(introRaf); }
+audio.addEventListener('ended', () => { setTimeout(() => { if ($('#s-intro').classList.contains('on')) goTicket(); }, 900); });
+$('#goIntro').onclick = playIntro;
+$('#replayIntro').onclick = playIntro;
+$('#skipIntro').onclick = () => goTicket();
+
+/* ================= BILLET ================= */
+function goTicket(){
+  show('s-ticket'); renderStamps();
+  $$('.t-obj div').forEach((d, i) => { d.classList.remove('in'); setTimeout(() => d.classList.add('in'), 500 + i * 450); });
+}
+$('#toMapFromTicket').onclick = () => goMap();
+$('#toMap').onclick = () => goMap();
+
+/* ================= ESCALES : données ================= */
+const ESC = [
+  { t: 'La location courte durée', short: 'La LCD', ico: '🏠', lon: -6.6, lat: 46.2, min: 4,
+    prog: ['Ce qui la distingue de la location classique', 'Un mini-jeu : combien rapporte un appartement ?', 'Les plateformes qui portent le marché'],
+    pages: ['p_def', 'p_gain', 'p_plat'] },
+  { t: 'Le marché français', short: 'France', ico: '🗼', lon: 2.4, lat: 47.4, min: 4,
+    prog: ['Les chiffres clés d’un marché géant', 'La loi Le Meur en quatre valises'],
+    pages: ['p_fr', 'p_meur'] },
+  { t: 'Le marché marocain', short: 'Maroc', ico: '🕌', lon: -4.4, lat: 32.9, min: 4,
+    prog: ['Des records touristiques à deviner', 'Le calendrier de Marrakech : la saisonnalité inversée'],
+    pages: ['p_ma', 'p_saison'] },
+  { t: 'Acteurs & modèles', short: 'Acteurs & modèles', ico: '🤝', lon: 6.8, lat: 38.2, min: 5,
+    prog: ['Quatre acteurs et un chef d’orchestre', 'Trouvez le bon modèle d’exploitation', 'Le simulateur de commission'],
+    pages: ['p_hub', 'p_mod', 'p_remu'] },
+  { t: 'Le métier', short: 'Le métier', ico: '🧳', lon: 6.2, lat: 41.3, min: 4,
+    prog: ['Le cycle d’un séjour, maillon par maillon', 'Missions et compétences du gestionnaire'],
+    pages: ['p_cycle', 'p_missions'] },
+  { t: 'Synthèse & quiz', short: 'Synthèse & quiz', ico: '🏆', lon: -11.4, lat: 39.6, min: 6,
+    prog: ['Quatre idées fortes à retourner', 'Le quiz final : 10 questions'],
+    pages: ['p_synth', 'p_quiz'] }
+];
+const BONUS = { lon: -11.6, lat: 35.4 };
+
+/* ================= CARTE ================= */
+function goMap(){
+  show('s-map'); renderStamps(); drawMap();
+}
+/* ---- Carte exacte : France, péninsule Ibérique, Maroc (coordonnées réelles, latitude / longitude) ---- */
+const MAP = { x0: 712, y0: 72, w: 546, h: 640, lonMin: -13.9, latMax: 51.4, kx: 22.2, ky: 28.8 };
+const PX = lon => MAP.x0 + (lon - MAP.lonMin) * MAP.kx;
+const PY = lat => MAP.y0 + (MAP.latMax - lat) * MAP.ky;
+const poly = pts => pts.map(([la, lo], i) => (i ? 'L' : 'M') + PX(lo).toFixed(1) + ',' + PY(la).toFixed(1)).join('') + 'Z';
+const line = pts => pts.map(([la, lo], i) => (i ? 'L' : 'M') + PX(lo).toFixed(1) + ',' + PY(la).toFixed(1)).join('');
+const GEO = {
+  france: [[51.08,2.55],[50.95,1.85],[50.73,1.6],[50.2,1.6],[49.93,1.08],[49.76,0.37],[49.49,0.1],[49.3,-0.3],[49.4,-1.1],[49.67,-1.26],[49.64,-1.62],[49.72,-1.94],[49.2,-1.6],[48.84,-1.6],[48.63,-1.5],[48.65,-2.02],[48.55,-2.6],[48.85,-3.0],[48.83,-3.5],[48.72,-3.98],[48.6,-4.6],[48.33,-4.77],[48.25,-4.5],[48.04,-4.73],[47.8,-4.37],[47.87,-3.92],[47.73,-3.37],[47.48,-3.12],[47.55,-2.8],[47.3,-2.5],[47.27,-2.2],[47.1,-2.1],[46.95,-2.2],[46.5,-1.79],[46.15,-1.15],[45.95,-1.1],[45.62,-1.03],[45.57,-1.06],[44.65,-1.25],[44.0,-1.35],[43.48,-1.56],[43.37,-1.79],[43.2,-1.4],[43.05,-0.75],[42.8,-0.2],[42.7,0.7],[42.6,1.45],[42.5,2.0],[42.45,2.7],[42.44,3.17],[42.55,3.05],[42.75,3.04],[42.9,3.05],[43.15,3.2],[43.28,3.5],[43.4,3.7],[43.53,3.95],[43.43,4.4],[43.33,4.85],[43.3,5.36],[43.2,5.53],[43.08,5.93],[43.03,6.15],[43.15,6.4],[43.27,6.65],[43.42,6.75],[43.55,7.0],[43.56,7.13],[43.7,7.27],[43.78,7.5],[44.1,7.7],[44.4,6.9],[45.1,6.75],[45.45,7.1],[45.83,6.86],[46.2,6.8],[46.2,6.1],[46.6,6.4],[47.0,6.95],[47.5,7.0],[47.58,7.59],[48.0,7.6],[48.58,7.8],[48.97,8.23],[49.2,6.8],[49.47,6.37],[49.55,5.8],[49.8,4.85],[50.15,4.8],[49.98,4.2],[50.3,4.0],[50.5,3.6],[50.7,3.2],[50.8,2.6]],
+  corse: [[43.0,9.42],[42.7,9.45],[42.1,9.55],[41.85,9.4],[41.6,9.28],[41.39,9.16],[41.65,8.85],[41.92,8.73],[42.25,8.6],[42.57,8.75],[42.68,9.3]],
+  iberie: [[43.37,-1.79],[43.32,-2.0],[43.38,-3.0],[43.47,-3.8],[43.45,-4.5],[43.55,-5.66],[43.66,-5.85],[43.56,-6.7],[43.54,-7.04],[43.79,-7.69],[43.48,-8.25],[43.37,-8.4],[43.3,-8.95],[42.88,-9.27],[42.5,-9.05],[42.2,-8.85],[41.87,-8.87],[41.69,-8.84],[41.15,-8.67],[40.64,-8.75],[40.15,-8.87],[39.6,-9.07],[39.36,-9.4],[38.78,-9.5],[38.7,-9.2],[38.42,-9.22],[38.48,-8.8],[37.95,-8.87],[37.3,-8.85],[37.02,-8.99],[37.1,-8.67],[37.0,-7.93],[37.17,-7.4],[37.2,-6.95],[36.8,-6.4],[36.53,-6.3],[36.18,-6.03],[36.01,-5.6],[36.13,-5.43],[36.14,-5.35],[36.5,-4.88],[36.72,-4.42],[36.72,-3.52],[36.75,-3.02],[36.83,-2.45],[36.72,-2.19],[37.2,-1.82],[37.4,-1.58],[37.6,-0.98],[37.63,-0.69],[37.8,-0.78],[37.97,-0.68],[38.34,-0.48],[38.54,-0.13],[38.73,0.23],[38.84,0.11],[39.46,-0.33],[39.68,-0.27],[39.98,0.0],[40.36,0.4],[40.72,0.86],[41.1,1.25],[41.38,2.18],[41.67,2.79],[41.85,3.13],[42.32,3.32],[42.44,3.17],[42.45,2.7],[42.5,2.0],[42.6,1.45],[42.7,0.7],[42.8,-0.2],[43.05,-0.75],[43.2,-1.4]],
+  portugal: [[41.87,-8.87],[42.05,-8.2],[41.95,-7.2],[41.95,-6.55],[41.6,-6.25],[41.0,-6.9],[40.25,-6.85],[39.66,-7.53],[39.0,-7.0],[38.2,-6.95],[37.55,-7.5],[37.17,-7.4]],
+  maroc: [[35.79,-5.92],[35.78,-5.81],[35.9,-5.3],[35.57,-5.33],[35.2,-4.6],[35.25,-3.92],[35.43,-2.97],[35.17,-2.93],[35.1,-2.2],[34.7,-1.75],[34.0,-1.7],[33.0,-1.6],[32.1,-1.2],[31.5,-2.9],[31.0,-3.8],[30.5,-5.0],[29.9,-5.6],[29.6,-6.5],[28.5,-8.0],[28.5,-11.0],[29.0,-10.45],[29.38,-10.17],[29.7,-9.9],[30.15,-9.65],[30.42,-9.62],[30.63,-9.89],[31.0,-9.8],[31.51,-9.77],[32.3,-9.25],[32.55,-9.28],[33.25,-8.5],[33.3,-8.35],[33.6,-7.62],[33.7,-7.4],[34.02,-6.83],[34.27,-6.6],[34.88,-6.29],[35.19,-6.15],[35.47,-6.03]],
+  algerie: [[35.1,-2.2],[35.7,-0.65],[36.1,0.5],[36.5,1.3],[36.77,3.05],[36.92,3.9],[36.75,5.08],[36.82,5.77],[36.9,6.9],[36.9,7.77],[36.95,8.6],[37.1,10.0],[37.2,11.0],[28.0,11.0],[28.0,-8.0],[30.0,-5.5],[32.0,-1.3],[34.5,-1.8]],
+  europe: [[51.6,3.0],[51.6,11.0],[42.9,11.0],[42.9,10.5],[43.6,10.3],[44.1,9.8],[44.4,8.93],[43.78,7.5],[45.0,6.5],[47.0,6.5],[49.0,5.0],[50.5,2.6],[51.08,2.55],[51.37,3.37]],
+  angleterre: [[51.6,1.42],[51.13,1.35],[50.91,0.97],[50.73,0.25],[50.78,-0.8],[50.6,-1.3],[50.7,-1.9],[50.52,-2.45],[50.6,-3.4],[50.22,-3.64],[50.35,-4.15],[49.96,-5.2],[50.07,-5.7],[50.6,-4.75],[51.2,-4.2],[51.6,-3.4]],
+  sardaigne: [[41.25,9.2],[40.9,9.7],[40.0,9.75],[39.1,9.55],[38.9,8.6],[39.9,8.4],[40.6,8.2],[41.0,8.6]],
+  majorque: [[39.95,3.15],[39.6,3.45],[39.3,3.0],[39.5,2.4],[39.75,2.6]],
+  minorque: [[40.05,3.85],[39.95,4.3],[39.85,4.2],[39.9,3.85]],
+  ibiza: [[39.1,1.6],[38.85,1.42],[38.9,1.22],[39.1,1.35]]
+};
+function drawGeo(){
+  const g = document.getElementById('geo'); if (g.dataset.ok) return; g.dataset.ok = 1;
+  const { x0, y0, w, h } = MAP;
+  let grat = '';
+  for (let lo = -10; lo <= 10; lo += 5) grat += '<line x1="' + PX(lo) + '" y1="' + y0 + '" x2="' + PX(lo) + '" y2="' + (y0 + h) + '"/>';
+  for (let la = 30; la <= 50; la += 5) grat += '<line x1="' + x0 + '" y1="' + PY(la) + '" x2="' + (x0 + w) + '" y2="' + PY(la) + '"/>';
+  const T = (txt, lo, la, cls) => '<text x="' + PX(lo) + '" y="' + PY(la) + '" class="' + cls + '">' + txt + '</text>';
+  const city = (txt, lo, la, dx = 8, anchor = 'start') => '<circle cx="' + PX(lo) + '" cy="' + PY(la) + '" r="4" fill="#0B4F6C"/><text x="' + (PX(lo) + dx) + '" y="' + (PY(la) + 5) + '" class="city" text-anchor="' + anchor + '">' + txt + '</text>';
+  g.innerHTML = `<defs>
+      <clipPath id="frame"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="26"/></clipPath>
+      <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd3df"/><stop offset="1" stop-color="#3fb6c8"/></linearGradient>
+      <pattern id="waves" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 Q10 4 20 10 T40 10" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/></pattern>
+      <filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#08384D" flood-opacity=".25"/></filter>
+      <style>
+        .land{fill:#F4E9D3;stroke:#c9b48c;stroke-width:1.2}
+        .far{fill:#E9DEC6;stroke:#cdbd9c;stroke-width:1}
+        .hl{fill:#FFFFFF;stroke:#0B4F6C;stroke-width:2.2;filter:url(#sh)}
+        .hlm{fill:#FFF3D3;stroke:#E9523F;stroke-width:2.2;filter:url(#sh)}
+        .country{font-family:Outfit,sans-serif;font-weight:800;font-size:17px;letter-spacing:.18em;fill:#0B4F6C;text-anchor:middle}
+        .country.soft{fill:#9a8b6e;font-size:13px;letter-spacing:.16em}
+        .sea{font-family:Outfit,sans-serif;font-style:italic;font-weight:700;font-size:15px;fill:#ffffff;fill-opacity:.9;text-anchor:middle;letter-spacing:.06em}
+        .city{font-family:Nunito,sans-serif;font-weight:800;font-size:13px;fill:#16323F}
+      </style></defs>
+    <rect x="${x0 - 6}" y="${y0 - 6}" width="${w + 12}" height="${h + 12}" rx="30" fill="#fff" opacity=".9"/>
+    <g clip-path="url(#frame)">
+      <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="url(#sea)"/>
+      <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="url(#waves)"/>
+      <g stroke="#fff" stroke-opacity=".22" stroke-width="1">${grat}</g>
+      <path class="far" d="${poly(GEO.europe)}"/><path class="far" d="${poly(GEO.angleterre)}"/><path class="far" d="${poly(GEO.algerie)}"/>
+      <path class="far" d="${poly(GEO.sardaigne)}"/>
+      <path class="land" d="${poly(GEO.iberie)}"/><path class="land" d="${poly(GEO.majorque)}"/><path class="land" d="${poly(GEO.minorque)}"/><path class="land" d="${poly(GEO.ibiza)}"/>
+      <path d="${line(GEO.portugal)}" fill="none" stroke="#b39d73" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <path class="hl" d="${poly(GEO.france)}"/><path class="hl" d="${poly(GEO.corse)}"/>
+      <path class="hlm" d="${poly(GEO.maroc)}"/>
+      ${T('FRANCE', 1.4, 44.6, 'country')}${T('MAROC', -7.8, 29.6, 'country')}
+      ${T('ESPAGNE', -3.6, 39.9, 'country soft')}${T('PORTUGAL', -8.0, 40.2, 'country soft')}${T('ALGÉRIE', 1.5, 31.5, 'country soft')}${T('ITALIE', 9.7, 45.6, 'country soft')}${T('ROYAUME-UNI', -1.9, 51.1, 'country soft')}
+      ${T('Océan', -12.0, 44.9, 'sea')}${T('Atlantique', -12.0, 44.2, 'sea')}${T('Mer Méditerranée', -1.3, 36.25, 'sea')}
+      ${city('Lyon', 4.84, 45.76)}${city('Marseille', 5.37, 43.3, -8, 'end')}
+      ${city('Madrid', -3.7, 40.42)}
+      ${city('Marrakech', -7.99, 31.63, -8, 'end')}${city('Agadir', -9.6, 30.42, 8)}
+      <g transform="translate(${x0 + w - 56},${y0 + h - 60})"><circle r="26" fill="#fff" opacity=".85"/><path d="M0,-22 L6,0 L0,22 L-6,0Z" fill="#E9523F"/><path d="M-22,0 L0,6 L22,0 L0,-6Z" fill="#0B4F6C" opacity=".6"/><text y="-28" text-anchor="middle" class="city">N</text></g>
+    </g>`;
+}
+
+function nextIdx(){ for (let i = 0; i < ESC.length; i++) if (!st.done.includes(i)) return i; return ESC.length; }
+function drawMap(){
+  drawGeo(); ESC.concat([BONUS]).forEach(e => { e.x = PX(e.lon); e.y = PY(e.lat); });
+  const n = nextIdx(), pts = ESC.map(e => [e.x, e.y]).concat([[BONUS.x, BONUS.y]]);
+  let d = 'M' + pts[0];
+  for (let i = 1; i < pts.length; i++){ const [x0, y0] = pts[i-1], [x1, y1] = pts[i]; const cx = (x0 + x1) / 2 + (i % 2 ? 0 : 0), cy = Math.min(y0, y1) - 40;
+    d += ' Q' + cx + ',' + cy + ' ' + x1 + ',' + y1; }
+  $('#route').innerHTML = '<path d="' + d + '" fill="none" stroke="#0B4F6C" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" opacity=".55"/>';
+  $('#pins').innerHTML = ESC.map((e, i) => {
+    const cls = st.done.includes(i) ? 'done' : i === n ? 'open' : i < n ? 'done' : 'locked';
+    return '<button class="pin ' + cls + '" data-i="' + i + '" style="left:' + e.x + 'px;top:' + e.y + 'px"><div class="dot"><span>' + (cls === 'locked' ? '🔒' : i + 1) + '</span></div><div class="lab">' + e.ico + ' ' + e.short + '</div></button>';
+  }).join('') + '<button class="pin bonus ' + (n >= ESC.length ? 'open' : 'locked') + '" data-i="bonus" style="left:' + BONUS.x + 'px;top:' + BONUS.y + 'px"><div class="dot"><span>' + (n >= ESC.length ? '🎧' : '🔒') + '</span></div><div class="lab">🎧 Salon VIP</div></button>';
+  $$('#pins .pin').forEach(p => p.onclick = () => {
+    if (p.classList.contains('locked')) { say(p.dataset.i === 'bonus' ? 'Le salon VIP s’ouvre quand les six escales sont validées.' : 'Cette escale est encore fermée : validez d’abord l’escale ' + (n + 1) + '.', 'montre'); return; }
+    if (p.dataset.i === 'bonus') { goEnd(); return; }
+    openModal(+p.dataset.i);
+  });
+  $('#itin').innerHTML = ESC.map((e, i) => { const cls = st.done.includes(i) ? 'done' : i === n ? 'open' : 'locked';
+    return '<button class="' + cls + '" data-i="' + i + '"><em>' + (cls === 'done' ? '✓' : i + 1) + '</em>' + e.ico + ' ' + e.t + '<small>' + (cls === 'done' ? 'tamponnée' : cls === 'open' ? 'à faire' : '🔒') + '</small></button>'; }).join('');
+  $$('#itin button').forEach(b => b.onclick = () => $('#pins .pin[data-i="' + b.dataset.i + '"]').click());
+  // avion
+  const at = n >= ESC.length ? BONUS : ESC[Math.max(0, n - 1)], plane = $('#plane');
+  if (n === 0) { plane.style.left = (ESC[0].x - 70) + 'px'; plane.style.top = (ESC[0].y - 50) + 'px'; }
+  else { plane.style.left = (at.x + 2) + 'px'; plane.style.top = (at.y - 46) + 'px'; }
+  const msgs = [
+    'Bienvenue à bord ! Notre première escale : comprendre ce qu’est vraiment la location courte durée.',
+    'Bravo pour ce premier tampon ! Cap sur la France, un marché géant… et très encadré.',
+    'Direction le Maroc : un marché en pleine accélération. Préparez-vous à deviner quelques records !',
+    'À mi-parcours ! Découvrons qui fait tourner un logement… et comment la conciergerie gagne sa vie.',
+    'Plus que deux escales. Voyons le métier au quotidien, séjour après séjour.',
+    'Dernière escale : la synthèse et le quiz final. Vous êtes prêt ?',
+    'Six tampons, passeport complet ! Le salon VIP vous attend avec le podcast du module.'
+  ];
+  say(msgs[Math.min(n, 6)] + (n < ESC.length ? ' Cliquez sur l’escale qui clignote.' : ' Cliquez sur le salon VIP.'), n >= ESC.length ? 'bravo' : n === 0 ? 'salut' : 'montre');
+}
+function say(txt, pose){
+  const b = $('#mapBubble'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); b.textContent = txt;
+  $('#mapGuide').src = 'assets/guide-' + pose + '.png';
+}
+function openModal(i){
+  const e = ESC[i];
+  $('#mSmall').textContent = 'Escale ' + (i + 1) + ' sur 6'; $('#mTitle').textContent = e.ico + ' ' + e.t; $('#mNum').textContent = i + 1;
+  $('#mList').innerHTML = e.prog.map(p => '<li>' + p + '</li>').join('');
+  $('#mMeta').textContent = '⏱ environ ' + e.min + ' min · ' + e.pages.length + ' étapes';
+  $('#escModal').classList.add('on');
+  $('#mGo').onclick = () => { $('#escModal').classList.remove('on'); openEsc(i); };
+}
+$('#mClose').onclick = () => $('#escModal').classList.remove('on');
+
+/* ================= ESCALE : moteur ================= */
+let cur = { e: 0, p: 0 };
+function openEsc(i){
+  cur = { e: i, p: 0 }; const e = ESC[i];
+  $('#escTag').textContent = 'Escale ' + (i + 1); $('#escTitle').textContent = e.ico + ' ' + e.t;
+  $('#pages').innerHTML = e.pages.map(k => '<div class="page" data-k="' + k + '">' + PAGES[k].html + '</div>').join('');
+  e.pages.forEach(k => { const el = $('#pages .page[data-k="' + k + '"]'); PAGES[k].init && PAGES[k].init(el); });
+  show('s-esc'); renderStamps(); goPage(0);
+}
+function goPage(p){
+  const e = ESC[cur.e]; cur.p = p;
+  $$('#pages .page').forEach((pg, i) => pg.classList.toggle('on', i === p));
+  $('#escSteps').innerHTML = 'Étape ' + (p + 1) + '/' + e.pages.length + ' ' + e.pages.map((k, i) => '<i class="' + (i < p ? 'done' : i === p ? 'on' : '') + '"></i>').join('');
+  $('#prevPg').style.visibility = p === 0 ? 'hidden' : 'visible';
+  const last = p === e.pages.length - 1;
+  $('#nextPg').innerHTML = last ? 'Valider l’escale 🛂' : 'Suivant ›';
+  const pg = PAGES[e.pages[p]];
+  const g = $('#escGuide'), b = $('#escBubble');
+  if (pg.guide === false) { g.style.opacity = 0; b.style.display = 'none'; }
+  else { g.style.opacity = 1; g.src = 'assets/guide-' + (pg.pose || 'montre') + '.png'; b.style.display = 'block'; b.textContent = pg.say || ''; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    if (pg.bubble) Object.assign(b.style, pg.bubble); else { b.style.right = '14px'; b.style.bottom = '384px'; b.style.top = 'auto'; b.style.left = 'auto'; } }
+  $('#escHint').innerHTML = pg.hint ? '👆 ' + pg.hint : '';
+  checkGate();
+  const el = $$('#pages .page')[p]; pg.enter && pg.enter(el);
+}
+/* le bouton Suivant attend que l'interaction principale de la page soit faite */
+function checkGate(){
+  const e = ESC[cur.e], pg = PAGES[e.pages[cur.p]];
+  const ok = !pg.gate || pg.gate() || st.done.includes(cur.e); // escale déjà validée : navigation libre
+  $('#nextPg').disabled = !ok;
+  if (pg.hint) $('#escHint').innerHTML = ok ? '<span style="color:var(--ok)">✓ C’est fait ! Vous pouvez continuer.</span>' : '👆 ' + pg.hint;
+}
+$('#prevPg').onclick = () => goPage(Math.max(0, cur.p - 1));
+$('#nextPg').onclick = () => {
+  const e = ESC[cur.e];
+  if (cur.p < e.pages.length - 1) goPage(cur.p + 1); else validate(cur.e);
+};
+function validate(i){
+  const first = !st.done.includes(i);
+  if (first) { st.done.push(i); save(); }
+  renderStamps();
+  $('#stampTxt').textContent = ESC[i].short.toUpperCase(); $('#stampIco').textContent = ESC[i].ico;
+  $('#passMsg').textContent = first ? '+50 miles · Escale ' + (i + 1) + ' validée !' : 'Escale déjà tamponnée : bon retour !';
+  $('#stampOv').classList.add('on'); const s = $('#stamp'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go');
+  if (first) { setTimeout(() => addMiles(50, $('#stamp')), 500); confetti(40); }
+  setTimeout(() => { $('#stampOv').classList.remove('on'); if (i === ESC.length - 1 && first) goEnd(); else goMap(); }, 2300);
+}
+
+/* ================= CONTENU DES PAGES ================= */
+const gameOpts = (el, sel, ok, onDone) => {
+  const bs = [...el.querySelectorAll(sel + ' .opt')];
+  bs.forEach((b, i) => b.onclick = () => {
+    if (b.closest('.opts').dataset.done) return; b.closest('.opts').dataset.done = 1;
+    bs.forEach((x, j) => x.classList.add(j === ok ? 'good' : j === i ? 'bad' : 'dim'));
+    onDone(i === ok, b);
+  });
+};
+const PAGES = {
+/* ----- Escale 1 ----- */
+p_def: {
+  say: 'Trois différences séparent la courte durée de la location classique. Retournez les trois cartes !',
+  hint: 'Retournez les 3 cartes pour continuer',
+  html: `<h2>Qu’est-ce que la location courte durée ?</h2>
+  <p class="lead">Louer un logement <b>meublé</b>, pour de <b>courts séjours</b>, à une clientèle de passage qui n’y élit pas domicile. En droit français : le <b>meublé de tourisme</b>.</p>
+  <div class="grid3" style="margin-top:22px;width:820px">
+    <div class="reveal" data-k="d1" style="height:270px"><div class="in"><div class="f"><div class="ico">🗓️</div><h3>La durée</h3><small>Cliquez pour retourner</small></div><div class="bk"><b>Quelques nuits</b> plutôt que des années : un flux continu de voyageurs.</div></div></div>
+    <div class="reveal" data-k="d2" style="height:270px"><div class="in"><div class="f"><div class="ico">🛎️</div><h3>Le service</h3><small>Cliquez pour retourner</small></div><div class="bk">Linge, ménage, accueil : <b>plus proche de l’hôtellerie</b> que de l’immobilier.</div></div></div>
+    <div class="reveal" data-k="d3" style="height:270px"><div class="in"><div class="f"><div class="ico">💶</div><h3>Le revenu</h3><small>Cliquez pour retourner</small></div><div class="bk">Un <b>prix par nuit</b> qui varie avec la demande, plutôt qu’un loyer fixe.</div></div></div>
+  </div>`,
+  init(el){ el.querySelectorAll('.reveal').forEach(r => r.onclick = () => { r.classList.toggle('on'); r.dataset.seen = 1; once('def-' + r.dataset.k, 10, r); checkGate(); }); },
+  gate(){ return $$('#pages .page.on .reveal[data-seen]').length >= 3; }
+},
+p_gain: {
+  say: 'Petit jeu ! À votre avis, combien peut rapporter cet appartement en courte durée ?',
+  hint: 'Faites votre estimation puis validez',
+  html: `<h2>Combien rapporte un appartement en courte durée ?</h2>
+  <div class="grid2" style="margin-top:14px;width:900px;align-items:start">
+    <div class="game"><span class="gtag">🎯 À VOUS DE DEVINER</span>
+      <h3>Un appartement loué <b>750 €/mois</b> en location classique. En courte durée bien gérée, il peut générer…</h3>
+      <div class="slval"><span id="gv">1 200</span> €/mois</div>
+      <input type="range" id="gr" min="500" max="4000" step="50" value="1200" style="margin:10px 0 14px">
+      <button class="btn small" id="gok">Valider mon estimation</button>
+      <div class="res" id="gres"></div>
+    </div>
+    <div class="card" id="gbars" style="opacity:.35;transition:.4s">
+      <h3 style="font-size:21px;margin-bottom:12px">Revenus mensuels comparés</h3>
+      <div style="font-size:17px">🏢 Location classique</div>
+      <div class="bars" style="background:var(--sky)"><div id="b1" style="width:0;background:#8fb3c1"></div></div>
+      <div style="font-family:var(--fh);font-weight:800;font-size:22px;margin:4px 0 12px">750 €</div>
+      <div style="font-size:17px">🧳 Courte durée bien gérée</div>
+      <div class="bars" style="background:var(--sky)"><div id="b2" style="width:0;background:linear-gradient(90deg,var(--sea),var(--coral))"></div></div>
+      <div style="font-family:var(--fh);font-weight:800;font-size:22px;margin-top:4px">1 800 à 2 500 €</div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px;width:900px"><div class="ico">✦</div><div>Mais ce n’est pas de l’immobilier passif : c’est de l’<b>exploitation</b>, avec un travail réel. D’où un métier à part entière : <b>le gestionnaire</b>.</div></div>`,
+  init(el){
+    const r = el.querySelector('#gr'), v = el.querySelector('#gv');
+    const upd = () => { v.textContent = (+r.value).toLocaleString('fr-FR'); r.style.setProperty('--p', ((r.value - 500) / 3500 * 100) + '%'); };
+    r.oninput = upd; upd();
+    el.querySelector('#gok').onclick = (ev) => {
+      const g = +r.value, inside = g >= 1800 && g <= 2500, close = g >= 1500 && g <= 2900;
+      el.querySelector('#gres').innerHTML = (inside ? '🎉 <b>Dans le mille !</b> ' : close ? '👏 <b>Presque !</b> ' : '🤔 <b>Pas tout à fait.</b> ') +
+        'Bien gérée, la courte durée génère <b>1 800 à 2 500 €/mois</b>, soit 2,5 à 3 fois le loyer classique.';
+      el.querySelector('#gres').classList.add('on'); el.querySelector('#gbars').style.opacity = 1;
+      el.querySelector('#b1').style.width = '30%'; el.querySelector('#b2').style.width = '100%';
+      r.disabled = true; ev.target.disabled = true; el.dataset.ok = 1;
+      once('gain', inside ? 30 : close ? 20 : 10, ev.target); checkGate();
+    };
+  },
+  gate(){ return !!$('#pages .page.on').dataset.ok; }
+},
+p_plat: {
+  say: 'Les plateformes sont la porte d’entrée de la demande. Devinez d’abord le nombre d’annonces Airbnb !',
+  hint: 'Répondez à la question pour révéler les chiffres',
+  html: `<h2>Un marché mondial porté par les plateformes</h2>
+  <div class="game" style="width:880px;margin-top:16px"><span class="gtag">🎯 À VOUS DE DEVINER</span>
+    <h3>Combien d’annonces Airbnb compte-t-on dans le monde ?</h3>
+    <div class="opts" id="po"><button class="opt">700 000</button><button class="opt">2 millions</button><button class="opt">Plus de 7 millions</button></div>
+  </div>
+  <div class="grid3" style="margin-top:16px;width:880px" id="pstats">
+    <div class="stat hide"><div class="n" data-to="7" data-suf=" M+">7 M+</div><p>annonces Airbnb dans le monde, la plateforme pionnière (2008)</p></div>
+    <div class="stat hide"><div class="n" data-to="220" data-suf="+">220+</div><p>pays couverts par les grands réseaux de réservation</p></div>
+    <div class="stat hide"><div class="n" data-to="3">3</div><p>géants à maîtriser : Airbnb, Booking.com et le réseau Expedia</p></div>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:14px;width:880px">
+    <div class="card" style="flex:1;display:flex;gap:12px;align-items:center;padding:12px 14px"><img src="assets/logo-airbnb.png" alt="Airbnb" style="width:48px;border-radius:12px"><span style="font-size:16px">La plateforme communautaire : <b>module 4</b></span></div>
+    <div class="card" style="flex:1;display:flex;gap:12px;align-items:center;padding:12px 14px"><img src="assets/logo-booking.png" alt="Booking.com" style="width:48px;border-radius:12px"><span style="font-size:16px">Le géant du volume : <b>module 5</b></span></div>
+    <div class="card" style="flex:1;display:flex;gap:12px;align-items:center;padding:12px 14px"><img src="assets/logo-vrbo.png" alt="Vrbo" style="width:48px;border-radius:12px"><span style="font-size:16px">Familles & premium : <b>module 6</b></span></div>
+  </div>`,
+  init(el){ gameOpts(el, '#po', 2, (good, b) => {
+    el.querySelectorAll('.stat').forEach((s, i) => setTimeout(() => { s.classList.remove('hide'); countUp(s.querySelector('.n')); }, 200 + i * 250));
+    el.dataset.ok = 1; once('plat', good ? 20 : 10, b); checkGate();
+    $('#escBubble').textContent = good ? 'Exactement : plus de 7 millions ! Les plateformes sont le socle du métier, modules 3 à 6.' : 'Bien plus : plus de 7 millions ! Les plateformes sont le socle du métier, modules 3 à 6.';
+  }); },
+  gate(){ return !!$('#pages .page.on').dataset.ok; }
+},
+/* ----- Escale 2 ----- */
+p_fr: {
+  say: 'La France est un marché géant. Quel rang occupe-t-elle sur Airbnb ?',
+  hint: 'Répondez pour révéler les chiffres clés',
+  html: `<h2>La France : un marché géant</h2>
+  <div class="game" style="width:880px;margin-top:16px"><span class="gtag">🎯 À VOUS DE DEVINER</span>
+    <h3>Quel rang occupe la France parmi les marchés Airbnb du monde ?</h3>
+    <div class="opts" id="fo"><button class="opt">1er</button><button class="opt">2e, derrière les États-Unis</button><button class="opt">10e</button></div>
+  </div>
+  <div class="grid3" style="margin-top:18px;width:880px">
+    <div class="stat hide"><div class="n" data-to="2" data-suf="e">2e</div><p>marché Airbnb au monde, derrière les États-Unis</p></div>
+    <div class="stat hide"><div class="n" data-to="1.3" data-dec="1" data-suf=" M">1,3 M</div><p>annonces actives (800 000 à 1,3 M selon les périodes)</p></div>
+    <div class="stat hide"><div class="n" data-to="80" data-suf=" %+">80 %+</div><p>des communes françaises comptent au moins une annonce</p></div>
+  </div>
+  <div class="note" style="margin-top:18px;width:880px"><div class="ico">⚖️</div><div>Ce succès a un revers, la <b>pression sur le logement</b>, et une réponse : la <b>loi Le Meur</b> (19 novembre 2024, en vigueur depuis 2025). Ouvrez ses quatre valises à l’étape suivante.</div></div>`,
+  init(el){ gameOpts(el, '#fo', 1, (good, b) => {
+    el.querySelectorAll('.stat').forEach((s, i) => setTimeout(() => { s.classList.remove('hide'); countUp(s.querySelector('.n')); }, 200 + i * 250));
+    el.dataset.ok = 1; once('fr', good ? 20 : 10, b); checkGate();
+  }); },
+  gate(){ return !!$('#pages .page.on').dataset.ok; }
+},
+p_meur: {
+  say: 'La loi Le Meur tient en quatre valises. Ouvrez-les toutes avant de repartir !',
+  hint: 'Ouvrez les 4 valises pour continuer',
+  html: `<h2>La loi Le Meur en quatre valises</h2>
+  <div class="grid2" style="margin-top:16px;width:900px;align-items:start">
+    <div class="suit" data-k="m1"><div class="sh"><div class="ico">🌙</div><h3>Plafond de nuitées</h3><em>+</em></div><div class="sb">Résidence principale : <b>120 nuits/an</b> au niveau national, que les communes peuvent abaisser à <b>90 nuits</b>. Paris, Lyon, Bordeaux et Nice l’ont fait dès 2025. Les plateformes bloquent le calendrier au quota.</div></div>
+    <div class="suit" data-k="m2"><div class="sh"><div class="ico">💰</div><h3>Fiscalité resserrée</h3><em>+</em></div><div class="sb">Micro-BIC : abattement <b>30 %</b> pour un meublé non classé (plafond 15 000 €) contre <b>50 %</b> pour un classé (plafond 77 700 €). Le classement devient un levier de rentabilité (module 2).</div></div>
+    <div class="suit" data-k="m3"><div class="sh"><div class="ico">🏛️</div><h3>Pouvoirs locaux étendus</h3><em>+</em></div><div class="sb">Numéro d’enregistrement généralisé, quotas possibles, secteurs réservés aux résidences principales : <b>chaque commune</b> devient un terrain de jeu à connaître.</div></div>
+    <div class="suit" data-k="m4"><div class="sh"><div class="ico">⚡</div><h3>Exigence énergétique</h3><em>+</em></div><div class="sb">Dans les zones soumises à autorisation, un <b>DPE entre A et E</b> est requis : les passoires thermiques (F, G) sortent progressivement du marché touristique.</div></div>
+  </div>
+  <div class="note" style="margin-top:16px;width:900px"><div class="ico">✦</div><div><b>Conséquence métier :</b> le marché reste très porteur, mais il récompense les professionnels qui connaissent les règles, classent leurs biens et gèrent sans faute.</div></div>`,
+  init(el){ el.querySelectorAll('.suit').forEach(s => s.onclick = () => { el.querySelectorAll('.suit').forEach(x => { if (x !== s) x.classList.remove('on'); }); s.classList.toggle('on'); s.dataset.seen = 1; once('meur-' + s.dataset.k, 10, s); checkGate(); }); },
+  gate(){ return $$('#pages .page.on .suit[data-seen]').length >= 4; }
+},
+/* ----- Escale 3 ----- */
+p_ma: {
+  say: 'Le Maroc bat des records. Combien de visiteurs en 2025 selon vous ?',
+  hint: 'Faites votre estimation puis validez',
+  html: `<h2>Le Maroc : un marché en pleine accélération</h2>
+  <div style="display:flex;gap:18px;margin-top:14px;width:900px">
+    <div class="game" style="flex:1"><span class="gtag">🎯 À VOUS DE DEVINER</span>
+      <h3>Combien de visiteurs le Maroc a-t-il accueillis en 2025 ?</h3>
+      <div class="slval"><span id="mv">10</span> millions</div>
+      <input type="range" id="mr" min="2" max="40" step="0.2" value="10" style="margin:10px 0 14px">
+      <button class="btn small" id="mok">Valider</button>
+      <div class="res" id="mres"></div>
+    </div>
+    <img src="assets/riad-maroc.jpg" alt="Patio d’un riad avec piscine à Marrakech" style="width:330px;height:226px;object-fit:cover;border-radius:22px;box-shadow:var(--shadow)">
+  </div>
+  <div class="grid2" style="margin-top:12px;width:900px">
+    <div class="stat hide" style="padding:12px 18px"><div class="n" data-to="19.8" data-dec="1" data-suf=" M">19,8 M</div><p>visiteurs en 2025 (+14 %), record historique après 17,4 M en 2024</p></div>
+    <div class="stat hide" style="padding:12px 18px"><div class="n" data-to="26" data-suf=" M">26 M</div><p>visiteurs visés en 2030, année de la Coupe du monde co-organisée</p></div>
+  </div>`,
+  init(el){
+    const r = el.querySelector('#mr'), v = el.querySelector('#mv');
+    const upd = () => { v.textContent = (+r.value).toFixed(1).replace('.', ',').replace(',0', ''); r.style.setProperty('--p', ((r.value - 2) / 38 * 100) + '%'); };
+    r.oninput = upd; upd();
+    el.querySelector('#mok').onclick = ev => {
+      const g = +r.value, diff = Math.abs(g - 19.8);
+      el.querySelector('#mres').innerHTML = (diff <= 2 ? '🎉 <b>Bravo, très proche !</b> ' : diff <= 6 ? '👏 <b>Pas loin !</b> ' : '😮 <b>Surprenant, non ?</b> ') + 'Le Maroc a accueilli <b>19,8 millions</b> de visiteurs en 2025.';
+      el.querySelector('#mres').classList.add('on'); r.disabled = true; ev.target.disabled = true; el.dataset.ok = 1;
+      el.querySelectorAll('.stat').forEach((s, i) => setTimeout(() => { s.classList.remove('hide'); countUp(s.querySelector('.n')); }, 200 + i * 300));
+      once('ma', diff <= 2 ? 30 : diff <= 6 ? 20 : 10, ev.target); checkGate();
+    };
+  },
+  gate(){ return !!$('#pages .page.on').dataset.ok; }
+},
+p_saison: {
+  say: 'Attention, piège ! Cliquez sur les mois que vous pensez être la haute saison à Marrakech.',
+  hint: 'Sélectionnez des mois puis vérifiez',
+  html: `<h2>Marrakech : quand est la haute saison ?</h2>
+  <div class="game" style="width:900px;margin-top:14px"><span class="gtag">🗓️ LE CALENDRIER DE MARRAKECH</span>
+    <h3>Sélectionnez les mois de haute saison, puis vérifiez.</h3>
+    <div class="months" id="months"></div>
+    <div style="display:flex;align-items:center;gap:16px"><button class="btn small" id="sok">Vérifier</button><div class="res" id="sres" style="margin:0"></div></div>
+  </div>
+  <div style="display:flex;gap:16px;margin-top:16px;width:900px">
+    <div class="card" style="flex:1"><h3 style="font-size:20px;margin-bottom:8px">📍 Les pôles majeurs</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${['Marrakech', 'Casablanca', 'Essaouira', 'Agadir'].map(c => '<span class="opt" style="cursor:default;padding:8px 14px;font-size:17px">' + c + '</span>').join('')}</div>
+      <p style="font-size:17px;margin-top:10px">Produit emblématique : le <b>riad</b>, très recherché par la clientèle internationale.</p></div>
+    <div class="note" style="flex:1.2"><div class="ico">🚀</div><div><b>La fenêtre d’opportunité :</b> une réglementation en cours de structuration (à vérifier ville par ville, module 2) et une concurrence peu professionnalisée, où les <b>gestionnaires formés montent vite</b>.</div></div>
+  </div>`,
+  init(el){
+    const M = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'], HIGH = [0, 1, 2, 3, 9, 10, 11];
+    const box = el.querySelector('#months');
+    box.innerHTML = M.map((m, i) => '<button class="mo" data-i="' + i + '">' + m + '<small></small></button>').join('');
+    box.querySelectorAll('.mo').forEach(b => b.onclick = () => { if (!el.dataset.ok) b.classList.toggle('sel'); });
+    el.querySelector('#sok').onclick = ev => {
+      if (el.dataset.ok) return;
+      let good = 0;
+      box.querySelectorAll('.mo').forEach(b => { const i = +b.dataset.i, h = HIGH.includes(i), s = b.classList.contains('sel');
+        if (h === s) good++; else b.classList.add('wrong');
+        b.classList.remove('sel'); b.classList.add(h ? 'high' : 'low'); b.querySelector('small').textContent = h ? 'haute' : 'creuse'; });
+      el.querySelector('#sres').innerHTML = (good >= 11 ? '🎉 <b>Parfait !</b> ' : good >= 8 ? '👏 <b>' + good + '/12 bien placés.</b> ' : '😮 <b>' + good + '/12.</b> ') + 'Haute saison d’<b>octobre à avril</b> ; l’été est la période creuse.';
+      el.querySelector('#sres').classList.add('on'); el.dataset.ok = 1; ev.target.style.display = 'none';
+      $('#escBubble').textContent = 'Saisonnalité inversée ! Appliquer la grille estivale française à Marrakech serait une erreur.';
+      once('saison', good >= 11 ? 30 : good >= 8 ? 20 : 10, el.querySelector('#sres')); checkGate();
+    };
+  },
+  gate(){ return !!$('#pages .page.on').dataset.ok; }
+},
+/* ----- Escale 4 ----- */
+p_hub: {
+  say: 'Quatre familles d’acteurs, et au centre, le gestionnaire. Cliquez sur chacun d’eux.',
+  hint: 'Découvrez les 4 acteurs pour continuer',
+  html: `<h2>Quatre acteurs, un chef d’orchestre</h2>
+  <div style="display:flex;gap:26px;align-items:center;width:960px">
+    <div class="hub">
+      <svg viewBox="0 0 520 420"><g stroke="#0B4F6C" stroke-width="3" stroke-dasharray="6 8" opacity=".35"><line x1="260" y1="210" x2="100" y2="80"/><line x1="260" y1="210" x2="420" y2="80"/><line x1="260" y1="210" x2="100" y2="340"/><line x1="260" y1="210" x2="420" y2="340"/></g></svg>
+      <div class="center"><div><span>🎼</span>LE<br>GESTIONNAIRE</div></div>
+      <button class="act" data-k="0" style="left:100px;top:80px"><span>🏡</span><b>Propriétaire</b></button>
+      <button class="act" data-k="1" style="left:420px;top:80px"><span>🧳</span><b>Voyageur</b></button>
+      <button class="act" data-k="2" style="left:100px;top:340px"><span>💻</span><b>Plateformes</b></button>
+      <button class="act" data-k="3" style="left:420px;top:340px"><span>🧹</span><b>Prestataires</b></button>
+    </div>
+    <div class="card" id="hubInfo" style="flex:1;min-height:250px;max-width:380px;display:flex;flex-direction:column;justify-content:center"><p style="font-size:19px;color:var(--muted);text-align:center">👈 Cliquez sur un acteur pour découvrir son rôle.</p></div>
+  </div>`,
+  init(el){
+    const I = [
+      ['🏡 Le propriétaire', 'Il apporte le logement et attend un <b>revenu</b> et une <b>tranquillité totale</b>. C’est le client du gestionnaire au même titre que le voyageur : reporting clair, bien entretenu, conseils.'],
+      ['🧳 Le voyageur', 'Il achète bien plus qu’un toit : une <b>expérience sans friction</b>, de la réservation au départ. Sa satisfaction devient un avis, le carburant de la visibilité.'],
+      ['💻 Les plateformes (OTA)', 'Airbnb, Booking, VRBO / Abritel : elles apportent la <b>demande</b> et prennent une <b>commission</b>. Les maîtriser est le cœur des modules 3 à 6.'],
+      ['🧹 Les prestataires', 'Ménage, blanchisserie, maintenance, photographe : ils assurent la <b>qualité physique</b> du séjour. Le gestionnaire les coordonne (module 7 pour l’automatiser).']
+    ];
+    el.querySelectorAll('.act').forEach(a => a.onclick = () => {
+      el.querySelectorAll('.act').forEach(x => x.classList.remove('on')); a.classList.add('on', 'seen');
+      const [t, d] = I[+a.dataset.k];
+      el.querySelector('#hubInfo').innerHTML = '<h3 style="font-size:25px;margin-bottom:10px">' + t + '</h3><p style="font-size:19px;line-height:1.45">' + d + '</p>';
+      once('hub-' + a.dataset.k, 10, a); checkGate();
+    });
+  },
+  gate(){ return $$('#pages .page.on .act.seen').length >= 4; }
+},
+p_mod: {
+  say: 'À vous de jouer : pour chaque situation, quel modèle d’exploitation conseillez-vous ?',
+  hint: 'Répondez aux 3 situations pour continuer',
+  html: `<h2>Trouvez le bon modèle d’exploitation</h2>
+  <p class="lead">Le bon modèle dépend du temps disponible, de la distance et de l’envie de déléguer.</p>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;width:920px" id="sits"></div>
+  <div class="card" id="modInfo" style="margin-top:14px;width:920px;min-height:96px;font-size:18px;line-height:1.42;color:var(--muted)">Choisissez un modèle pour chaque situation : l’explication s’affiche ici.</div>`,
+  init(el){
+    const MODS = ['Gérer soi-même', 'Co-hôte', 'Conciergerie'];
+    const D = [
+      ['🏠 J’habite à côté et j’ai du temps.', 0, '<b>Gérer soi-même</b> : le propriétaire-hôte fait tout (annonce, messages, accueils, ménages, tarifs). Il garde 100 % des revenus, hors commissions des plateformes, mais y consacre beaucoup de temps.'],
+      ['🤝 Je veux garder la main, mais être épaulé.', 1, '<b>Le co-hôte</b> : statut né sur Airbnb. Une personne de confiance gère tout ou partie (messages, accueil, calendrier), avec partage des versements possible sur la plateforme.'],
+      ['✈️ Je veux tout déléguer, je suis à distance.', 2, '<b>La conciergerie</b> : délégation complète à un professionnel (multi-plateformes, tarifs, accueil, ménage, avis). Elle vit de sa commission : c’est le modèle au cœur de cette formation.']
+    ];
+    const box = el.querySelector('#sits');
+    box.innerHTML = D.map((d, i) => '<div class="sit"><p>' + d[0] + '</p><div class="opts" id="so' + i + '">' + MODS.map(m => '<button class="opt">' + m + '</button>').join('') + '</div></div>').join('');
+    D.forEach((d, i) => gameOpts(el, '#so' + i, d[1], (good, b) => {
+      el.querySelector('#modInfo').style.color = 'var(--ink)';
+      el.querySelector('#modInfo').innerHTML = (good ? '✅ ' : '❌ Pas tout à fait. ') + d[2];
+      once('mod-' + i, good ? 20 : 5, b); checkGate();
+    }));
+  },
+  gate(){ return $$('#pages .page.on .opts[data-done]').length >= 3; }
+},
+p_remu: {
+  say: 'Jouez avec le simulateur : loyers, commission, nombre de biens. Voyez comment la conciergerie gagne sa vie.',
+  hint: 'Bougez au moins un curseur pour continuer',
+  html: `<h2>Comment la conciergerie se rémunère</h2>
+  <div class="grid3" style="width:900px;margin-top:10px">
+    <div class="stat" style="padding:12px"><div class="n" style="font-size:40px">20–25 %</div><p>le standard : commission HT des loyers générés</p></div>
+    <div class="stat" style="padding:12px"><div class="n" style="font-size:40px">15–30 %</div><p>la fourchette du marché selon les services</p></div>
+    <div class="stat" style="padding:12px"><div class="n" style="font-size:40px">18–28 %</div><p>le coût réel constaté, frais annexes inclus</p></div>
+  </div>
+  <div class="calc" style="width:900px;margin-top:14px">
+    <div class="game" style="padding:16px 22px"><span class="gtag">🧮 SIMULATEUR</span>
+      <label>Loyers d’un bien sur le mois <b id="vL">2 000 €</b></label><input type="range" id="rL" min="500" max="5000" step="100" value="2000">
+      <label>Commission de la conciergerie <b id="vC">20 %</b></label><input type="range" id="rC" min="15" max="30" step="1" value="20">
+      <label>Nombre de biens gérés <b id="vN">1</b></label><input type="range" id="rN" min="1" max="20" step="1" value="1">
+    </div>
+    <div class="flow">
+      <div class="line"><span>Loyers générés</span><b id="oL">2 000 €</b></div>
+      <div class="line c"><span>Commission facturée</span><b id="oC">400 €</b></div>
+      <div class="line p"><span>Le propriétaire perçoit</span><b id="oP">1 600 €</b></div>
+      <div class="line t"><span>Revenu mensuel de la conciergerie</span><b id="oT">400 €</b></div>
+    </div>
+  </div>
+  <p style="font-size:16px;color:var(--muted);margin-top:10px;width:900px">✕ Vigilance : le taux affiché ne dit pas tout (frais de ménage refacturés, mise en service, shooting photo). Certaines conciergeries préfèrent un forfait de 200 à 800 € par bien. Comparez toujours le <b>coût complet</b>.</p>`,
+  init(el){
+    const eur = v => Math.round(v).toLocaleString('fr-FR') + ' €';
+    const rL = el.querySelector('#rL'), rC = el.querySelector('#rC'), rN = el.querySelector('#rN');
+    const upd = (ev) => {
+      const L = +rL.value, C = +rC.value, N = +rN.value;
+      [[rL, 500, 5000], [rC, 15, 30], [rN, 1, 20]].forEach(([r, a, b]) => r.style.setProperty('--p', ((r.value - a) / (b - a) * 100) + '%'));
+      el.querySelector('#vL').textContent = eur(L); el.querySelector('#vC').textContent = C + ' %'; el.querySelector('#vN').textContent = N;
+      el.querySelector('#oL').textContent = eur(L); el.querySelector('#oC').textContent = eur(L * C / 100);
+      el.querySelector('#oP').textContent = eur(L * (1 - C / 100)); el.querySelector('#oT').textContent = eur(L * C / 100 * N);
+      if (ev) { el.dataset.ok = 1; checkGate(); if (N >= 10) { $('#escBubble').textContent = 'Avec ' + N + ' biens, ' + eur(L * C / 100 * N) + ' par mois récurrents : c’est la logique du portefeuille de mandats !'; once('remu10', 20, el.querySelector('#oT')); } }
+    };
+    [rL, rC, rN].forEach(r => r.oninput = upd); upd();
+  },
+  gate(){ return !!$('#pages .page.on').dataset.ok; }
+},
+/* ----- Escale 5 ----- */
+p_cycle: {
+  say: 'Toute l’activité tourne autour de ce cycle. Suivez les sept maillons, dans l’ordre.',
+  hint: 'Cliquez sur le maillon qui clignote',
+  guide: false,
+  html: `<div style="display:flex;gap:30px;align-items:flex-start">
+    <div style="width:420px">
+      <h2>Le cycle d’un séjour</h2>
+      <p class="lead" style="margin-top:6px">La colonne vertébrale du métier : un cycle qui se répète à chaque réservation. Suivez les maillons dans l’ordre.</p>
+      <div class="note" style="margin-top:16px"><div class="ico">⚠️</div><div><b>Chaque maillon compte :</b> un seul raté (ménage oublié, clé introuvable, réponse tardive) peut coûter un avis négatif durable.</div></div>
+      <div class="note" id="golden" style="margin-top:12px;background:var(--coral);display:none"><div class="ico">⭐</div><div style="color:#fff"><b style="color:#fff">Règle d’or :</b> le gestionnaire vend deux choses à la fois : une <b style="color:#fff">expérience impeccable au voyageur</b> et une <b style="color:#fff">tranquillité totale au propriétaire</b>.</div></div>
+    </div>
+    <div class="cycle" id="cyc"><div class="ring"></div><div class="mid" id="cmid"><h3>7 maillons</h3><p>Commencez par le maillon n° 1 qui clignote.</p></div></div>
+  </div>`,
+  init(el){
+    const C = [['📸', 'L’annonce', 'Photos soignées, description précise, tarification : la vitrine qui déclenche tout.'],
+      ['📅', 'La réservation', 'Réponse rapide aux demandes, confirmation, encaissement via la plateforme.'],
+      ['✉️', 'Le pré-séjour', 'Informations pratiques, instructions d’arrivée, ménage de préparation coordonné.'],
+      ['🔑', 'L’accueil', 'Remise des clés physique ou autonome (boîte à clés, serrure connectée), logement irréprochable.'],
+      ['🛋️', 'Le séjour', 'Disponibilité pour les demandes et imprévus : wifi, panne, bruit.'],
+      ['🧺', 'Départ & remise en état', 'Contrôle du logement, ménage, linge, signalement des dégradations.'],
+      ['⭐', 'L’avis', 'Sollicitation du commentaire, réponse publique : le carburant de la visibilité.']];
+    const box = el.querySelector('#cyc'); let nxt = 0;
+    C.forEach((c, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 7, x = 225 + 178 * Math.cos(a), y = 225 + 178 * Math.sin(a);
+      const b = document.createElement('button'); b.className = 'node' + (i === 0 ? ' next' : ''); b.style.left = x + 'px'; b.style.top = y + 'px';
+      b.innerHTML = '<span>' + c[0] + '</span><small>' + (i + 1) + '</small>'; box.appendChild(b);
+      b.onclick = () => {
+        if (i > nxt) { el.querySelector('#cmid').innerHTML = '<h3>Pas si vite !</h3><p>Suivez l’ordre : le maillon n° ' + (nxt + 1) + ' d’abord.</p>'; return; }
+        box.querySelectorAll('.node').forEach(n => n.classList.remove('on')); b.classList.add('on', 'seen'); b.classList.remove('next');
+        el.querySelector('#cmid').innerHTML = '<h3>' + (i + 1) + ' · ' + c[1] + '</h3><p>' + c[2] + '</p>';
+        if (i === nxt) { nxt++; once('cyc-' + i, 10, b); const n = box.querySelectorAll('.node')[nxt]; if (n) n.classList.add('next'); }
+        if (nxt >= 7) { el.querySelector('#golden').style.display = 'flex'; el.dataset.ok = 1; checkGate(); }
+      };
+    });
+  },
+  gate(){ return !!$('#pages .page.on').dataset.ok; }
+},
+p_missions: {
+  say: 'Les missions au quotidien, puis les compétences qui font la différence. Explorez les deux onglets !',
+  hint: 'Explorez au moins 3 éléments dans chaque onglet',
+  html: `<h2>Missions et compétences du gestionnaire</h2>
+  <div class="tabs"><button class="tab on" data-t="0">🗂️ Les missions au quotidien</button><button class="tab" data-t="1">💡 Les compétences qui comptent</button></div>
+  <div style="display:flex;gap:18px;width:900px">
+    <div class="chips" id="chips" style="width:330px"></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <div class="card" id="chipInfo" style="min-height:150px;font-size:20px;line-height:1.45;display:flex;align-items:center">👈 Cliquez sur un élément de la liste.</div>
+      <div class="note" id="chipNote"></div>
+    </div>
+  </div>`,
+  init(el){
+    const T = [
+      [['📣', 'Commercialisation', 'Présence <b>multi-plateformes</b>, qualité des annonces : la vitrine toujours au niveau.'],
+       ['📈', 'Tarification', 'Ajuster les prix à la <b>saison</b> et à la <b>demande</b> : le module 8 y consacre une méthode complète.'],
+       ['🧹', 'Opérations', 'Planning des ménages, stocks de linge et consommables, <b>maintenance</b>.'],
+       ['🤝', 'Relation propriétaires', '<b>Reporting</b> des revenus, conseils d’amélioration du bien : la confiance se cultive.'],
+       ['📑', 'Administratif', 'Contrats, <b>taxe de séjour</b>, obligations déclaratives : la conformité au quotidien.']],
+      [['⚡', 'Réactivité', 'Répondre <b>en moins d’une heure</b> : le standard des plateformes, dès le module 4.'],
+       ['🗓️', 'Organisation', 'Des <b>plannings sans faille</b> : la condition pour gérer plusieurs biens sereinement.'],
+       ['🛎️', 'Sens du service', 'L’art de recevoir : la matière première des <b>avis 5 étoiles</b>.'],
+       ['📱', 'Aisance digitale', 'Plateformes, <b>channel manager</b>, outils de données : tout le quotidien est outillé.'],
+       ['📊', 'Culture du chiffre', 'Taux d’occupation, prix moyen, revenus par bien : <b>piloter, pas subir</b>.']]];
+    const NOTES = ['<div class="ico">🧵</div><div><b>Le fil rouge :</b> chaque mission alimente les autres. Une annonce soignée nourrit les prix, qui nourrissent le reporting.</div>',
+      '<div class="ico">🌱</div><div><b>Bonne nouvelle :</b> aucune de ces compétences n’est innée. Cette formation les construit une à une, module après module.</div>'];
+    let tab = 0;
+    const draw = () => {
+      el.querySelector('#chips').innerHTML = T[tab].map((c, i) => '<button class="chipb' + (st.seen['mis-' + tab + '-' + i] ? ' seen' : '') + '" data-i="' + i + '"><span>' + c[0] + '</span>' + c[1] + '</button>').join('');
+      el.querySelector('#chipNote').innerHTML = NOTES[tab];
+      el.querySelector('#chipInfo').innerHTML = '👈 Cliquez sur un élément de la liste.';
+      el.querySelectorAll('.chipb').forEach(b => b.onclick = () => {
+        el.querySelectorAll('.chipb').forEach(x => x.classList.remove('on')); b.classList.add('on', 'seen');
+        const c = T[tab][+b.dataset.i]; el.querySelector('#chipInfo').innerHTML = '<div><h3 style="font-size:25px;margin-bottom:8px">' + c[0] + ' ' + c[1] + '</h3>' + c[2] + '</div>';
+        el.dataset['t' + tab] = (+(el.dataset['t' + tab] || 0)) | (1 << +b.dataset.i);
+        once('mis-' + tab + '-' + b.dataset.i, 5, b); checkGate();
+      });
+    };
+    el.querySelectorAll('.tab').forEach(t => t.onclick = () => { tab = +t.dataset.t; el.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t)); draw(); });
+    draw();
+  },
+  gate(){ const el = $('#pages .page.on'); const c = m => { let n = 0; while (m) { n += m & 1; m >>= 1; } return n; };
+    return c(+(el.dataset.t0 || 0)) >= 3 && c(+(el.dataset.t1 || 0)) >= 3; }
+},
+/* ----- Escale 6 ----- */
+p_synth: {
+  say: 'Quatre idées fortes à retenir. Retournez chaque carte pour vérifier que vous les maîtrisez.',
+  hint: 'Retournez les 4 cartes pour continuer',
+  html: `<h2>Ce que vous retenez de ce module</h2>
+  <div class="grid2" style="margin-top:16px;width:900px">
+    <div class="reveal" data-k="s1" style="height:190px"><div class="in"><div class="f"><small>IDÉE FORTE 1</small><h3>🛎️ Un métier d’exploitation</h3><small style="color:var(--muted)">Cliquez pour retourner</small></div><div class="bk">La LCD n’est pas un placement passif : durée courte, service hôtelier, prix à la nuit. C’est ce travail qui crée l’écart de revenus, et le métier de gestionnaire.</div></div></div>
+    <div class="reveal" data-k="s2" style="height:190px"><div class="in"><div class="f"><small>IDÉE FORTE 2</small><h3>🗼 France : le marché des pros</h3><small style="color:var(--muted)">Cliquez pour retourner</small></div><div class="bk">2e marché mondial, mais régulé (loi Le Meur : 90/120 nuits, fiscalité 30/50 %, DPE) : l’avantage va à ceux qui maîtrisent les règles.</div></div></div>
+    <div class="reveal" data-k="s3" style="height:190px"><div class="in"><div class="f"><small>IDÉE FORTE 3</small><h3>🕌 Maroc : la fenêtre</h3><small style="color:var(--muted)">Cliquez pour retourner</small></div><div class="bk">Records touristiques (19,8 M en 2025), cap 2030, saisonnalité inversée à Marrakech, concurrence peu structurée : les gestionnaires formés montent vite.</div></div></div>
+    <div class="reveal" data-k="s4" style="height:190px"><div class="in"><div class="f"><small>IDÉE FORTE 4</small><h3>🔁 Deux clients, un cycle</h3><small style="color:var(--muted)">Cliquez pour retourner</small></div><div class="bk">Le métier tourne autour du cycle du séjour, répété sans fausse note, au service de deux clients à la fois : le voyageur et le propriétaire.</div></div></div>
+  </div>`,
+  init(el){ el.querySelectorAll('.reveal').forEach(r => r.onclick = () => { r.classList.toggle('on'); r.dataset.seen = 1; once('syn-' + r.dataset.k, 10, r); checkGate(); }); },
+  gate(){ return $$('#pages .page.on .reveal[data-seen]').length >= 4; }
+},
+p_quiz: {
+  say: 'Dix questions pour valider le module. Il faut 7 bonnes réponses : vous pouvez repasser autant que vous voulez.',
+  hint: 'Obtenez au moins 7/10 pour valider l’escale',
+  html: `<div class="qz" id="qz"></div>`,
+  init(el){ quiz(el.querySelector('#qz')); },
+  gate(){ return !!$('#pages .page.on').dataset.ok; }
+}
+};
+
+/* ================= QUIZ ================= */
+const QUIZ = [
+  {q:"La location courte durée (meublé de tourisme) se définit comme…",
+   o:["La location vide d'un logement pour au moins un an","La location d'un logement meublé, pour de courts séjours, à une clientèle de passage qui n'y élit pas domicile","La sous-location d'une chambre chez l'habitant uniquement"],ok:1,
+   fb:"C'est la définition du meublé de tourisme ; la durée, le service et le revenu à la nuitée la distinguent de la location classique."},
+  {q:"En France, la location de sa résidence principale en courte durée est limitée à…",
+   o:["90 nuits partout en France","120 nuits par an, que certaines communes peuvent abaisser à 90 depuis 2025","365 nuits sans restriction"],ok:1,
+   fb:"Le plafond national reste 120 nuits ; la loi Le Meur permet aux communes de le réduire à 90 — Paris, Lyon, Bordeaux et Nice l'ont fait."},
+  {q:"En 2025, le Maroc a accueilli environ…",
+   o:["5 millions de visiteurs","12 millions de visiteurs","19,8 millions de visiteurs, un record historique"],ok:2,
+   fb:"Record 2025 : 19,8 millions (+14 % vs 2024), avec un objectif de 26 millions en 2030, année de la Coupe du monde co-organisée."},
+  {q:"Depuis 2025, l'abattement fiscal micro-BIC d'un meublé de tourisme non classé est de…",
+   o:["30 %, avec un plafond de 15 000 € de recettes","50 %, avec un plafond de 77 700 €","71 %, sans plafond"],ok:0,
+   fb:"La loi Le Meur a abaissé l'abattement des non classés à 30 % (15 000 €) ; le meublé classé conserve 50 % (77 700 €)."},
+  {q:"Un propriétaire vivant à l'étranger veut louer son appartement de Marrakech sans s'en occuper. Le modèle adapté est…",
+   o:["La gestion autonome","Le co-hôte occasionnel","La conciergerie, en délégation complète contre commission"],ok:2,
+   fb:"La distance rend la gestion autonome impossible ; la conciergerie prend tout en charge contre 20 à 25 % des loyers."},
+  {q:"Un particulier veut continuer à gérer ses tarifs mais déléguer messages et accueils. La formule la plus adaptée est…",
+   o:["Le co-hôte","La vente du bien","La location longue durée"],ok:0,
+   fb:"Le co-hôte permet une délégation partielle et souple, avec partage des versements possible directement sur la plateforme."},
+  {q:"Un bien génère 2 000 € de loyers dans le mois ; la conciergerie applique 20 % de commission. Elle facture…",
+   o:["200 €","400 €","600 €"],ok:1,
+   fb:"20 % de 2 000 € = 400 € ; le propriétaire perçoit 1 600 € sans aucune gestion."},
+  {q:"Juste après le départ d'un voyageur, les deux priorités du gestionnaire sont…",
+   o:["Republier l'annonce et changer les photos","Contrôler le logement (ménage, linge, dégradations) et solliciter l'avis du voyageur","Baisser les prix et fermer le calendrier"],ok:1,
+   fb:"La remise en état conditionne le séjour suivant ; l'avis alimente la visibilité de l'annonce sur les plateformes."},
+  {q:"Un gestionnaire applique à Marrakech la grille tarifaire estivale qui fonctionne en France. Pourquoi est-ce une erreur ?",
+   o:["Les prix doivent être identiques toute l'année","La saisonnalité y est souvent inversée : à Marrakech, la haute saison court d'octobre à avril et l'été est creux","Le dirham interdit les variations de prix"],ok:1,
+   fb:"Chaque marché a ses courbes : caler ses prix sur la saisonnalité locale est un fondamental — l'été marrakchi se travaille en tarifs attractifs."},
+  {q:"Pourquoi la loi Le Meur renforce-t-elle, paradoxalement, l'intérêt d'une gestion professionnelle ?",
+   o:["Elle interdit la location courte durée aux particuliers","Elle supprime les commissions des plateformes","Elle complexifie les règles (classement, DPE, enregistrement, fiscalité) : ceux qui les maîtrisent transforment la contrainte en avantage compétitif"],ok:2,
+   fb:"Classement (50 % vs 30 % d'abattement), DPE, quotas, déclarations : la conformité devient un savoir-faire — donc un argument des gestionnaires formés."}
+];
+const typo = s => s.replace(/'/g, '’');
+function quiz(box){
+  let i = 0, score = 0, sel = -1, answered = false;
+  const draw = () => {
+    if (i >= QUIZ.length) return result();
+    const q = QUIZ[i]; sel = -1; answered = false;
+    box.innerHTML = '<div class="qh"><b style="font-family:var(--fh);font-size:19px">Question ' + (i + 1) + '/10</b><div class="prog"><div style="width:' + (i / 10 * 100) + '%"></div></div><span style="font-weight:800;color:var(--sea2)">✓ ' + score + '</span></div>' +
+      '<h3>' + typo(q.q) + '</h3><div class="ans">' + q.o.map((o, j) => '<button data-j="' + j + '"><em>' + 'ABC'[j] + '</em>' + typo(o) + '</button>').join('') + '</div>' +
+      '<div class="fb" id="qfb"></div><div style="margin-top:14px"><button class="btn small" id="qv" disabled>Valider</button></div>';
+    box.querySelectorAll('.ans button').forEach(b => b.onclick = () => { if (answered) return; sel = +b.dataset.j;
+      box.querySelectorAll('.ans button').forEach(x => x.classList.toggle('sel', x === b)); box.querySelector('#qv').disabled = false; });
+    box.querySelector('#qv').onclick = ev => {
+      if (!answered) {
+        answered = true; const good = sel === q.ok; if (good) score++;
+        box.querySelectorAll('.ans button').forEach((x, j) => { x.classList.remove('sel'); if (j === q.ok) x.classList.add('good'); else if (j === sel) x.classList.add('bad'); });
+        const fb = box.querySelector('#qfb'); fb.className = 'fb on ' + (good ? 'ok' : 'ko'); fb.innerHTML = (good ? '✅ <b>Bonne réponse !</b> ' : '❌ <b>Pas tout à fait.</b> ') + typo(q.fb);
+        if (good) once('quiz-' + i, 20, ev.target);
+        ev.target.textContent = i < 9 ? 'Question suivante ›' : 'Voir mon résultat';
+      } else { i++; draw(); }
+    };
+  };
+  const result = () => {
+    const pass = score >= 7; st.quizBest = Math.max(st.quizBest, score); save();
+    box.innerHTML = '<div style="display:flex;gap:30px;align-items:center;margin-top:20px">' +
+      '<div style="width:230px;height:230px;border-radius:50%;background:conic-gradient(' + (pass ? 'var(--ok)' : 'var(--coral)') + ' ' + score * 36 + 'deg,#e3d6bd 0);display:grid;place-items:center;flex:none"><div style="width:180px;height:180px;border-radius:50%;background:var(--sand);display:grid;place-items:center;text-align:center"><div><div style="font-family:var(--fh);font-size:62px;font-weight:800;color:var(--ocean);line-height:1">' + score + '<span style="font-size:30px">/10</span></div><small style="font-size:16px;color:var(--muted)">bonnes réponses</small></div></div></div>' +
+      '<div style="max-width:520px"><h2 style="font-size:36px">' + (pass ? '🏆 Module validé !' : 'Encore un petit effort !') + '</h2><p class="lead" style="margin:10px 0 18px">' +
+      (pass ? 'Vous avez obtenu le badge <b>Explorateur de la LCD</b>. Cliquez sur « Valider l’escale » pour obtenir votre dernier tampon.' : 'Il faut au moins <b>7 bonnes réponses</b>. Relisez les explications et repassez le quiz : les tentatives sont illimitées.') +
+      '</p><button class="btn sea small" id="qr">↺ Repasser le quiz</button></div></div>';
+    box.querySelector('#qr').onclick = () => { i = 0; score = 0; $('#escGuide').src = 'assets/guide-montre.png'; $('#escBubble').textContent = 'C’est reparti ! Prenez le temps de lire chaque question.'; draw(); };
+    if (pass) { box.closest('.page').dataset.ok = 1; confetti(60); $('#escGuide').src = 'assets/guide-bravo.png'; $('#escBubble').textContent = 'Félicitations, ' + score + '/10 ! Validez l’escale pour compléter votre passeport.'; }
+    else $('#escBubble').textContent = 'Pas de souci, on repasse ! Les explications vous aideront.';
+    checkGate();
+  };
+  draw();
+}
+
+/* ================= FIN + PODCAST ================= */
+function goEnd(){
+  show('s-end'); confetti(90);
+}
+const pod = $('#podAudio'), fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+$('#eq').innerHTML = '<i></i>'.repeat(28);
+let eqT = 0;
+$('#podPlay').onclick = () => { if (pod.paused) pod.play(); else pod.pause(); };
+pod.addEventListener('play', () => { $('#podPlay').textContent = '❚❚'; once('podcast', 30, $('#podPlay'));
+  clearInterval(eqT); eqT = setInterval(() => $$('#eq i').forEach(i => i.style.height = (15 + Math.random() * 85) + '%'), 180); });
+pod.addEventListener('pause', () => { $('#podPlay').textContent = '▶'; clearInterval(eqT); $$('#eq i').forEach(i => i.style.height = '20%'); });
+pod.addEventListener('timeupdate', () => { $('#podBar').style.width = (pod.currentTime / pod.duration * 100 || 0) + '%'; $('#podTime').textContent = fmt(pod.currentTime) + ' / ' + fmt(pod.duration); });
+pod.addEventListener('loadedmetadata', () => $('#podTime').textContent = '0:00 / ' + fmt(pod.duration));
+$('#podTrack').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); pod.currentTime = (e.clientX - r.left) / r.width * pod.duration; };
+$('#endMap').onclick = () => goMap();
+$('#endRestart').onclick = () => { if (confirm('Recommencer le voyage depuis le début ? Vos tampons et vos miles seront remis à zéro.')) { localStorage.removeItem(SAVE_KEY); location.reload(); } };
+
+renderStamps();
+</script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon 2 · Vingt-cinq minutes sur un trottoir — Gérer les conflits clients</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Roboto:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17171A; --ink2:#26262b; --grey:#6C6C72; --grey2:#9A9AA0; --line:#DADADE; --paper:#F5F5F6;
+  --sand:#C8A96A; --sand2:#a88a4e; --cream:#FBF8F1;
+  --ok:#2E9E6B; --mid:#D9A23B; --ko:#D2493F;
+  --ft:'Jost','Gill Sans','Segoe UI',sans-serif; --fb:'Roboto','Segoe UI',Arial,sans-serif; --fq:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0b0d;overflow:hidden}
+body{font-family:var(--fb);color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0b0d}
+#stage{width:1280px;height:720px;position:relative;overflow:hidden;background:#111;transform-origin:center center;flex:none}
+.screen{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
+.screen.on{opacity:1;pointer-events:auto}
+.kicker{font-family:var(--ft);font-weight:500;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--sand)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;font-family:var(--ft);font-weight:500;font-size:20px;
+  background:var(--sand);color:var(--ink);transition:transform .15s,background .2s,box-shadow .2s;box-shadow:0 10px 26px rgba(200,169,106,.28)}
+.btn:hover{transform:translateY(-2px);background:#d6b97c}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn.dark:hover{background:#2c2c31}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.small{padding:11px 22px;font-size:17px}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;display:grid;place-items:center;backdrop-filter:blur(6px);transition:background .2s}
+.iconbtn:hover{background:rgba(255,255,255,.26)}
+
+/* ---------- COUVERTURE ---------- */
+#s-cover .bg{position:absolute;inset:0;background:url(assets/comptoir.jpg) 70% center/cover;filter:grayscale(.25) contrast(1.05);transform:scale(1.04);animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translateX(-20px)}}
+#s-cover .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,13,.96) 0%,rgba(11,11,13,.86) 38%,rgba(11,11,13,.2) 72%,rgba(11,11,13,0) 100%)}
+.cover-in{position:absolute;left:80px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.cover-in .formation{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:34px}
+.cover-in h1{font-family:var(--ft);font-weight:300;font-size:62px;line-height:1.02;margin:16px 0 22px}
+.cover-in h1 em{font-style:normal;color:var(--sand)}
+.cover-in p{font-size:20px;line-height:1.5;color:rgba(255,255,255,.82);max-width:520px}
+.cover-meta{display:flex;gap:26px;margin:26px 0 38px;font-size:16px;color:rgba(255,255,255,.7)}
+.cover-meta b{color:#fff;font-weight:500}
+.sound-hint{margin-top:20px;font-size:14px;color:rgba(255,255,255,.5)}
+
+/* ---------- BRIEFING ---------- */
+#s-brief{background:#0f0f11}
+#s-brief .bgblur{position:absolute;inset:-30px;background:url(assets/client-bras.jpg) center/cover;filter:blur(18px) brightness(.35) grayscale(.4)}
+.profile{position:absolute;left:60px;top:60px;width:440px;height:600px;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(24px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.profile img{position:absolute;height:100%;left:-215px;top:0;filter:saturate(.9)}
+.profile .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 26px;background:linear-gradient(transparent,rgba(10,10,12,.92));color:#fff}
+.profile .cap b{font-family:var(--ft);font-weight:400;font-size:34px;display:block}
+.profile .cap small{font-size:15px;color:rgba(255,255,255,.75)}
+.tags{position:absolute;left:24px;top:24px;display:flex;flex-direction:column;gap:8px}
+.tags span{background:rgba(255,255,255,.92);color:var(--ink);font-size:14px;font-weight:500;padding:7px 13px;border-radius:999px;opacity:0;transform:translateX(-14px);transition:all .5s}
+.tags span.in{opacity:1;transform:none}
+.tags span.red{background:var(--ko);color:#fff}
+.brief-r{position:absolute;left:540px;top:60px;width:680px}
+.card{background:#fff;border-radius:20px;padding:26px 30px;box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0;transform:translateY(20px);transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.in{opacity:1!important;transform:none!important}
+.card h3{font-family:var(--ft);font-weight:500;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ko);margin-bottom:16px}
+.tl{position:relative;height:118px;margin:4px 6px 0}
+.tl .axis{position:absolute;left:0;right:0;top:22px;height:5px;border-radius:3px;background:#ececef}
+.tl .fill{position:absolute;left:0;top:22px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--mid),var(--ko));width:0;transition:width 2.2s ease}
+.tl .m{position:absolute;top:34px;font-size:11px;letter-spacing:.12em;color:var(--grey2);transform:translateX(-50%)}
+.tl .ev{position:absolute;top:10px;transform:translateX(-50%);text-align:center;width:180px;opacity:0;transition:opacity .5s}
+.tl .ev i{display:block;margin:0 auto;width:28px;height:28px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tl .ev b{display:block;margin-top:24px;font-size:12px;letter-spacing:.14em;color:var(--grey)}
+.tl .ev span{display:block;font-size:15px;line-height:1.3;color:var(--ink2);margin-top:2px}
+.tl .ev.now span{color:var(--ko);font-weight:700}
+.tl .ev.now i{animation:ping 1.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(210,73,63,.55)}100%{box-shadow:0 0 0 16px rgba(210,73,63,0)}}
+.mission{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.mission div{background:var(--paper);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.35;color:var(--ink2)}
+.mission div b{display:block;font-family:var(--ft);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand2);margin-bottom:4px}
+.coachcard{margin-top:18px;display:flex;gap:18px;align-items:flex-start}
+.avatar{width:62px;height:62px;border-radius:50%;background:url(assets/coach.jpg) center 20%/cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--sand)}
+.coachcard .who{font-family:var(--ft);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand2)}
+.coachcard p{font-size:18px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.brief-go{position:absolute;right:60px;bottom:52px;opacity:0;transition:opacity .6s}
+
+/* ---------- SCÈNE ---------- */
+#s-scene{background:#000}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% center;opacity:0;transition:opacity .7s ease;transform:scale(1.03)}
+.ph.show{opacity:1;animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1.03)}to{transform:scale(1.07) translateY(-6px)}}
+.ph.office{object-position:center;filter:grayscale(1) brightness(.75)}
+.shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 42%,rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 90px)}
+.hud{position:absolute;left:0;right:0;top:0;height:70px;display:flex;align-items:center;gap:14px;padding:0 22px;z-index:5}
+.phases{display:flex;gap:6px}
+.phases span{font-family:var(--ft);font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.55);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);transition:all .4s}
+.phases span.on{background:var(--sand);color:var(--ink);font-weight:500}
+.phases span.done{color:rgba(255,255,255,.85)}
+.phases span.done::before{content:"✓ ";color:var(--sand)}
+.flight{margin-left:6px;font-size:14px;color:#fff;background:rgba(255,255,255,.1);padding:7px 14px;border-radius:999px;transition:background .4s}
+.flight.ok{background:rgba(46,158,107,.85)}
+.flight.warn{background:rgba(217,162,59,.9);color:var(--ink)}
+.hud .sp{flex:1}
+.trust{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);border-radius:16px;padding:8px 16px 8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3);position:relative}
+.trust .wx{font-size:30px;width:38px;text-align:center;transition:transform .4s}
+.trust .wx.pop{animation:wpop .6s}
+@keyframes wpop{50%{transform:scale(1.35) rotate(-8deg)}}
+.trust small{display:block;font-family:var(--ft);font-weight:500;font-size:11px;letter-spacing:.2em;color:var(--grey)}
+.trust b{font-family:var(--ft);font-weight:500;font-size:26px;line-height:1}
+.trust .bar{width:120px;height:6px;border-radius:3px;background:#ececef;margin-top:5px;overflow:hidden}
+.trust .bar i{display:block;height:100%;border-radius:3px;transition:width .9s ease,background .9s}
+.delta{position:absolute;right:16px;top:58px;font-family:var(--ft);font-weight:600;font-size:26px;opacity:0;pointer-events:none}
+.delta.go{animation:dl 1.6s ease forwards}
+@keyframes dl{0%{opacity:0;transform:translateY(-10px)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.carnet-btn{display:flex;align-items:center;gap:8px;color:#fff;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;font-size:14px;transition:background .2s}
+.carnet-btn:hover{background:rgba(255,255,255,.24)}
+.carnet-btn.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.rep{position:absolute;right:22px;top:80px;font-family:var(--ft);font-size:13px;letter-spacing:.16em;color:rgba(255,255,255,.7);z-index:5}
+
+.bubble{position:absolute;right:40px;top:118px;width:540px;background:#fff;border-radius:22px;padding:22px 28px 24px;box-shadow:0 22px 50px rgba(0,0,0,.4);
+  opacity:0;transform:translateY(-14px) scale(.98);transition:all .45s cubic-bezier(.2,.8,.2,1);z-index:4}
+.bubble.show{opacity:1;transform:none}
+.bubble .who{font-family:var(--ft);font-weight:500;font-size:13px;letter-spacing:.2em;color:var(--ko);text-transform:uppercase}
+.bubble.me .who{color:var(--sand2)}
+.bubble.narr .who{color:var(--grey)}
+.bubble q{display:block;font-family:var(--fq);font-weight:500;font-size:25px;line-height:1.32;color:var(--ink);margin-top:8px;quotes:none}
+.bubble.narr q{font-family:var(--fb);font-size:20px;line-height:1.45}
+.bubble .did{font-style:italic;font-size:15px;color:var(--grey);margin-top:10px;min-height:18px;opacity:0;transition:opacity .5s}
+.bubble .did.in{opacity:1}
+.bubble::after{content:"";position:absolute;left:-12px;top:44px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.bubble.narr::after,.bubble.me::after{display:none}
+.voicebtn{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--paper);font-size:14px;display:none;place-items:center}
+.voicebtn.has{display:grid}
+
+.notepad{position:absolute;right:40px;bottom:34px;width:540px;background:var(--cream);border-radius:6px 6px 18px 18px;padding:34px 26px 18px;
+  box-shadow:0 22px 50px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 33px,rgba(23,23,26,.06) 33px 34px);
+  opacity:0;transform:translateY(30px);transition:all .5s cubic-bezier(.2,.8,.2,1);z-index:4}
+.notepad.show{opacity:1;transform:none}
+.notepad::before{content:"";position:absolute;left:14px;right:14px;top:10px;height:10px;background:radial-gradient(circle,#0b0b0d 3px,transparent 4px) 0 0/22px 10px repeat-x;opacity:.75}
+.notepad .ttl{font-family:var(--ft);font-weight:500;font-size:13px;letter-spacing:.2em;color:var(--grey);margin-bottom:8px}
+.opt{display:flex;gap:14px;width:100%;text-align:left;padding:12px 12px;border-radius:12px;font-size:16.5px;line-height:1.42;color:var(--ink2);transition:background .2s,transform .2s,opacity .3s}
+.opt:hover{background:rgba(200,169,106,.16);transform:translateX(4px)}
+.opt kbd{flex:none;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--sand);color:var(--sand2);font-family:var(--ft);font-weight:500;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.notepad.locked .opt{pointer-events:none}
+.notepad.locked .opt:not(.pick){opacity:.25}
+.opt.pick{background:rgba(200,169,106,.22)}
+
+.coach{position:absolute;right:40px;bottom:34px;width:540px;background:#fff;border-radius:20px;padding:22px 26px 20px;box-shadow:0 22px 50px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(30px);transition:all .5s cubic-bezier(.2,.8,.2,1);z-index:4;pointer-events:none}
+.coach.show{opacity:1;transform:none;pointer-events:auto}
+.coach .top{display:flex;gap:14px;align-items:center}
+.coach .avatar{width:52px;height:52px}
+.coach .who{font-family:var(--ft);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand2)}
+.verdict{display:inline-block;margin-top:3px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
+.verdict.v3{background:var(--ok)}.verdict.v2{background:var(--mid)}.verdict.v1{background:var(--ko)}
+.coach p{font-size:17px;line-height:1.5;color:var(--ink2);margin:12px 0 14px}
+.coach .row{display:flex;align-items:center;gap:10px}
+.notion-chip{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);background:var(--paper);padding:9px 14px;border-radius:12px;transition:background .2s;text-align:left}
+.notion-chip:hover{background:#ebebee}
+.notion-chip span{color:var(--sand2);font-weight:700}
+.coach .row .btn{margin-left:auto}
+
+/* ---------- MODALE NOTION ---------- */
+.modal{position:absolute;inset:0;background:rgba(8,8,10,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.on{opacity:1;pointer-events:auto}
+.fiche{width:620px;background:#fff;border-radius:24px;padding:34px 40px 30px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(16px) rotate(-.6deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.modal.on .fiche{transform:none}
+.fiche .kicker{color:var(--sand2)}
+.fiche h2{font-family:var(--ft);font-weight:400;font-size:34px;line-height:1.1;margin:10px 0 14px}
+.fiche p{font-size:18px;line-height:1.55;color:var(--ink2)}
+.fiche .say{margin-top:18px;background:var(--cream);border-left:4px solid var(--sand);border-radius:0 12px 12px 0;padding:14px 18px;font-family:var(--fq);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink)}
+.fiche .say small{display:block;font-family:var(--fb);font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
+.fiche .x{position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--paper);font-size:18px}
+.fiche .stamp{position:absolute;right:76px;top:22px;font-family:var(--ft);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:4px 10px;transform:rotate(8deg)}
+.carnet{width:1000px;max-height:620px;background:#fff;border-radius:24px;padding:32px 36px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.carnet h2{font-family:var(--ft);font-weight:400;font-size:32px;margin:6px 0 18px}
+.carnet .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.carnet .grid button{text-align:left;background:var(--paper);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.3;min-height:66px;transition:background .2s}
+.carnet .grid button:hover{background:#ebebee}
+.carnet .grid button small{display:block;font-size:11px;letter-spacing:.12em;color:var(--sand2);font-weight:700;margin-bottom:3px}
+.carnet .grid button.locked{color:var(--grey2);pointer-events:none;background:#f9f9fa}
+.carnet .grid button.locked small{color:var(--grey2)}
+.carnet .x{position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--paper);font-size:18px}
+
+/* ---------- FIN ---------- */
+#s-end{background:#0f0f11;color:#fff}
+#s-end .ph2{position:absolute;right:0;top:0;width:760px;height:720px;object-fit:cover;object-position:35% center}
+#s-end .veil{position:absolute;inset:0;background:linear-gradient(90deg,#0f0f11 0%,#0f0f11 44%,rgba(15,15,17,.55) 62%,rgba(15,15,17,0) 80%)}
+.end-in{position:absolute;left:80px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
+.end-in h1{font-family:var(--ft);font-weight:300;font-size:56px;line-height:1.05;margin:14px 0 18px}
+.end-in p{font-size:19px;line-height:1.55;color:rgba(255,255,255,.82)}
+.score-big{display:flex;align-items:center;gap:18px;margin:26px 0 32px}
+.score-big .wx{font-size:54px}
+.score-big b{font-family:var(--ft);font-weight:300;font-size:64px;line-height:1}
+.score-big small{display:block;font-size:13px;letter-spacing:.2em;color:rgba(255,255,255,.6)}
+.end-in .btns{display:flex;gap:12px}
+
+/* ---------- DÉBRIEFING ---------- */
+#s-debrief{background:var(--paper)}
+.deb-head{position:absolute;left:60px;right:60px;top:38px;display:flex;align-items:flex-end;gap:20px}
+.deb-head h2{font-family:var(--ft);font-weight:400;font-size:38px;line-height:1.05}
+.deb-head .sp{flex:1}
+.pill{background:#fff;border-radius:14px;padding:10px 16px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.pill b{font-family:var(--ft);font-weight:500;font-size:22px;margin-right:4px}
+.deb-list{position:absolute;left:60px;right:60px;top:122px;bottom:96px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+.drow{background:#fff;border-radius:16px;padding:12px 16px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 4px 14px rgba(0,0,0,.05);cursor:pointer;transition:transform .2s,box-shadow .2s;opacity:0;transform:translateY(10px)}
+.drow:hover{box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.drow .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--ft);font-weight:600;color:#fff;font-size:15px}
+.drow .n.v3{background:var(--ok)}.drow .n.v2{background:var(--mid)}.drow .n.v1{background:var(--ko)}
+.drow .t{font-size:14px;line-height:1.38;color:var(--ink2)}
+.drow .t small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:2px}
+.drow .t em{font-style:normal;color:var(--sand2);font-weight:700}
+.drow .pts{margin-left:auto;font-family:var(--ft);font-weight:600;font-size:16px;flex:none}
+.deb-foot{position:absolute;left:60px;right:60px;bottom:28px;display:flex;align-items:center;gap:12px}
+.deb-foot .hint{font-size:14px;color:var(--grey)}
+.deb-foot .sp{flex:1}
+
+.topright{position:absolute;left:22px;bottom:20px;display:flex;gap:10px;z-index:30}
+#soundBtn.off{opacity:.55}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+  <!-- COUVERTURE -->
+  <section class="screen on" id="s-cover">
+    <div class="bg"></div><div class="veil"></div>
+    <div class="cover-in">
+      <div class="formation">Gérer les conflits clients · Conciergerie aéroportuaire</div>
+      <div class="kicker">Leçon 2 · Mise en situation</div>
+      <h1>Vingt-cinq minutes <em>sur un trottoir</em></h1>
+      <p>Un client excédé vous attend au comptoir du salon. Choisissez vos mots : sa confiance monte… ou s'effondre. Hugo vous guide dans l'oreillette.</p>
+      <div class="cover-meta"><span>⏱ <b>10 min</b></span><span>💬 <b>8 répliques</b></span><span>🎬 <b>3 fins possibles</b></span></div>
+      <div><button class="btn" id="goBrief">Commencer ▶</button></div>
+      <div class="sound-hint">🔊 Activez le son de votre appareil.</div>
+    </div>
+  </section>
+
+  <!-- BRIEFING -->
+  <section class="screen" id="s-brief">
+    <div class="bgblur"></div>
+    <div class="profile" id="profile">
+      <img src="assets/client-bras.jpg" alt="M. Delmas, bras croisés">
+      <div class="tags" id="tags">
+        <span>Compte entreprise</span><span>✈ Genève dans 1 h 10</span><span class="red">3e retard en 3 mois</span>
+      </div>
+      <div class="cap"><b>M. Delmas</b><small>Voyageur d'affaires · client de la conciergerie depuis 4 ans</small></div>
+    </div>
+    <div class="brief-r">
+      <div class="card" id="bc1">
+        <h3>Ses trois derniers transferts</h3>
+        <div class="tl" id="tl">
+          <div class="axis"></div><div class="fill" id="tlFill"></div>
+          <div class="ev" style="left:16%"><i style="background:var(--mid)"></i><b>MARS</b><span>Chauffeur en retard de 12 min</span></div>
+          <div class="ev" style="left:50%"><i style="background:#e07b3a"></i><b>AVRIL</b><span>Retard de 15 min</span></div>
+          <div class="ev now" style="left:84%"><i style="background:var(--ko)"></i><b>CE MATIN</b><span>25 min, aucun message</span></div>
+        </div>
+      </div>
+      <div class="card" id="bc2" style="margin-top:16px">
+        <h3 style="color:var(--sand2)">Votre mission</h3>
+        <div class="mission">
+          <div><b>Objectif</b>Regagner sa confiance avant qu'il embarque.</div>
+          <div><b>La jauge</b>Elle part de 40. Chaque réponse la fait monter ou chuter.</div>
+          <div><b>La fin</b>Fidélisé, apaisé ou perdu : elle dépend de vous.</div>
+        </div>
+        <div class="coachcard">
+          <div class="avatar"></div>
+          <div><div class="who">Hugo, responsable d'équipe</div>
+          <p id="briefSay">Il vous attend au comptoir du salon, et il est déjà agacé. Il n'y a pas de script parfait : écoutez, et ajustez au fil de l'échange. Je serai dans votre oreillette.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="brief-go" id="briefGo"><button class="btn" id="goScene">Aller au comptoir ›</button></div>
+  </section>
+
+  <!-- SCÈNE -->
+  <section class="screen" id="s-scene">
+    <img class="ph" id="phA" alt=""><img class="ph" id="phB" alt="">
+    <div class="shade"></div>
+    <div class="hud">
+      <div class="phases" id="phases"><span>Accueil</span><span>Écoute</span><span>Solution</span><span>Clôture</span></div>
+      <div class="flight" id="flight">✈ Genève · départ dans 1 h 10</div>
+      <div class="sp"></div>
+      <button class="carnet-btn" id="carnetBtn">📒 Carnet <b id="carnetN">0</b>/<span id="carnetT">19</span></button>
+      <div class="trust" id="trust">
+        <div class="wx" id="wx">🌧️</div>
+        <div><small>CONFIANCE</small><b id="tv">40</b><div class="bar"><i id="tbar"></i></div></div>
+        <div class="delta" id="delta"></div>
+      </div>
+    </div>
+    <div class="rep" id="rep">RÉPLIQUE 1 / 8</div>
+
+    <div class="bubble" id="bubble">
+      <div class="who" id="bWho">M. Delmas</div>
+      <q id="bTxt"></q>
+      <div class="did" id="bDid"></div>
+    </div>
+
+    <div class="notepad" id="notepad">
+      <div class="ttl">QUE RÉPONDEZ-VOUS ?</div>
+      <div id="opts"></div>
+    </div>
+
+    <div class="coach" id="coach">
+      <div class="top"><div class="avatar"></div>
+        <div><div class="who">Hugo, dans votre oreillette</div><span class="verdict" id="verdict"></span></div>
+      </div>
+      <p id="cTxt"></p>
+      <div class="row">
+        <button class="notion-chip" id="nChip">📒 <span>Fiche</span> <i id="nTitle" style="font-style:normal"></i></button>
+        <button class="btn dark small" id="next">Continuer ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIN -->
+  <section class="screen" id="s-end">
+    <img class="ph2" id="endPh" alt="">
+    <div class="veil"></div>
+    <div class="end-in">
+      <div class="kicker" id="endKick">Fin de la scène</div>
+      <h1 id="endTitle"></h1>
+      <p id="endTxt"></p>
+      <div class="score-big"><div class="wx" id="endWx"></div><div><small>CONFIANCE FINALE</small><b id="endScore">0</b></div></div>
+      <div class="btns"><button class="btn" id="toDebrief">Voir le débriefing ›</button><button class="btn ghost" id="replay1">↻ Rejouer</button></div>
+    </div>
+  </section>
+
+  <!-- DÉBRIEFING -->
+  <section class="screen" id="s-debrief">
+    <div class="deb-head">
+      <div><div class="kicker" style="color:var(--sand2)">Débriefing avec Hugo</div><h2>Vos huit répliques, une par une</h2></div>
+      <div class="sp"></div>
+      <div class="pill"><b id="dBest">0</b>/8 meilleures réponses</div>
+      <div class="pill"><b id="dTrust">0</b>confiance finale</div>
+    </div>
+    <div class="deb-list" id="debList"></div>
+    <div class="deb-foot">
+      <span class="hint">Cliquez sur une réplique pour relire la fiche de la notion.</span>
+      <div class="sp"></div>
+      <button class="btn dark small" id="openCarnet2">📒 Mon carnet de notions</button>
+      <button class="btn small" id="replay2">↻ Rejouer la scène</button>
+    </div>
+  </section>
+
+  <!-- MODALES -->
+  <div class="modal" id="mFiche"><div class="fiche">
+    <button class="x" data-close>✕</button>
+    <div class="stamp" id="fStamp">AJOUTÉE AU CARNET</div>
+    <div class="kicker" id="fKick">Fiche notion</div>
+    <h2 id="fTitle"></h2>
+    <p id="fTxt"></p>
+    <div class="say" id="fSay"></div>
+  </div></div>
+  <div class="modal" id="mCarnet"><div class="carnet">
+    <button class="x" data-close>✕</button>
+    <div class="kicker" style="color:var(--sand2)">Carnet de notions</div>
+    <h2>Les notions croisées pendant la scène</h2>
+    <div class="grid" id="cGrid"></div>
+  </div></div>
+
+  <div class="topright"><button class="iconbtn" id="soundBtn" title="Son activé / coupé">🔊</button></div>
+  <audio id="voice" preload="auto"></audio>
+</div></div>
+
+<script>
+/* ================= OUTILS ================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const stage = $('#stage');
+/* zoom (et non transform) : le navigateur redessine textes et photos à la taille réelle de l'écran, donc net même en plein écran */
+const ZOOM = window.CSS && CSS.supports('zoom', '2');
+function fit(){ const k = Math.min(innerWidth / 1280, innerHeight / 720); if (ZOOM) stage.style.zoom = k; else stage.style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+function show(id){ $$('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- Voix (facultative : un MP3 par réplique dans assets/voix/) ---------- */
+let soundOn = true; const voice = $('#voice');
+$('#soundBtn').onclick = () => { soundOn = !soundOn; $('#soundBtn').classList.toggle('off', !soundOn); $('#soundBtn').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn) voice.pause(); };
+function play(name){
+  voice.pause(); if (!soundOn || !name) return;
+  voice.src = 'assets/voix/' + name + '.mp3'; voice.currentTime = 0; voice.play().catch(() => {});
+}
+
+/* ================= NOTIONS ================= */
+const N = {
+  emotion: { t: 'Reconnaître l’émotion d’abord', x: 'Tant que son émotion n’est pas reconnue, un client en colère n’entend aucun argument. Nommer le fait et l’émotion suffit souvent à faire redescendre la tension : c’est la porte d’entrée de tout l’échange.', s: '« Vingt-cinq minutes sans nouvelles : je comprends que vous soyez furieux. »' },
+  justif: { t: 'L’excuse avant l’explication', x: 'Une justification donnée trop tôt (le trafic, le manque de personnel) sonne comme « ce n’est pas notre faute ». On reconnaît et on s’excuse d’abord ; on explique ensuite, si le client le demande.', s: '« Je suis désolé, ce n’est pas le service que vous attendez de nous. »' },
+  compenser: { t: 'Ne pas compenser trop tôt', x: 'Un geste commercial offert avant d’avoir écouté ressemble à un moyen d’acheter le silence. Il arrive après l’accord sur les faits, en réponse au besoin réel du client.', s: '« Racontez-moi d’abord ce qui s’est passé. »' },
+  ecoute: { t: 'L’écoute active', x: 'Laisser le client aller au bout de son récit, sans l’interrompre, avec des signes d’attention (regard, hochement de tête, silence). Couper la parole, même pour montrer qu’on connaît le dossier, ravive la tension.', s: '« Je vous écoute, prenez le temps. »' },
+  reformuler: { t: 'Reformuler et faire valider', x: 'Redire avec ses propres mots ce que l’on a compris, puis demander « c’est bien ça ? ». La validation crée un accord sur les faits, l’étape la plus souvent oubliée, et révèle souvent la vraie cause du mécontentement.', s: '« Si je résume : trois retards, et jamais prévenu. C’est bien ça ? »' },
+  minimiser: { t: 'Ne jamais minimiser', x: 'Statistiques, « ce n’est pas si grave », « ça arrive » : tout ce qui relativise invalide le vécu du client. Pour lui, le service, c’est ce qu’il a vécu, pas une moyenne.', s: '« Trois fois, c’est trois fois de trop. »' },
+  urgence: { t: 'L’urgence d’abord', x: 'En aéroport, la contrainte horaire passe avant tout : un vol, une correspondance, un bagage. Sécuriser l’urgence rend le client disponible pour parler du fond. La procédure (réclamation, formulaire) vient après.', s: '« On commence par votre vol, ensuite on reprend votre dossier. »' },
+  faits: { t: 'Rassurer par des faits', x: 'Un « ne vous inquiétez pas » sans vérification est une promesse dans le vide. On rassure avec des faits vérifiés : l’heure d’embarquement, la porte, le temps de trajet.', s: '« Embarquement à 10 h 40, porte 12 : vous avez vingt-cinq minutes de marge. »' },
+  fermete: { t: 'Ferme sur la règle, souple sur la relation', x: 'Un refus sec ferme la discussion et pousse le client vers la concurrence. On peut tenir la règle tout en montrant ce qui est possible : c’est la différence entre fermeté et rigidité.', s: '« Je ne peux pas faire cela, en revanche voici ce que je peux faire. »' },
+  desc: { t: 'La méthode DESC', x: 'Pour dire non sans fermer la porte : Décrire les faits, Exprimer sa compréhension, Spécifier ce que l’on propose, conclure par les Conséquences positives pour le client.', s: '« Trois retards (D), je comprends votre exaspération (E). Je vous propose dès aujourd’hui… (S). Ainsi, vous partez avec une réponse concrète (C). »' },
+  promesse: { t: 'Ne jamais promettre ce qu’on ne peut pas tenir', x: 'Une promesse impossible soulage sur le moment, puis double la déception. La parole du conseiller est son capital : on promet ce qui dépend de soi, avec une date.', s: '« Cela ne dépend pas de moi, mais je m’engage à vous donner la réponse jeudi. »' },
+  laer: { t: 'La méthode LAER', x: 'Face à une objection : écouter (Listen), reconnaître (Acknowledge), explorer le vrai besoin (Explore), puis seulement répondre (Respond). La demande exprimée cache souvent un besoin différent.', s: '« Qu’est-ce qui compterait le plus pour vous, à partir de maintenant ? »' },
+  vraidemande: { t: 'Répondre à la vraie demande', x: 'Quand le client dit « ce n’est pas l’argent », répondre par de l’argent ou par un barème prouve qu’on ne l’a pas écouté. On accueille la valeur exprimée (confiance, respect, principe) avant de parler procédure.', s: '« Je l’entends : c’est la confiance qui est touchée. »' },
+  engagement: { t: 'L’engagement précis', x: 'Qui fait quoi, et quand. Un engagement daté et nominatif transforme une promesse en confiance ; « on vous recontactera » ne rassure personne.', s: '« Je vous rappelle personnellement jeudi avant midi. »' },
+  cause: { t: 'Chercher la cause, pas un coupable', x: 'Désigner un coupable soulage sur le moment, mais un incident répété signale presque toujours un problème d’organisation. C’est la cause qu’il faut corriger.', s: '« Je fais examiner les trois trajets pour comprendre ce qui se répète. »' },
+  interlocuteur: { t: 'Un seul interlocuteur', x: 'Renvoyer le client vers un autre service, c’est lui demander de tout raconter à nouveau. Celui qui a écouté garde la main et suit le dossier jusqu’au bout.', s: '« C’est moi qui suis votre dossier jusqu’à sa clôture. »' },
+  ecrit: { t: 'La trace écrite', x: 'Un récapitulatif écrit rassure le client (il repart avec une preuve) et protège l’équipe : ce qui n’est pas écrit se perd entre deux services.', s: '« Je vous envoie un récapitulatif avant votre embarquement. »' },
+  suivi: { t: 'Annoncer le suivi', x: 'Une conclusion aimable mais vide laisse le client dans le doute. On annonce la suite (date, moyen, interlocuteur) et c’est à l’équipe, pas au client, de surveiller la récidive.', s: '« Vous aurez de mes nouvelles jeudi, et nous suivons vos prochains trajets. »' },
+  boucle: { t: 'La boucle fermée', x: 'Traiter le client ne suffit pas : on consigne l’incident, on cherche la cause, on corrige, puis on vérifie. Un incident isolé se traite ; une récurrence s’analyse.', s: 'Consigner → analyser la cause → corriger → vérifier.' }
+};
+const NKEYS = Object.keys(N);
+$('#carnetT').textContent = NKEYS.length;
+
+/* ================= SCÉNARIO ================= */
+const PH = ['Accueil', 'Écoute', 'Solution', 'Clôture'];
+const D = [
+  { ph: 0, mood: 'colere', line: 'Vingt-cinq minutes ! Vingt-cinq minutes sur un trottoir, sans un message. C’est ça, votre service premium ?', did: 'Il pose sa valise d’un geste sec.',
+    o: [
+      { s: '« Vingt-cinq minutes d’attente sans nouvelles : je comprends que vous soyez furieux. Racontez-moi ce qui s’est passé. »', p: 12, n: 'emotion', mood: 'ecoute',
+        r: 'Merci. Au moins, vous ne me sortez pas une excuse toute faite.', rd: 'Il souffle. Ses épaules redescendent un peu.',
+        c: 'Bien joué. Vous avez nommé le fait (vingt-cinq minutes, aucun message) et l’émotion. Tant qu’elle n’est pas reconnue, il n’entendra rien d’autre.' },
+      { s: '« Je suis désolé, le trafic est très chargé ce matin sur le périphérique. »', p: -10, n: 'justif', mood: 'colere',
+        r: 'Le trafic ? Le trafic, c’est votre problème, pas le mien.', rd: 'Il hausse le ton. Deux voyageurs se retournent.',
+        c: 'Vous vouliez l’informer, mais il entend une excuse. Une justification avant toute reconnaissance sonne comme : « ce n’est pas notre faute ».' },
+      { s: '« Je vous offre tout de suite votre prochain transfert, pour me faire pardonner. »', p: -4, n: 'compenser', mood: 'bras',
+        r: 'Je ne vous demande pas un cadeau. Je vous demande de comprendre ce qui s’est passé.', rd: 'Il croise les bras.',
+        c: 'Le geste n’est pas mauvais en soi, mais trop tôt, il ressemble à un moyen d’acheter le silence. On compense après avoir écouté, pas avant.' }
+    ] },
+  { ph: 1, mood: 'compte', line: 'Et ce n’est pas la première fois. En mars, déjà douze minutes. En avril, quinze. Et aujourd’hui…', did: 'Il compte sur ses doigts.',
+    o: [
+      { s: '« Oui, j’ai votre dossier sous les yeux : mars, douze minutes, avril… »', p: -6, n: 'ecoute', mood: 'bras',
+        r: 'Laissez-moi finir, s’il vous plaît.', rd: 'Sa voix se durcit.',
+        c: 'Montrer que vous connaissez le dossier part d’une bonne intention, mais lui couper la parole lui dit que son récit ne compte pas. Laissez-le aller au bout.' },
+      { s: '(Vous le laissez finir.) « Si je résume : trois retards en trois mois, de plus en plus longs, et jamais prévenu. C’est bien ça ? »', p: 12, n: 'reformuler', mood: 'ecoute',
+        r: 'Exactement. Et c’est surtout ça : ne jamais être prévenu.', rd: 'Il hoche la tête.',
+        c: 'Parfait. Votre reformulation montre que vous avez compris, et sa validation vous livre la vraie cause : l’absence d’information, plus que le retard lui-même.' },
+      { s: '« Vous savez, 97 % de nos transferts arrivent à l’heure. »', p: -8, n: 'minimiser', mood: 'colere',
+        r: 'Je me moque de vos statistiques. Moi, je suis dans les 3 %. Trois fois.', rd: 'Il tape du doigt sur le comptoir.',
+        c: 'Une statistique minimise ce qu’il a vécu. Pour lui, le service, c’est son trajet, pas une moyenne.' }
+    ] },
+  { ph: 1, mood: 'montre', line: 'Et j’ai un vol pour Genève dans une heure dix.', did: 'Il regarde sa montre.', flight: true,
+    o: [
+      { s: '« Alors on commence par là : je vérifie votre embarquement et je préviens le salon de votre porte. Ensuite, on reprend votre dossier. »', p: 10, n: 'urgence', mood: 'ecoute', secure: true,
+        r: 'D’accord. Merci de penser à ça.', rd: 'Il range sa carte d’embarquement, plus détendu.',
+        c: 'Bon réflexe : l’urgence d’abord. Un client qui craint de rater son vol ne peut pas écouter une solution. Une fois rassuré, il redevient disponible.' },
+      { s: '« Je vous ouvre une réclamation formelle. Il me faut d’abord quelques informations. »', p: -5, n: 'urgence', mood: 'colere',
+        r: 'Vous m’écoutez ? Je n’ai pas le temps de remplir un formulaire !', rd: 'Il regarde de nouveau l’heure.',
+        c: 'La procédure est juste, le moment ne l’est pas. En aéroport, le temps du client passe avant tout : lisez le contexte avant d’appliquer la procédure.' },
+      { s: '« Ne vous inquiétez pas, vous avez largement le temps. »', p: -3, n: 'faits', mood: 'montre',
+        r: 'Vous en êtes sûr ? Vous avez vérifié ?', rd: 'Il ne semble pas convaincu.',
+        c: 'Vous vouliez rassurer, mais sans fait vérifié, c’est une promesse dans le vide. Rassurez avec des faits : l’heure d’embarquement, la porte, le temps de trajet.' }
+    ] },
+  { ph: 2, mood: 'bras', line: 'Je veux que ces trois trajets soient remboursés. Intégralement.', did: 'Il croise les bras.',
+    o: [
+      { s: '« Ce n’est pas possible, c’est la règle. »', p: -8, n: 'fermete', mood: 'bras',
+        r: 'La règle ? Très bien. Mon entreprise trouvera une autre conciergerie.', rd: 'Il sort son téléphone.',
+        c: 'Un non sec ferme la discussion. On peut être ferme sur la règle sans être rigide sur la relation.' },
+      { s: '« Trois retards, dont un sans aucun message : je comprends votre exaspération. Le remboursement intégral ne dépend pas de moi, mais je peux vous accorder dès aujourd’hui le geste prévu pour ce trajet, et examiner les deux autres avec vous. Vous partez ainsi avec une réponse concrète. »', p: 12, n: 'desc', mood: 'principe',
+        r: 'Hum. Vous savez, ce n’est pas vraiment l’argent qui compte.', rd: 'Il décroise les bras.',
+        c: 'Méthode DESC parfaitement suivie : vous décrivez les faits, exprimez votre compréhension, spécifiez ce que vous pouvez faire et annoncez la conséquence positive. Un non qui laisse une porte ouverte.' },
+      { s: '« Ça devrait pouvoir se faire, je m’en occupe. »', p: -10, n: 'promesse', mood: 'ecoute',
+        r: 'Très bien. Je compte sur vous, alors.', rd: 'Il note votre prénom sur son téléphone.',
+        c: 'Attention : vous venez de promettre ce que vous ne pouvez pas tenir. Le jour où la réponse sera non, la déception sera double, et votre parole ne vaudra plus rien.' }
+    ] },
+  { ph: 2, mood: 'principe', line: 'D’ailleurs, ce n’est pas une question d’argent. C’est une question de principe.', did: 'Il pose la main sur sa poitrine.',
+    o: [
+      { s: '« Je l’entends : c’est la confiance qui est touchée. Qu’est-ce qui compterait le plus pour vous, à partir de maintenant ? »', p: 12, n: 'laer', mood: 'ecoute',
+        r: 'Être prévenu. Un message, même pour cinq minutes de retard. Et savoir que quelqu’un suit mon dossier.', rd: 'Il parle plus doucement.',
+        c: 'Excellent : c’est la méthode LAER. Vous avez écouté, reconnu le principe, puis exploré. Sa vraie demande n’est pas un remboursement : c’est d’être informé et suivi.' },
+      { s: '« Je peux augmenter le geste commercial, si vous le souhaitez. »', p: -6, n: 'vraidemande', mood: 'decu',
+        r: 'Vous ne m’écoutez pas. Je viens de vous dire que ce n’est pas l’argent.', rd: 'Il soupire.',
+        c: 'Il vient de dire que l’argent n’est pas le sujet, et vous répondez par de l’argent. Répondez à la vraie demande, pas à celle que vous supposez.' },
+      { s: '« Je comprends, mais le barème est le même pour tous nos clients. »', p: -8, n: 'vraidemande', mood: 'decu',
+        r: 'Je ne vous parle pas de barème.', rd: 'Il détourne le regard.',
+        c: 'La règle sert à être juste, pas à éviter d’écouter. Il exprime une valeur : accueillez-la avant de parler procédure.' }
+    ] },
+  { ph: 2, mood: 'bras', line: 'Bon. Concrètement, vous allez faire quoi ?', did: 'Il attend, les bras croisés.',
+    o: [
+      { s: '« Trois choses. Je fais examiner les trois trajets pour comprendre la cause. Je vous rappelle personnellement jeudi avant midi. Et dès aujourd’hui, mon équipe suit vos transferts, avec un message au moindre retard. »', p: 12, n: 'engagement', mood: 'ecoute',
+        r: 'Jeudi avant midi. D’accord, je note.', rd: 'Il décroise les bras.',
+        c: 'Un engagement précis : qui, quoi, quand. C’est ce qui transforme une promesse en confiance.' },
+      { s: '« Je vais faire recadrer le chauffeur, soyez-en sûr. »', p: -6, n: 'cause', mood: 'decu',
+        r: 'Le chauffeur ? Trois retards avec trois chauffeurs différents… Ce n’est pas lui, le problème.', rd: 'Il secoue la tête.',
+        c: 'Désigner un coupable soulage sur le moment, mais trois retards de suite signalent un problème d’organisation. Cherchez la cause, pas un coupable.' },
+      { s: '« Je transmets votre dossier au service concerné, ils vous recontacteront. »', p: -8, n: 'interlocuteur', mood: 'decu',
+        r: 'Encore quelqu’un d’autre. Et je raconte tout une quatrième fois ?', rd: 'Il lève les yeux au ciel.',
+        c: 'Le renvoyer vers un autre service, c’est lui demander de tout recommencer. Gardez la main : un seul interlocuteur, celui qui a écouté.' }
+    ] },
+  { ph: 3, mood: 'auto', line: 'Bien. Il faut que j’y aille, maintenant.', did: 'Il attrape la poignée de sa valise.',
+    o: [
+      { s: '« Je vous envoie un récapitulatif écrit avant votre embarquement : ce que nous avons dit, et la date de mon rappel. Bon vol, monsieur Delmas. »', p: 10, n: 'ecrit', mood: 'satisfait',
+        r: 'Parfait. Je le lirai dans l’avion.', rd: 'Pour la première fois, il sourit.',
+        c: 'La trace écrite rassure : il repart avec une preuve, pas seulement une promesse orale.' },
+      { s: '« Parfait, très bon voyage ! »', p: -4, n: 'suivi', mood: 'decu',
+        r: 'Merci… On verra bien.', rd: 'Il s’éloigne sans se retourner.',
+        c: 'Une conclusion aimable, mais vide : rien ne garantit la suite. Sans suivi annoncé, il part avec un doute.' },
+      { s: '« Et surtout, n’hésitez pas à nous rappeler si cela se reproduit. »', p: -6, n: 'suivi', mood: 'bras',
+        r: 'C’est à moi de vous surveiller, maintenant ?', rd: 'Il hausse les sourcils.',
+        c: 'Vous reportez la charge sur lui. C’est à l’équipe de prévenir la récidive, pas au client de la signaler.' }
+    ] },
+  { ph: 3, office: true, line: 'M. Delmas est parti vers sa porte d’embarquement. De retour au bureau, que faites-vous de son dossier ?', did: '',
+    o: [
+      { s: 'Je consigne l’incident, je relie les trois retards et je note la cause probable pour l’équipe planning.', p: 10, n: 'boucle',
+        r: 'Le planning découvre que les trois retards tombent sur le même créneau de 7 h, trop juste en chauffeurs. Il est renforcé dès la semaine suivante.',
+        c: 'C’est la boucle fermée : on traite le client, puis on corrige la cause. Sans elle, le quatrième retard serait déjà programmé.' },
+      { s: 'J’en parlerai à l’équipe à la fin du service.', p: -5, n: 'ecrit',
+        r: 'En fin de service, une urgence passe avant. L’information se perd entre deux équipes.',
+        c: 'Ce qui n’est pas écrit n’existe pas pour l’équipe suivante. Une trace écrite permet de suivre et de mesurer.' },
+      { s: 'Rien : le client est reparti, l’incident est clos.', p: -8, n: 'boucle',
+        r: 'Trois semaines plus tard, M. Delmas attend de nouveau sur le trottoir.',
+        c: 'Un incident isolé se traite ; une récurrence s’analyse. Sans correction de la cause, le prochain retard est déjà là.' }
+    ] }
+];
+
+/* ================= ÉTAT ================= */
+let trust = 40, step = 0, picks = [], seen = new Set(), secured = false, busy = false, curPh = 'A';
+function wxOf(v){ return v < 25 ? '⛈️' : v < 45 ? '🌧️' : v < 65 ? '⛅' : v < 80 ? '🌤️' : '☀️'; }
+function colOf(v){ return v < 45 ? 'var(--ko)' : v < 65 ? 'var(--mid)' : 'var(--ok)'; }
+function renderTrust(anim){
+  const tv = $('#tv'), from = +tv.textContent, to = trust, t0 = performance.now();
+  $('#tbar').style.width = trust + '%'; $('#tbar').style.background = colOf(trust);
+  const w = wxOf(trust); if ($('#wx').textContent !== w){ $('#wx').textContent = w; $('#wx').classList.remove('pop'); void $('#wx').offsetWidth; $('#wx').classList.add('pop'); }
+  if (!anim){ tv.textContent = to; return; }
+  (function tick(t){ const p = Math.min(1, (t - t0) / 900); tv.textContent = Math.round(from + (to - from) * p); if (p < 1) requestAnimationFrame(tick); })(t0);
+}
+function setPhoto(src, office){
+  const next = curPh === 'A' ? $('#phB') : $('#phA'), prev = curPh === 'A' ? $('#phA') : $('#phB');
+  if (prev.dataset.src === src) return;
+  next.classList.toggle('office', !!office); next.dataset.src = src;
+  next.onload = () => { next.classList.add('show'); prev.classList.remove('show'); };
+  next.src = src; curPh = curPh === 'A' ? 'B' : 'A';
+}
+function photoFor(m){ return 'assets/client-' + m + '.jpg'; }
+async function type(el, txt, speed = 22){
+  el.textContent = ''; const id = ++type.id;
+  for (let i = 0; i < txt.length; i++){ if (id !== type.id) return; el.textContent = txt.slice(0, i + 1); await wait(/[.,!?…:]/.test(txt[i]) ? speed * 6 : speed); }
+}
+type.id = 0;
+function minutesLeft(){ return 70 - step * 5; }
+function renderFlight(){
+  const f = $('#flight'), m = minutesLeft(), h = Math.floor(m / 60), mm = m % 60, txt = (h ? h + ' h ' : '') + (mm < 10 && h ? '0' : '') + mm + (h ? '' : ' min');
+  f.classList.toggle('ok', secured); f.classList.toggle('warn', !secured && step >= 3);
+  f.textContent = secured ? '✈ Genève · embarquement vérifié ✓' : '✈ Genève · départ dans ' + txt;
+}
+
+/* ================= DÉROULÉ ================= */
+async function startScene(){
+  trust = 40; step = 0; picks = []; secured = false; $('#tv').textContent = 40; renderTrust(false);
+  $('#phA').classList.remove('show'); $('#phB').classList.remove('show'); $('#phA').dataset.src = ''; $('#phB').dataset.src = '';
+  show('s-scene'); await wait(300); runStep();
+}
+async function runStep(){
+  busy = true; const d = D[step];
+  $$('#phases span').forEach((s, i) => { s.classList.toggle('on', i === d.ph); s.classList.toggle('done', i < d.ph); });
+  $('#rep').textContent = 'RÉPLIQUE ' + (step + 1) + ' / ' + D.length; renderFlight();
+  $('#coach').classList.remove('show'); $('#notepad').classList.remove('show', 'locked'); $('#bubble').classList.remove('show');
+  let mood = d.mood === 'auto' ? (trust >= 60 ? 'ecoute' : 'decu') : d.mood;
+  setPhoto(d.office ? 'assets/bureau.jpg' : photoFor(mood), d.office);
+  await wait(650);
+  const b = $('#bubble'); b.className = 'bubble' + (d.office ? ' narr' : '');
+  $('#bWho').textContent = d.office ? 'Plus tard, au bureau' : 'M. Delmas';
+  $('#bDid').classList.remove('in'); $('#bDid').textContent = d.did || '';
+  b.classList.add('show'); play(d.office ? null : 'c' + (step + 1));
+  await type($('#bTxt'), d.line, d.office ? 14 : 24);
+  if (d.did) $('#bDid').classList.add('in');
+  await wait(450);
+  const order = [0, 1, 2].sort(() => Math.random() - .5);
+  $('#opts').innerHTML = order.map((i, k) => '<button class="opt" data-i="' + i + '"><kbd>' + (k + 1) + '</kbd><span>' + d.o[i].s + '</span></button>').join('');
+  $$('#opts .opt').forEach(o => o.onclick = () => choose(+o.dataset.i, o));
+  $('#notepad').classList.add('show'); busy = false;
+}
+async function choose(i, el){
+  if (busy) return; busy = true;
+  const d = D[step], o = d.o[i], best = Math.max(...d.o.map(x => x.p));
+  picks[step] = i; el.classList.add('pick'); $('#notepad').classList.add('locked');
+  voice.pause();
+  await wait(700);
+  $('#notepad').classList.remove('show');
+  // le client réagit
+  if (!d.office) setPhoto(photoFor(o.mood), false);
+  if (o.secure) secured = true;
+  trust = Math.max(0, Math.min(100, trust + o.p));
+  const dl = $('#delta'); dl.textContent = (o.p > 0 ? '+' : '') + o.p; dl.style.color = o.p > 0 ? 'var(--ok)' : 'var(--ko)';
+  dl.classList.remove('go'); void dl.offsetWidth; dl.classList.add('go'); renderTrust(true); renderFlight();
+  const b = $('#bubble'); b.classList.remove('show'); await wait(320);
+  $('#bDid').classList.remove('in'); $('#bDid').textContent = o.rd || '';
+  b.classList.add('show'); play(d.office ? null : 'r' + (step + 1) + '-' + (i + 1));
+  await type($('#bTxt'), o.r, d.office ? 14 : 22);
+  if (o.rd) $('#bDid').classList.add('in');
+  await wait(500);
+  // Hugo dans l'oreillette
+  const v = o.p === best ? 3 : o.p > -6 ? 2 : 1;
+  const vt = $('#verdict'); vt.className = 'verdict v' + v; vt.textContent = v === 3 ? '★ La meilleure réponse' : v === 2 ? 'Réponse risquée' : 'À éviter';
+  $('#cTxt').textContent = o.c;
+  $('#nTitle').textContent = N[o.n].t;
+  $('#nChip').onclick = () => openFiche(o.n);
+  const isNew = !seen.has(o.n); seen.add(o.n); $('#carnetN').textContent = seen.size;
+  if (isNew){ const cb = $('#carnetBtn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
+  $('#next').textContent = step === D.length - 1 ? 'Voir la fin ›' : 'Continuer ›';
+  $('#coach').classList.add('show'); busy = false;
+}
+$('#next').onclick = () => { if (busy || step >= D.length) return; voice.pause(); step++; if (step < D.length) runStep(); else ending(); };
+addEventListener('keydown', e => {
+  if (!$('#s-scene').classList.contains('on') || $('.modal.on')) return;
+  if (['1', '2', '3'].includes(e.key) && $('#notepad').classList.contains('show') && !busy){ const o = $$('#opts .opt')[+e.key - 1]; if (o) o.click(); }
+  if ((e.key === 'Enter' || e.key === ' ') && $('#coach').classList.contains('show')){ e.preventDefault(); $('#next').click(); }
+});
+
+/* ================= FIN ================= */
+function ending(){
+  let k, title, txt, ph;
+  if (trust >= 80){ k = 'Client fidélisé'; ph = 'satisfait'; title = 'Il embarque rassuré… et il reste.';
+    txt = 'Jeudi, votre rappel arrive à l’heure dite. M. Delmas renouvelle le contrat de son entreprise. Un client dont la réclamation a été bien traitée devient souvent plus fidèle qu’un client qui n’a jamais eu de problème : c’est l’effet de récupération de service.'; }
+  else if (trust >= 55){ k = 'Client apaisé, relation fragile'; ph = 'ecoute'; title = 'Il est calmé, mais pas convaincu.';
+    txt = 'M. Delmas embarque plus serein qu’à son arrivée, mais le prochain incident décidera de la suite. Quelques réflexes ont manqué : le débriefing vous montre lesquels.'; }
+  else { k = 'Client perdu'; ph = 'decu'; title = 'Il part sans se retourner.';
+    txt = 'Le lendemain, son entreprise demande une autre conciergerie. Rien n’est perdu pour vous : relisez les fiches du débriefing, puis rejouez la scène.'; }
+  $('#endKick').textContent = k; $('#endTitle').textContent = title; $('#endTxt').textContent = txt;
+  $('#endPh').src = photoFor(ph); $('#endWx').textContent = wxOf(trust); $('#endScore').textContent = trust;
+  show('s-end'); play(null);
+}
+function debrief(){
+  let nb = 0;
+  $('#debList').innerHTML = D.map((d, s) => {
+    const o = d.o[picks[s]], best = Math.max(...d.o.map(x => x.p)), bi = d.o.findIndex(x => x.p === best);
+    const v = o.p === best ? 3 : o.p > -6 ? 2 : 1; if (v === 3) nb++;
+    const short = t => t.replace(/^\(.*?\)\s*/, '').replace(/[«»]/g, '').trim();
+    const cut = t => { t = short(t); return t.length > 92 ? t.slice(0, 90).replace(/\s\S*$/, '').replace(/[\s,.;:!?…]+$/, '') + '…' : t; };
+    return '<div class="drow" data-n="' + o.n + '" data-b="' + d.o[bi].n + '"><div class="n v' + v + '">' + (s + 1) + '</div><div class="t"><small>' + PH[d.ph] + (d.office ? ' · au bureau' : '') + '</small>' +
+      (v === 3 ? 'Vous : « ' + cut(o.s) + ' »' : 'Vous : « ' + cut(o.s) + ' »<br>Mieux : « ' + cut(d.o[bi].s) + ' »') +
+      '<br><em>📒 ' + N[d.o[bi].n].t + '</em></div><div class="pts" style="color:' + (o.p > 0 ? 'var(--ok)' : 'var(--ko)') + '">' + (o.p > 0 ? '+' : '') + o.p + '</div></div>';
+  }).join('');
+  $('#dBest').textContent = nb; $('#dTrust').textContent = trust;
+  $$('#debList .drow').forEach((r, i) => { r.onclick = () => openFiche(r.dataset.b); setTimeout(() => { r.style.transition = 'all .5s'; r.style.opacity = 1; r.style.transform = 'none'; }, 80 * i); });
+  show('s-debrief');
+}
+
+/* ================= FICHES ET CARNET ================= */
+function openFiche(k){
+  const n = N[k]; seen.add(k); $('#carnetN').textContent = seen.size;
+  $('#fTitle').textContent = n.t; $('#fTxt').textContent = n.x; $('#fSay').innerHTML = '<small>À dire</small>' + n.s;
+  $('#fStamp').style.display = 'block';
+  $('#mFiche').classList.add('on');
+}
+function openCarnet(){
+  $('#cGrid').innerHTML = NKEYS.map((k, i) => '<button class="' + (seen.has(k) ? '' : 'locked') + '" data-k="' + k + '"><small>NOTION ' + (i + 1) + '</small>' + (seen.has(k) ? N[k].t : '🔒 À découvrir') + '</button>').join('');
+  $$('#cGrid button').forEach(b => b.onclick = () => { $('#mCarnet').classList.remove('on'); openFiche(b.dataset.k); });
+  $('#mCarnet').classList.add('on');
+}
+$$('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.remove('on'));
+$$('.modal').forEach(m => m.onclick = e => { if (e.target === m) m.classList.remove('on'); });
+$('#carnetBtn').onclick = openCarnet; $('#openCarnet2').onclick = openCarnet;
+
+/* ================= NAVIGATION ================= */
+$('#goBrief').onclick = () => {
+  show('s-brief'); play('brief');
+  const seq = [['#profile', 300], ['#bc1', 700], ['#bc2', 2600]];
+  seq.forEach(([s, t]) => { $(s).classList.remove('in'); setTimeout(() => $(s).classList.add('in'), t); });
+  $$('#tags span').forEach((s, i) => { s.classList.remove('in'); setTimeout(() => s.classList.add('in'), 900 + i * 350); });
+  $('#tlFill').style.width = '0'; setTimeout(() => $('#tlFill').style.width = '84%', 1100);
+  $$('#tl .ev').forEach((e, i) => { e.style.opacity = 0; setTimeout(() => e.style.opacity = 1, 1200 + i * 700); });
+  $('#briefGo').style.opacity = 0; setTimeout(() => $('#briefGo').style.opacity = 1, 3600);
+};
+$('#goScene').onclick = () => { voice.pause(); startScene(); };
+$('#toDebrief').onclick = debrief;
+$('#replay1').onclick = $('#replay2').onclick = () => startScene(); /* le carnet garde les notions déjà découvertes */
+</script>
+</body>
+</html>

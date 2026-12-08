@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:02.671\nLe deuxième critère porte sur la conception des prestations.\n\n00:03.091 --> 00:07.011\nL\'indicateur 4 demande d\'analyser le besoin du bénéficiaire, avec l\'entreprise\n\n00:07.511 --> 00:11.111\nou le financeur. L\'indicateur 5 demande des objectifs opérationnels\n\n00:11.611 --> 00:15.091\net évaluables. L\'indicated 6 demande des contenus et des modalités adaptées\n\n00:15.591 --> 00:18.625\nà ces objectifs et au public. Les deux suivants sont spécifiques.\n\n00:19.065 --> 00:22.585\nL\'indicateur 7, pour les formations certifiantes, a été renforcé\n\n00:23.085 --> 00:26.265\nau 1er novembre 2026. Il faut non seulement aligner le contenu sur\n\n00:26.765 --> 00:30.365\nla certification visée, mais aussi prouver sa capacité à l\'assurer, par exemple\n\n00:30.865 --> 00:34.145\ncomme organisme habilité par le certificateur. L\'indicateur 8,\n\n00:34.365 --> 00:37.625\npour les actions de formation et l\'apprentissage, demande de positionner\n\n00:38.125 --> 00:41.485\nchaque apprenant à l\'entrée. Associez maintenant chaque preuve à son indicateur.\n\n"
+		};
+	window["st_{E7CC46D5-8B31-4594-8C1C-CF7A96B92C99}"]?.("sndAsset5", subtitles);
+})();

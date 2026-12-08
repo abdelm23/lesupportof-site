@@ -1,88 +1,80 @@
-// Page Réalisations : sommaire, filtres, lecteur de modules et progression (retenue dans le navigateur du visiteur).
+// Page Réalisations : cartes à retourner, filtres, module ouvert dans une fenêtre,
+// compteur de modules consultés (retenu dans le navigateur du visiteur).
 (function () {
-  var formations = JSON.parse(document.getElementById('data-realisations').textContent);
-  var modules = [];
-  formations.forEach(function (f, gi) {
-    f.modules.forEach(function (m, mi) { modules.push({ id: gi + '-' + mi, gi: gi, titre: m.titre, taille: m.taille, url: m.url }); });
-  });
+  var modules = JSON.parse(document.getElementById('data-realisations').textContent);
   function $(id) { return document.getElementById(id); }
-  var KEY = 'lsof-vus';
+  var KEY = 'lsof-consultes';
   var vus = {};
   try { vus = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { vus = {}; }
   function sauver() { try { localStorage.setItem(KEY, JSON.stringify(vus)); } catch (e) {} }
-  var courant = modules[0];
-  var screen = $('screen');
-  var contenuEcran = screen.innerHTML;
 
-  function majSommaire() {
-    document.querySelectorAll('.mod').forEach(function (b) {
-      var vu = !!vus[b.dataset.id];
-      b.classList.toggle('done', vu);
-      b.querySelector('.etat').textContent = vu ? 'Vu' : 'À consulter';
-      if (b.dataset.id === courant.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  function maj() {
+    var n = 0;
+    document.querySelectorAll('.rl-card').forEach(function (c) {
+      var vu = !!vus[c.dataset.id];
+      c.classList.toggle('is-vu', vu);
+      if (vu) n++;
     });
-    formations.forEach(function (_, gi) {
-      var mods = modules.filter(function (m) { return m.gi === gi; });
-      var el = document.querySelector('[data-cnt="' + gi + '"]');
-      if (el) el.textContent = mods.filter(function (m) { return vus[m.id]; }).length + '/' + mods.length;
-    });
-    var pct = Math.round((modules.filter(function (m) { return vus[m.id]; }).length / modules.length) * 100);
-    $('prog-txt').textContent = pct + ' %';
-    $('prog-bar').style.width = pct + '%';
-    $('mark').textContent = vus[courant.id] ? 'Vu' : 'Marquer comme vu';
+    $('rl-vus').textContent = n;
+    $('rl-bar').style.width = Math.round((n / modules.length) * 100) + '%';
   }
 
-  function afficher(m) {
+  var modal = $('rl-modal');
+  var screen = $('rl-m-screen');
+  var courant = null;
+
+  function ouvrir(m) {
     courant = m;
-    var f = formations[m.gi];
-    screen.innerHTML = contenuEcran;
-    $('st-sector').textContent = f.secteur;
-    $('st-title').textContent = m.titre;
-    $('sc-formation').textContent = f.formation;
-    $('sc-title').textContent = m.titre;
-    $('sc-size').textContent = 'Module autonome de ' + m.taille + ', comptez quelques secondes de chargement.';
-    var dispo = !!m.url;
-    $('btn-launch').disabled = !dispo;
-    if (!dispo) $('sc-desc').textContent = 'Ce module sera bientôt disponible en ligne.';
-    $('btn-full').disabled = true;
-    $('btn-tab').disabled = !dispo;
-    $('btn-launch').addEventListener('click', lancer);
-    majSommaire();
-  }
-
-  function lancer() {
-    if (!courant.url) return;
+    $('rl-m-form').textContent = m.formation;
+    $('rl-m-title').textContent = m.titre;
     var fr = document.createElement('iframe');
-    fr.src = courant.url;
-    fr.title = courant.titre;
+    fr.src = m.url;
+    fr.title = m.titre;
     fr.allow = 'fullscreen; autoplay';
     fr.setAttribute('allowfullscreen', '');
     screen.innerHTML = '';
     screen.appendChild(fr);
-    $('btn-full').disabled = false;
-    vus[courant.id] = true;
+    if (modal.showModal) modal.showModal(); else modal.setAttribute('open', '');
+    document.documentElement.style.overflow = 'hidden';
+    vus[m.id] = true;
     sauver();
-    majSommaire();
+    maj();
   }
-
-  document.querySelectorAll('.mod').forEach(function (b) {
-    b.addEventListener('click', function () {
-      afficher(modules.find(function (m) { return m.id === b.dataset.id; }));
-      if (window.innerWidth < 900) document.querySelector('.stage').scrollIntoView({ block: 'start' });
-    });
-  });
-  document.querySelectorAll('.filters button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var s = b.dataset.f;
-      document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      document.querySelectorAll('.group').forEach(function (g) { g.hidden = s !== 'Tous' && g.dataset.secteur !== s; });
-    });
-  });
-  $('mark').addEventListener('click', function () { vus[courant.id] = !vus[courant.id]; sauver(); majSommaire(); });
-  $('btn-full').addEventListener('click', function () {
+  function fermer() {
+    screen.innerHTML = '';
+    if (modal.close) modal.close(); else modal.removeAttribute('open');
+  }
+  modal.addEventListener('close', function () { screen.innerHTML = ''; document.documentElement.style.overflow = ''; });
+  modal.addEventListener('click', function (e) { if (e.target === modal) fermer(); });
+  $('rl-m-close').addEventListener('click', fermer);
+  $('rl-m-full').addEventListener('click', function () {
     var fr = screen.querySelector('iframe');
     if (fr && fr.requestFullscreen) fr.requestFullscreen().catch(function () {});
   });
-  $('btn-tab').addEventListener('click', function () { if (courant.url) window.open(courant.url, '_blank', 'noopener'); });
-  afficher(courant);
+  $('rl-m-tab').addEventListener('click', function () { if (courant) window.open(courant.url, '_blank', 'noopener'); });
+
+  document.querySelectorAll('.rl-card').forEach(function (c) {
+    var m = modules.find(function (x) { return x.id === c.dataset.id; });
+    var front = c.querySelector('.rl-front');
+    var back = c.querySelector('.rl-back');
+    function retourner() {
+      var verso = c.classList.toggle('is-flipped');
+      front.setAttribute('aria-hidden', String(verso));
+      back.setAttribute('aria-hidden', String(!verso));
+      front.querySelectorAll('button').forEach(function (b) { b.tabIndex = verso ? -1 : 0; });
+      back.querySelectorAll('button').forEach(function (b) { b.tabIndex = verso ? 0 : -1; });
+      (verso ? back : front).querySelector('.rl-flip').focus({ preventScroll: true });
+    }
+    c.querySelectorAll('.rl-flip').forEach(function (b) { b.addEventListener('click', retourner); });
+    c.querySelectorAll('.rl-open').forEach(function (b) { b.addEventListener('click', function () { ouvrir(m); }); });
+  });
+
+  document.querySelectorAll('.rl-filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f;
+      document.querySelectorAll('.rl-filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelectorAll('.rl-card').forEach(function (c) { c.hidden = f !== 'Tous' && c.dataset.domaine !== f; });
+    });
+  });
+  maj();
 })();

@@ -1,0 +1,6 @@
+(function () {
+	const subtitles = {
+			data: "WEBVTT\n\n00:00.031 --> 00:03.631\nLe premier critère porte sur l\'information du public. Trois indicateurs\n\n00:04.131 --> 00:07.091\nle composent et tous trois ont été réécrits au 1er novembre 2026.\n\n00:07.891 --> 00:11.831\nL\'indicateur indemande une information accessible, détaillée et vérifiable sur chaque\n\n00:12.331 --> 00:15.571\nprestation. Prérequis, objectif, durée, délai d\'accès,\n\n00:15.971 --> 00:18.551\ntarif, contact, méthode, évaluation,\n\n00:19.131 --> 00:22.779\naccessibilité. Il s\'enrichit du type de reconnaissance de la formation\n\n00:23.279 --> 00:26.539\net des modalités de financement, et il interdit toute mention de nature à tromper le\n\n00:27.039 --> 00:30.559\npublic. L\'indicateur 2 demande de publier des indicateurs de résultats\n\n00:31.059 --> 00:34.639\nen expliquant comment ils sont calculés. L\'indicateur 3, pour les formations\n\n00:35.139 --> 00:38.739\ncertifiantes, demande d\'informer sur les taux d\'obtention, les blocs de compétences,\n\n00:39.019 --> 00:41.839\nles passerelles, les débouchés et désormais les poursuites d\'études.\n\n00:42.619 --> 00:46.219\nEntraînez-vous à repérer les communications conformes et celles qui pourraient induire en erreur.\n\n"
+		};
+	window["st_{E7CC46D5-8B31-4594-8C1C-CF7A96B92C99}"]?.("sndAsset4", subtitles);
+})();

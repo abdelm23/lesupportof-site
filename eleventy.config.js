@@ -46,7 +46,7 @@ export default function (eleventyConfig) {
     if (typeof url !== 'string') return false;
     return href === '/' ? url === '/' : url.startsWith(href);
   });
-  eleventyConfig.addFilter('secteurs', (formations) => [...new Set(formations.map((f) => f.secteur))]);
+  eleventyConfig.addFilter('domaines', (modules) => [...new Set(modules.map((m) => m.domaine))]);
   eleventyConfig.addFilter('json', (v) => JSON.stringify(v).replace(/</g, '\\u003c'));
 
   // Articles publiés, du plus récent au plus ancien

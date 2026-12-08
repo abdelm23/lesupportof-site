@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon 1 · Comprendre et désamorcer un conflit — Gérer les conflits clients</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Roboto:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17171A; --ink2:#26262b; --grey:#6C6C72; --grey2:#9A9AA0; --line:#DADADE; --paper:#F5F5F6; --paper2:#ECECEF;
+  --sand:#C8A96A; --sand2:#a88a4e; --cream:#FBF8F1;
+  --ok:#2E9E6B; --mid:#D9A23B; --ko:#D2493F;
+  --ft:'Jost','Gill Sans','Segoe UI',sans-serif; --fb:'Roboto','Segoe UI',Arial,sans-serif; --fq:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0b0d;overflow:hidden}
+body{font-family:var(--fb);color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0b0d}
+#stage{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--paper);transform-origin:center center;flex:none}
+.screen{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}
+.screen.on{opacity:1;pointer-events:auto}
+.kicker{font-family:var(--ft);font-weight:500;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--sand2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-family:var(--ft);font-weight:500;font-size:19px;
+  background:var(--sand);color:var(--ink);transition:transform .15s,background .2s,opacity .3s;box-shadow:0 10px 26px rgba(200,169,106,.28)}
+.btn:hover{transform:translateY(-2px);background:#d6b97c}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.btn.dark:hover{background:#2c2c31}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);box-shadow:none}
+.btn.small{padding:10px 20px;font-size:16px}
+.btn:disabled{opacity:.35 !important;pointer-events:none}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shake .45s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,169,106,.7)}100%{box-shadow:0 0 0 18px rgba(200,169,106,0)}}
+
+/* ---------- BARRE DU HAUT ---------- */
+#topbar{position:absolute;left:0;right:0;top:0;height:58px;display:none;align-items:center;gap:16px;padding:0 24px;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#topbar .brand{font-family:var(--ft);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+#topbar .sp{flex:1}
+.gates-mini{display:flex;gap:6px;align-items:center}
+.gates-mini i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-style:normal;font-family:var(--ft);font-size:13px;display:grid;place-items:center;color:var(--grey2)}
+.gates-mini i.ok{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.gates-mini i.cur{border-color:var(--sand);color:var(--ink);animation:pulse 1.8s infinite}
+.pts{display:flex;align-items:center;gap:7px;font-family:var(--ft);font-weight:500;font-size:18px;background:var(--ink);color:#fff;padding:6px 14px;border-radius:999px}
+.pts span{color:var(--sand)}
+.pts.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.tb-btn{height:36px;padding:0 14px;border-radius:999px;background:var(--paper);font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.tb-btn:hover{background:var(--paper2)}
+.flypts{position:absolute;font-family:var(--ft);font-weight:600;font-size:24px;color:var(--sand2);z-index:60;pointer-events:none;animation:flyup 1.3s ease forwards}
+@keyframes flyup{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+
+/* ---------- COUVERTURE ---------- */
+#s-cover{background:#0b0b0d}
+#s-cover .bg{position:absolute;right:0;top:0;width:820px;height:720px;background:url(assets/couverture.png) center/cover;filter:grayscale(.15);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+#s-cover .veil{position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0d 0%,#0b0b0d 38%,rgba(11,11,13,.6) 55%,rgba(11,11,13,0) 78%)}
+.cover-in{position:absolute;left:80px;top:0;bottom:0;width:620px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.cover-in .formation{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:34px}
+.cover-in .kicker{color:var(--sand)}
+.cover-in h1{font-family:var(--ft);font-weight:300;font-size:60px;line-height:1.04;margin:16px 0 22px}
+.cover-in h1 em{font-style:normal;color:var(--sand)}
+.cover-in p{font-size:20px;line-height:1.5;color:rgba(255,255,255,.82);max-width:540px}
+.cover-meta{display:flex;gap:26px;margin:26px 0 38px;font-size:16px;color:rgba(255,255,255,.7)}
+.cover-meta b{color:#fff;font-weight:500}
+.resume{margin-left:14px}
+
+/* ---------- INTRO ---------- */
+#s-intro .bg{position:absolute;inset:0;background:url(assets/salon.jpg) center/cover;filter:brightness(.82)}
+#s-intro .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,13,.75) 0%,rgba(11,11,13,.35) 50%,rgba(11,11,13,0) 75%)}
+#s-intro .hugo{position:absolute;right:70px;bottom:-30px;height:660px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));opacity:0;transform:translateX(40px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+#s-intro.on .hugo{opacity:1;transform:none}
+.intro-l{position:absolute;left:80px;top:110px;width:600px;color:#fff}
+.intro-l h2{font-family:var(--ft);font-weight:300;font-size:46px;line-height:1.08;margin:12px 0 26px}
+.dlg{display:flex;flex-direction:column;gap:14px}
+.dline{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.96);color:var(--ink2);border-radius:18px;padding:14px 18px;font-size:18px;line-height:1.48;box-shadow:0 14px 34px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);transition:all .5s}
+.dline.in{opacity:1;transform:none}
+.dline .av{flex:none;width:46px;height:46px;border-radius:50%;background:center 18%/cover;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sand)}
+.dline b{display:block;font-family:var(--ft);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand2)}
+.intro-go{margin-top:24px;opacity:0;transition:opacity .5s}
+
+/* ---------- CARTE DU PARCOURS ---------- */
+#s-map{background:#0f0f11}
+#s-map .bg{position:absolute;inset:0;background:url(assets/terminal.jpg) center/cover;filter:brightness(.32) blur(2px);transform:scale(1.05)}
+.board{position:absolute;left:46px;top:84px;width:860px;height:600px;border-radius:26px;background:linear-gradient(160deg,#1d1d22,#121215);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.board h2{position:absolute;left:44px;top:34px;font-family:var(--ft);font-weight:300;font-size:40px;color:#fff}
+.board .sub{position:absolute;left:46px;top:90px;font-family:var(--ft);font-weight:500;font-size:14px;letter-spacing:.2em;color:var(--sand)}
+#route{position:absolute;inset:0}
+.gate{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:170px;color:#fff;text-align:center}
+.gate .dot{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--ft);font-weight:500;font-size:22px;background:#2b2b31;border:2px solid rgba(255,255,255,.18);transition:transform .2s}
+.gate .lab{margin-top:10px;font-family:var(--ft);font-size:16px;line-height:1.25;color:rgba(255,255,255,.88)}
+.gate .lab small{display:block;font-size:11px;letter-spacing:.2em;color:var(--sand);margin-bottom:2px}
+.gate.locked .dot{color:rgba(255,255,255,.5);font-size:18px}
+.gate.locked .lab{color:rgba(255,255,255,.45)}
+.gate.done .dot{background:var(--ink);border-color:var(--sand);color:var(--sand)}
+.gate.open .dot{background:var(--sand);border-color:var(--sand);color:var(--ink);animation:pulse 1.6s infinite}
+.gate.open:hover .dot,.gate.done:hover .dot{transform:scale(1.08)}
+.gate .here{position:absolute;top:-44px;font-family:var(--ft);font-weight:600;font-size:12px;letter-spacing:.16em;color:var(--sand);white-space:nowrap}
+.gate .here::after{content:"▼";display:block;font-size:10px}
+#s-map .hugo{position:absolute;right:-20px;bottom:-20px;height:640px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.map-bubble{position:absolute;right:50px;top:84px;width:330px;background:#fff;border-radius:18px;padding:16px 20px;font-size:17px;line-height:1.45;color:var(--ink2);box-shadow:0 16px 40px rgba(0,0,0,.4);z-index:3}
+.map-bubble b{display:block;font-family:var(--ft);font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--sand2);margin-bottom:3px}
+
+/* ---------- PAGES DE PORTE ---------- */
+#s-gate{background:var(--paper)}
+#s-gate .hugo{position:absolute;right:-24px;bottom:-30px;height:540px;z-index:5;transition:opacity .3s;filter:drop-shadow(0 18px 24px rgba(0,0,0,.18))}
+#s-gate .glow{position:absolute;right:-120px;bottom:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,106,.22),rgba(200,169,106,0) 65%)}
+.say{position:absolute;right:28px;top:76px;width:360px;background:#fff;border-radius:18px;padding:14px 18px 14px;box-shadow:0 14px 34px rgba(0,0,0,.12);z-index:6;transition:opacity .3s}
+.say .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.say .av{width:34px;height:34px;border-radius:50%;background:center 18%/cover;flex:none}
+.say .hd b{font-family:var(--ft);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand2)}
+.say .hd .tools{margin-left:auto;display:flex;gap:4px}
+.say .hd .tools button{width:28px;height:28px;border-radius:50%;background:var(--paper);font-size:12px;color:var(--grey)}
+.say .hd .tools button:hover{background:var(--paper2)}
+.say p{font-size:17px;line-height:1.48;color:var(--ink2);min-height:50px}
+.say p span{opacity:.28;transition:opacity .2s}
+.say p span.on{opacity:1}
+.say::after{content:"";position:absolute;right:120px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+.say.lea::after{display:none}
+.gate-head{position:absolute;left:56px;top:82px;width:760px}
+.gate-head h2{font-family:var(--ft);font-weight:400;font-size:36px;line-height:1.1;margin-top:8px}
+.pages{position:absolute;left:56px;top:178px;width:800px;height:450px}
+.page{position:absolute;inset:0;display:none}
+.page.on{display:block;animation:pin .5s ease}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gate-foot{position:absolute;left:84px;bottom:26px;width:772px;display:flex;align-items:center;gap:12px}
+.steps{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--grey)}
+.steps i{width:26px;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--sand)}
+.steps i.done{background:var(--ink)}
+.gate-foot .sp{flex:1}
+.lock-hint{font-size:14px;color:var(--grey);font-style:italic}
+
+/* écart */
+.gap-wrap{display:flex;gap:28px;align-items:flex-end;height:170px;margin:0 0 22px 6px}
+.gbar{width:120px;border-radius:14px 14px 4px 4px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;color:#fff;font-family:var(--ft);font-size:14px;text-align:center;line-height:1.2;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.gbar.a{background:var(--ink);height:0}
+.gbar.b{background:var(--grey2);height:0}
+.gap-brace{align-self:stretch;display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .6s}
+.gap-brace i{width:3px;height:70px;background:var(--ko);border-radius:2px;position:relative;margin-top:-40px}
+.gap-brace i::before,.gap-brace i::after{content:"";position:absolute;left:-6px;width:15px;height:3px;background:var(--ko)}
+.gap-brace i::before{top:0}.gap-brace i::after{bottom:0}
+.gap-brace span{font-family:var(--ft);font-size:24px;color:var(--ko);margin-top:-40px}
+.gap-brace span small{display:block;font-size:14px;color:var(--grey);font-family:var(--fb)}
+.causes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cause{background:#fff;border-radius:16px;padding:14px 14px 14px;box-shadow:0 6px 18px rgba(0,0,0,.05);min-height:178px}
+.cause .ic{font-size:26px}
+.cause b{display:block;font-family:var(--ft);font-weight:500;font-size:18px;line-height:1.2;margin:8px 0 6px}
+.cause p{font-size:15px;line-height:1.4;color:var(--grey)}
+.cause.hot{background:var(--ink);color:#fff}
+.cause.hot p{color:rgba(255,255,255,.75)}
+.cause.hot b{color:var(--sand)}
+
+/* trieur */
+.sort-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sort-top .cnt{font-family:var(--ft);font-size:15px;color:var(--grey)}
+.sit{background:#fff;border-radius:20px;padding:22px 26px;box-shadow:0 10px 26px rgba(0,0,0,.07);font-family:var(--fq);font-size:22px;line-height:1.4;color:var(--ink);min-height:118px;display:flex;align-items:center;gap:16px;transition:transform .45s cubic-bezier(.5,0,.75,0),opacity .45s}
+.sit .ic{font-size:34px;flex:none}
+.sit.out{transform:translateY(160px) scale(.5);opacity:0}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.bin{background:var(--ink);color:#fff;border-radius:18px;padding:16px 14px;text-align:left;min-height:122px;position:relative;transition:transform .15s,background .2s}
+.bin:hover{transform:translateY(-3px);background:#2a2a30}
+.bin b{display:block;font-family:var(--ft);font-weight:500;font-size:18px;line-height:1.15}
+.bin small{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:6px;line-height:1.35}
+.bin em{position:absolute;right:12px;top:10px;font-style:normal;font-family:var(--ft);color:var(--sand);font-size:15px}
+.bin.good{background:var(--ok)}
+.bin.bad{background:var(--ko)}
+.fb{margin-top:14px;font-size:16px;line-height:1.45;color:var(--ink2);background:var(--cream);border-left:4px solid var(--sand);padding:10px 14px;border-radius:0 12px 12px 0;min-height:44px;opacity:0;transition:opacity .3s}
+.fb.in{opacity:1}
+
+/* thermomètre */
+.thermo{display:flex;gap:22px}
+.th-photo{width:330px;height:300px;border-radius:20px;overflow:hidden;position:relative;flex:none;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.th-photo img{position:absolute;height:100%;left:-150px;top:0;transition:opacity .35s}
+.th-photo .tag{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:7px 14px;font-family:var(--ft);font-weight:500;font-size:16px}
+.th-info{flex:1}
+.th-info h3{font-family:var(--ft);font-weight:400;font-size:30px;margin-bottom:12px}
+.th-info .row{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:10px;font-size:16px;line-height:1.45;color:var(--ink2)}
+.th-info .row small{display:block;font-family:var(--ft);font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--sand2);margin-bottom:2px}
+.energy{display:flex;gap:4px;margin-top:4px}
+.energy i{width:30px;height:10px;border-radius:3px;background:var(--paper2)}
+.energy i.on{background:var(--ko)}
+.slider-wrap{margin-top:20px;position:relative;width:760px}
+.track{height:12px;border-radius:6px;background:linear-gradient(90deg,#e9c46a,#e07b3a,#d2493f,#7aa98c,#2e9e6b)}
+input[type=range]{position:absolute;left:-10px;top:-12px;width:780px;height:36px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.stops{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--ft);font-size:14px;color:var(--grey)}
+.stops span{width:120px;text-align:center}
+.stops span:first-child{text-align:left}.stops span:last-child{text-align:right}
+.stops span.seen{color:var(--ink)}
+.stops span.seen::before{content:"✓ ";color:var(--ok)}
+
+/* respiration */
+.breath{display:flex;gap:30px;align-items:center}
+.bcircle{width:300px;height:300px;border-radius:50%;flex:none;position:relative;display:grid;place-items:center;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.bcircle .core{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e3cfa3,var(--sand));transition:transform 4s ease-in-out}
+.bcircle .lbl{position:absolute;font-family:var(--ft);font-size:22px;color:var(--ink)}
+.bcircle .lbl small{display:block;text-align:center;font-size:40px;font-weight:300}
+.b-side p{font-size:18px;line-height:1.55;color:var(--ink2);margin-bottom:14px}
+.win{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:6px 0 16px;font-family:var(--ft);font-size:13px;color:#fff;text-align:center}
+.win div{display:grid;place-items:center}
+
+/* défi */
+.defi{display:flex;gap:18px}
+.d-scene{width:320px;height:420px;border-radius:20px;overflow:hidden;position:relative;flex:none}
+.d-scene img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+.d-scene .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:15px;line-height:1.45}
+.d-scene .cap q{display:block;font-family:var(--fq);font-style:italic;font-size:19px;margin-top:8px;quotes:none;color:#fff}
+.d-opts{flex:1;display:flex;flex-direction:column;gap:10px}
+.d-opts .ttl{font-family:var(--ft);font-weight:500;font-size:13px;letter-spacing:.2em;color:var(--grey)}
+.dopt{display:flex;width:100%;gap:12px;text-align:left;background:#fff;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.42;color:var(--ink2);box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .15s,background .2s;border:2px solid transparent}
+.dopt:hover{transform:translateX(4px)}
+.dopt kbd{flex:none;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--sand);color:var(--sand2);font-family:var(--ft);font-size:14px;display:grid;place-items:center}
+.dopt.good{border-color:var(--ok);background:#effaf4}
+.dopt.bad{border-color:var(--ko);background:#fdf1f0}
+.dopt.off{opacity:.4;pointer-events:none}
+
+/* cartes à retourner */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.flip{height:300px;perspective:1000px;cursor:pointer}
+.flip .in3d{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .in3d{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px 18px;display:flex;flex-direction:column}
+.flip .f{background:var(--ink);color:#fff;justify-content:space-between}
+.flip .f .ic{font-size:40px}
+.flip .f b{font-family:var(--ft);font-weight:400;font-size:26px;line-height:1.1}
+.flip .f small{font-size:13px;color:var(--sand)}
+.flip .b{background:#fff;transform:rotateY(180deg);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.flip .b b{font-family:var(--ft);font-weight:500;font-size:19px;color:var(--sand2)}
+.flip .b p{font-size:16px;line-height:1.45;color:var(--ink2);margin:8px 0 12px}
+.flip .b q{font-family:var(--fq);font-style:italic;font-size:16px;line-height:1.4;color:var(--ink);quotes:none;background:var(--cream);padding:10px 12px;border-radius:10px;margin-top:auto}
+
+/* ordre */
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
+.slot{height:150px;border-radius:18px;border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;transition:all .3s}
+.slot .n{font-family:var(--ft);font-size:30px;font-weight:300;color:var(--grey2)}
+.slot.fill{border:2px solid var(--ink);background:var(--ink);color:#fff}
+.slot.fill .n{color:var(--sand)}
+.slot b{font-family:var(--ft);font-weight:500;font-size:19px}
+.slot small{font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;line-height:1.3}
+.slot.key{box-shadow:0 0 0 4px rgba(200,169,106,.55)}
+.pool{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:14px 22px;border-radius:999px;background:#fff;font-family:var(--ft);font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.07);transition:transform .15s,opacity .3s}
+.chip:hover{transform:translateY(-3px)}
+.chip.used{opacity:0;pointer-events:none}
+
+/* outils */
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{padding:10px 20px;border-radius:999px;background:#fff;font-family:var(--ft);font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.tab.on{background:var(--ink);color:#fff}
+.tab.seen::after{content:" ✓";color:var(--ok)}
+.tool-sub{font-size:16px;color:var(--grey);margin-bottom:14px}
+.letters{display:flex;gap:10px;margin-bottom:16px}
+.letter{width:180px;border-radius:16px;background:#fff;padding:12px 14px;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,.05);transition:all .2s;border:2px solid transparent}
+.letter big{display:block;font-family:var(--ft);font-weight:300;font-size:40px;line-height:1}
+.letter span{font-family:var(--ft);font-size:16px}
+.letter.on{border-color:currentColor}
+.sentence{background:#fff;border-radius:18px;padding:18px 22px;font-family:var(--fq);font-size:21px;line-height:1.55;color:var(--grey2);box-shadow:0 8px 22px rgba(0,0,0,.06)}
+.sentence span{transition:color .3s,background .3s;border-radius:6px;padding:0 2px}
+.sentence span.on{color:var(--ink)}
+.l-expl{margin-top:12px;font-size:16px;line-height:1.45;color:var(--ink2);min-height:46px}
+
+/* à dire / à éviter */
+.swipe{display:flex;flex-direction:column;align-items:center}
+.scard{width:600px;height:170px;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.09);display:grid;place-items:center;text-align:center;padding:20px 30px;font-family:var(--fq);font-size:28px;line-height:1.3;transition:transform .45s cubic-bezier(.5,0,.75,0),opacity .45s}
+.scard.l{transform:translateX(-260px) rotate(-12deg);opacity:0}
+.scard.r{transform:translateX(260px) rotate(12deg);opacity:0}
+.sbtns{display:flex;gap:16px;margin-top:22px}
+.sbtns button{width:220px;padding:16px;border-radius:16px;font-family:var(--ft);font-size:20px;color:#fff}
+.sbtns .no{background:var(--ko)}.sbtns .yes{background:var(--ok)}
+.sbtns button:hover{filter:brightness(1.08)}
+.scount{margin-top:14px;font-size:15px;color:var(--grey)}
+
+/* quiz */
+.q-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.q-dots{display:flex;gap:6px}
+.q-dots i{width:30px;height:8px;border-radius:4px;background:var(--line)}
+.q-dots i.ok{background:var(--ok)}.q-dots i.ko{background:var(--ko)}.q-dots i.on{background:var(--sand)}
+.q-q{font-family:var(--ft);font-weight:400;font-size:27px;line-height:1.25;margin-bottom:16px;min-height:68px}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-res{text-align:center;padding-top:30px}
+.q-res big{display:block;font-family:var(--ft);font-weight:300;font-size:90px;line-height:1}
+.q-res p{font-size:18px;color:var(--ink2);margin:12px 0 22px}
+
+/* ---------- FIN ---------- */
+#s-end{background:#0f0f11;color:#fff}
+#s-end .bg{position:absolute;inset:0;background:url(assets/salon-nb.jpg) center/cover;filter:brightness(.35)}
+#s-end .hugo{position:absolute;right:40px;bottom:-30px;height:640px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.end-l{position:absolute;left:80px;top:80px;width:620px}
+.badge{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0dcae,var(--sand) 60%,var(--sand2));display:grid;place-items:center;text-align:center;color:var(--ink);font-family:var(--ft);box-shadow:0 0 0 8px rgba(200,169,106,.25),0 20px 40px rgba(0,0,0,.4);transform:scale(0) rotate(-30deg);transition:transform .9s cubic-bezier(.2,1.4,.4,1)}
+.badge.in{transform:none}
+.badge b{display:block;font-size:34px;line-height:1}
+.badge small{font-size:11px;letter-spacing:.14em;font-weight:500}
+.end-l h2{font-family:var(--ft);font-weight:300;font-size:46px;line-height:1.08;margin:22px 0 10px}
+.end-l .score{font-size:18px;color:rgba(255,255,255,.75);margin-bottom:18px}
+.end-l .dlg .dline{font-size:17px}
+.end-btns{display:flex;gap:12px;margin-top:22px;opacity:0;transition:opacity .5s}
+
+.confetti{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;z-index:70;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(780px) rotate(720deg)}}
+#soundBtn{position:absolute;left:22px;bottom:20px;z-index:50;width:42px;height:42px;border-radius:50%;background:rgba(23,23,26,.75);color:#fff;font-size:18px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+  <!-- BARRE DU HAUT -->
+  <div id="topbar">
+    <span class="brand">Gérer les conflits clients · Leçon 1</span>
+    <div class="sp"></div>
+    <div class="gates-mini" id="gatesMini"></div>
+    <div class="pts" id="pts">★ <span id="ptsN">0</span></div>
+    <button class="tb-btn" id="toMap">Mon parcours</button>
+  </div>
+
+  <!-- COUVERTURE -->
+  <section class="screen on" id="s-cover">
+    <div class="bg"></div><div class="veil"></div>
+    <div class="cover-in">
+      <div class="formation">Gérer les conflits clients · Conciergerie aéroportuaire</div>
+      <div class="kicker">Leçon 1 · Les fondamentaux</div>
+      <h1>Comprendre et <em>désamorcer</em> un conflit</h1>
+      <p>D'où vient la colère d'un client, comment elle grimpe, et quels mots la font redescendre. Cinq portes à franchir avec Hugo, votre responsable d'équipe.</p>
+      <div class="cover-meta"><span>⏱ <b>15 min</b></span><span>🛂 <b>5 portes</b></span><span>🎮 <b>9 défis</b></span></div>
+      <div><button class="btn" id="goIntro">Commencer ▶</button><button class="btn ghost resume" id="goResume" style="display:none">Reprendre</button></div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="screen" id="s-intro">
+    <div class="bg"></div><div class="shade"></div>
+    <img class="hugo" src="assets/hugo-accueil.png" alt="Hugo, responsable d'équipe">
+    <div class="intro-l">
+      <div class="kicker" style="color:var(--sand)">Bienvenue à la conciergerie</div>
+      <h2>Un client hausse le ton.<br>Que faites-vous ?</h2>
+      <div class="dlg" id="introDlg"></div>
+      <div class="intro-go" id="introGo"><button class="btn" id="toMapBtn">Voir mon parcours ›</button></div>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="screen" id="s-map">
+    <div class="bg"></div>
+    <div class="board">
+      <h2>Votre parcours</h2>
+      <div class="sub" id="mapSub">5 PORTES À FRANCHIR</div>
+      <svg id="route" viewBox="0 0 860 600"></svg>
+      <div id="gates"></div>
+    </div>
+    <img class="hugo" id="mapHugo" src="assets/hugo-montre.png" alt="Hugo">
+    <div class="map-bubble" id="mapBubble"></div>
+  </section>
+
+  <!-- PORTE -->
+  <section class="screen" id="s-gate">
+    <div class="glow"></div>
+    <img class="hugo" id="gHugo" src="assets/hugo-explique.png" alt="Hugo">
+    <div class="say" id="say">
+      <div class="hd"><div class="av" id="sayAv"></div><b id="sayWho">Hugo</b>
+        <div class="tools"><button id="sayReplay" title="Réécouter">↻</button><button id="saySkip" title="Passer">⏭</button></div></div>
+      <p id="sayTxt"></p>
+    </div>
+    <div class="gate-head"><div class="kicker" id="gKick"></div><h2 id="gTitle"></h2></div>
+    <div class="pages" id="pages"></div>
+    <div class="gate-foot">
+      <div class="steps" id="gSteps"></div>
+      <div class="sp"></div>
+      <span class="lock-hint" id="lockHint"></span>
+      <button class="btn dark small" id="gNext" disabled>Suivant ›</button>
+    </div>
+  </section>
+
+  <!-- FIN -->
+  <section class="screen" id="s-end">
+    <div class="bg"></div>
+    <img class="hugo" src="assets/hugo-bravo.png" alt="Hugo applaudit">
+    <div class="end-l">
+      <div class="badge" id="badge"><div><small>PRÊT POUR</small><b>Le comptoir</b><small>LEÇON 1 ✓</small></div></div>
+      <h2>Cinq portes franchies.</h2>
+      <div class="score" id="endScore"></div>
+      <div class="dlg" id="endDlg"></div>
+      <div class="end-btns" id="endBtns">
+        <a class="btn" href="../conflits-l2/index.html" style="text-decoration:none">Leçon 2 : face au client ›</a>
+        <button class="btn ghost" id="restart">↻ Recommencer</button>
+      </div>
+    </div>
+  </section>
+
+  <button id="soundBtn" title="Son activé / coupé">🔊</button>
+  <audio id="voice" preload="auto"></audio>
+</div></div>
+
+<script>
+/* ================= OUTILS ================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const stage = $('#stage');
+const K = () => Math.min(innerWidth / 1280, innerHeight / 720);
+/* zoom (et non transform) : le navigateur redessine textes et photos à la taille réelle de l'écran, donc net même en plein écran */
+const ZOOM = window.CSS && CSS.supports('zoom', '2');
+function fit(){ const k = Math.min(innerWidth / 1280, innerHeight / 720); if (ZOOM) stage.style.zoom = k; else stage.style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const SAVE = 'conflits-lecon1';
+const st = Object.assign({ done: [], pts: 0, seen: {} }, JSON.parse(localStorage.getItem(SAVE) || '{}'));
+const save = () => localStorage.setItem(SAVE, JSON.stringify(st));
+const AVURL = w => 'url(' + (w === 'lea' ? 'assets/lea.jpg' : 'assets/hugo-face.jpg') + ')';
+
+function show(id){
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  $('#topbar').style.display = ['s-cover', 's-intro', 's-end'].includes(id) ? 'none' : 'flex';
+  if (id !== 's-gate') stopVoice();
+  renderMini();
+}
+function renderMini(){
+  const n = nextGate();
+  $('#gatesMini').innerHTML = GATES.map((g, i) => '<i class="' + (st.done.includes(i) ? 'ok' : i === n ? 'cur' : '') + '">' + (st.done.includes(i) ? '✓' : i + 1) + '</i>').join('');
+  $('#ptsN').textContent = st.pts;
+}
+function addPts(n, el, key){
+  if (st.done.includes(cur.g) && $('#s-gate').classList.contains('on')) return; // pas de points en revisitant une porte franchie
+  if (key){ if (st.seen[key]) return; st.seen[key] = 1; }
+  st.pts += n; save(); $('#ptsN').textContent = st.pts;
+  const p = $('#pts'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump');
+  if (el){ const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = K();
+    const f = document.createElement('div'); f.className = 'flypts'; f.textContent = '+' + n + ' ★';
+    f.style.left = ((r.left - s.left) / k + r.width / k / 2 - 30) + 'px'; f.style.top = ((r.top - s.top) / k - 8) + 'px';
+    stage.appendChild(f); setTimeout(() => f.remove(), 1300); }
+}
+function confetti(n = 80){
+  const cols = ['#C8A96A', '#ffffff', '#17171A', '#e3cfa3', '#2E9E6B'];
+  for (let i = 0; i < n; i++){ const c = document.createElement('div'); c.className = 'confetti';
+    c.style.left = Math.random() * 1280 + 'px'; c.style.background = cols[i % cols.length];
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; c.style.animationDelay = Math.random() * .5 + 's';
+    stage.appendChild(c); setTimeout(() => c.remove(), 4200); }
+}
+
+/* ================= VOIX ET BULLE ================= */
+/* Chaque réplique peut avoir son MP3 (assets/voix/<id>-<n>.mp3). Sans fichier, la bulle avance à la vitesse de lecture. */
+let soundOn = true; const voice = $('#voice');
+$('#soundBtn').onclick = () => { soundOn = !soundOn; $('#soundBtn').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn) voice.pause(); };
+const NAR = { segs: [], i: 0, id: '', tok: 0, done: null, raf: 0 };
+function stopVoice(){ NAR.tok++; voice.pause(); cancelAnimationFrame(NAR.raf); }
+function narrate(id, segs, done){
+  stopVoice(); NAR.id = id; NAR.segs = segs; NAR.i = 0; NAR.done = done; nextSeg(NAR.tok);
+}
+function nextSeg(tok){
+  if (tok !== NAR.tok) return;
+  const s = NAR.segs[NAR.i];
+  if (!s){ const d = NAR.done; NAR.done = null; d && d(); return; }
+  const who = s.w || 'hugo';
+  $('#say').classList.toggle('lea', who === 'lea');
+  $('#sayAv').style.backgroundImage = AVURL(who); $('#sayWho').textContent = who === 'lea' ? 'Léa, nouvelle concierge' : 'Hugo';
+  if (s.pose) $('#gHugo').src = 'assets/hugo-' + s.pose + '.png';
+  const words = s.t.split(' ');
+  $('#sayTxt').innerHTML = words.map(w => '<span>' + w + '</span>').join(' ');
+  if (s.cue !== undefined) cue(s.cue);
+  const spans = $$('#sayTxt span'), myTok = tok;
+  const fallback = Math.max(1600, words.length * 360);
+  let t0 = performance.now(), dur = fallback, useAudio = false;
+  const finish = () => { if (myTok !== NAR.tok) return; spans.forEach(x => x.classList.add('on')); NAR.i++; setTimeout(() => nextSeg(myTok), 450); };
+  const loop = () => {
+    if (myTok !== NAR.tok) return;
+    const el = useAudio ? voice.currentTime * 1000 : performance.now() - t0, d = useAudio && voice.duration ? voice.duration * 1000 : dur;
+    const k = Math.min(spans.length, Math.ceil(el / d * spans.length + .3));
+    spans.forEach((x, j) => x.classList.toggle('on', j < k));
+    if (!useAudio && el >= dur) return finish();
+    NAR.raf = requestAnimationFrame(loop);
+  };
+  if (soundOn){
+    voice.onended = () => { if (useAudio) finish(); };
+    voice.onerror = () => {};
+    voice.src = 'assets/voix/' + NAR.id + '-' + (NAR.i + 1) + '.mp3';
+    voice.play().then(() => { if (myTok === NAR.tok){ useAudio = true; } }).catch(() => {});
+  }
+  loop();
+}
+function skipNarration(){
+  stopVoice(); NAR.segs.forEach(s => { if (s.cue !== undefined) cue(s.cue); });
+  const last = NAR.segs[NAR.segs.length - 1];
+  if (last){ const w = last.w || 'hugo'; $('#say').classList.toggle('lea', w === 'lea'); $('#sayAv').style.backgroundImage = AVURL(w); $('#sayWho').textContent = w === 'lea' ? 'Léa, nouvelle concierge' : 'Hugo';
+    $('#sayTxt').innerHTML = '<span class="on">' + last.t + '</span>'; if (last.pose) $('#gHugo').src = 'assets/hugo-' + last.pose + '.png'; }
+  const d = NAR.done; NAR.done = null; d && d();
+}
+function cue(n){ $$('.page.on [data-cue]').forEach(e => { if (+e.dataset.cue <= n) e.classList.add('in'); }); }
+$('#saySkip').onclick = skipNarration;
+$('#sayReplay').onclick = () => { const p = PAGES[curPageKey()]; if (p && p.talk) narrate(curPageKey(), p.talk, NAR.done || (() => {})); };
+
+/* ================= LES PORTES ================= */
+const GATES = [
+  { t: 'Pourquoi un conflit naît', short: 'D’où vient\nun conflit', pages: ['ecart', 'tri'] },
+  { t: 'Le cycle d’un conflit', short: 'Le cycle\nd’un conflit', pages: ['thermo', 'souffle', 'defi1'] },
+  { t: 'Désamorcer', short: 'Désamorcer', pages: ['principes', 'ordre', 'defi2'] },
+  { t: 'Trouver les mots', short: 'Trouver\nles mots', pages: ['outils', 'phrases'] },
+  { t: 'Contrôle final', short: 'Contrôle\nfinal', pages: ['quiz'] }
+];
+const nextGate = () => { for (let i = 0; i < GATES.length; i++) if (!st.done.includes(i)) return i; return GATES.length; };
+
+/* ---------- Pages ---------- */
+const PAGES = {};
+
+/* PORTE 1 · L'écart et les 5 causes */
+PAGES.ecart = {
+  html: `<div class="gap-wrap">
+      <div class="gbar a" id="barA">Ce que le client<br>attendait</div>
+      <div class="gbar b" id="barB">Ce qu'il a<br>vécu</div>
+      <div class="gap-brace" id="brace"><i></i><span>L'écart<small>= le conflit</small></span></div>
+    </div>
+    <div class="causes">
+      <div class="cause rv" data-cue="2"><div class="ic">🗣️</div><b>Divergence d'opinions</b><p>Il pensait que le chauffeur l'attendrait à la sortie, l'agent l'attendait au parking.</p></div>
+      <div class="cause rv" data-cue="3"><div class="ic">🎯</div><b>Attentes non satisfaites</b><p>Il espérait un accueil personnalisé, il a eu un service standard.</p></div>
+      <div class="cause rv" data-cue="4"><div class="ic">✍️</div><b>Erreur humaine</b><p>Une mauvaise heure saisie dans la réservation.</p></div>
+      <div class="cause rv" data-cue="5"><div class="ic">🧩</div><b>Problème d'organisation</b><p>Un seul chauffeur pour trois arrivées simultanées.</p></div>
+      <div class="cause hot rv" data-cue="6"><div class="ic">💔</div><b>Promesse non tenue</b><p>Le salon promis est complet. La plus sensible : elle touche à la confiance.</p></div>
+    </div>`,
+  talk: [
+    { t: 'Un conflit naît toujours d’un écart : entre ce que le client attendait…', cue: 0, pose: 'explique' },
+    { t: '… et ce qu’il a réellement vécu. Plus l’écart est grand, plus la colère monte.', cue: 1 },
+    { t: 'Cet écart a cinq origines possibles. Une divergence d’opinions…', cue: 2 },
+    { t: 'des attentes non satisfaites…', cue: 3 },
+    { t: 'une erreur humaine…', cue: 4 },
+    { t: 'un problème d’organisation…', cue: 5 },
+    { t: 'et la plus sensible : une promesse non tenue, parce qu’elle touche à la confiance.', cue: 6, pose: 'montre' }
+  ],
+  init(el, api){
+    const orig = cue;
+    api.onCue = n => { if (n >= 0) $('#barA').style.height = '160px'; if (n >= 1){ $('#barB').style.height = '86px'; $('#brace').style.opacity = 1; } };
+    api.talkThen(() => api.done());
+  }
+};
+
+/* PORTE 1 · Le tri des familles */
+const TRI = [
+  { s: 'Le client n’a jamais reçu le message l’informant du changement de terminal.', ic: '📩', a: 0, f: 'Une information mal transmise : c’est un conflit de communication. On clarifie, puis on s’excuse.' },
+  { s: 'Le chauffeur est bloqué : deux arrivées ont été planifiées à la même heure.', ic: '🚘', a: 1, f: 'Retard et erreur logistique : c’est l’organisation. On anticipe et on prépare un plan B.' },
+  { s: 'Une cliente fidèle trouve l’accueil froid : personne ne l’a appelée par son nom.', ic: '🥶', a: 2, f: 'Un service jugé impersonnel : c’est la satisfaction. On personnalise la relation.' },
+  { s: 'Il avait réservé un salon avec douche. Le salon n’en a pas.', ic: '🚿', a: 3, f: 'Le service diffère de la promesse : attentes non satisfaites. On réaligne et on corrige.' },
+  { s: 'Un siège enfant avait été demandé, mais la demande n’est jamais arrivée au chauffeur.', ic: '👶', a: 0, f: 'La demande s’est perdue en route : encore un conflit de communication.' },
+  { s: 'Le vol a deux heures de retard et personne n’a déplacé le transfert retour.', ic: '⏰', a: 1, f: 'Un imprévu non anticipé : c’est l’organisation. Le plan B aurait évité le conflit.' }
+];
+const FAM = [
+  { t: 'Communication', r: 'Clarifier, s’excuser' },
+  { t: 'Organisation', r: 'Anticiper, plan B' },
+  { t: 'Satisfaction', r: 'Personnaliser' },
+  { t: 'Attentes non satisfaites', r: 'Réaligner, corriger' }
+];
+PAGES.tri = {
+  html: `<div class="sort-top"><span class="kicker">Mini-jeu · Classez la situation</span><span class="cnt" id="triCnt"></span></div>
+    <div class="sit" id="sit"></div>
+    <div class="bins" id="bins">${FAM.map((f, i) => '<button class="bin" data-i="' + i + '"><em>0</em><b>' + f.t + '</b><small>→ ' + f.r + '</small></button>').join('')}</div>
+    <div class="fb" id="triFb"></div>`,
+  talk: [
+    { t: 'Les conflits se rangent en quatre familles, et chacune appelle sa réponse.', pose: 'explique' },
+    { t: 'À vous : à quelle famille appartient chaque situation ? Cliquez sur la bonne colonne.', pose: 'montre' }
+  ],
+  init(el, api){
+    let k = 0, miss = false; const cnt = [0, 0, 0, 0], order = shuffle(TRI);
+    const draw = () => { const s = order[k]; $('#sit').className = 'sit'; $('#sit').innerHTML = '<span class="ic">' + s.ic + '</span><span>' + s.s + '</span>'; $('#triCnt').textContent = 'Situation ' + (k + 1) + ' sur ' + order.length; miss = false; };
+    draw(); api.talkThen(() => {});
+    $$('#bins .bin').forEach(b => b.onclick = async () => {
+      if (k >= order.length || b.dataset.busy) return;
+      const s = order[k], i = +b.dataset.i;
+      if (i === s.a){
+        b.dataset.busy = 1; b.classList.add('good'); cnt[i]++; b.querySelector('em').textContent = cnt[i];
+        if (!miss) addPts(10, b);
+        $('#triFb').innerHTML = '✓ ' + s.f; $('#triFb').classList.add('in');
+        $('#sit').classList.add('out'); await wait(1300); b.classList.remove('good'); delete b.dataset.busy;
+        k++; if (k < order.length) draw(); else { $('#sit').className = 'sit'; $('#sit').innerHTML = '<span class="ic">🏁</span><span>Six situations classées. Retenez surtout la réponse qui va avec chaque famille.</span>'; $('#triCnt').textContent = ''; api.done(); say1('Bravo ! Identifier la famille, c’est déjà savoir quoi répondre.', 'bravo'); }
+      } else {
+        miss = true; b.classList.add('bad', 'shake'); setTimeout(() => b.classList.remove('bad', 'shake'), 600);
+        $('#triFb').innerHTML = '✗ Pas tout à fait. Demandez-vous : qu’est-ce qui a vraiment manqué ? Une information, une organisation, une attention, ou la promesse ?'; $('#triFb').classList.add('in');
+      }
+    });
+  }
+};
+
+/* PORTE 2 · Le thermomètre */
+const PHASES = [
+  { t: 'L’étincelle', img: 'montre', sig: 'Une remarque, un soupir, un regard sur la montre.', act: 'Une simple question suffit : « Tout se passe bien pour vous ? »', e: 1 },
+  { t: 'L’escalade', img: 'compte', sig: 'Il énumère les reproches, le ton monte.', act: 'Écouter sans interrompre, puis reformuler.', e: 2 },
+  { t: 'La crise', img: 'colere', sig: 'Voix forte, gestes, menace de partir ou de se plaindre.', act: 'Reconnaître l’émotion, s’éloigner du public, laisser passer le pic.', e: 5 },
+  { t: 'La désescalade', img: 'ecoute', sig: 'Il se pose, écoute, pose des questions.', act: 'Valider les faits ensemble, puis proposer une solution réaliste.', e: 3 },
+  { t: 'La résolution', img: 'satisfait', sig: 'Un accord est trouvé, le client se détend.', act: 'Confirmer par écrit et annoncer le suivi.', e: 1 }
+];
+PAGES.thermo = {
+  html: `<div class="thermo">
+      <div class="th-photo"><img id="thImg" src="assets/client-montre.jpg" alt=""><div class="tag" id="thTag"></div></div>
+      <div class="th-info"><h3 id="thT"></h3>
+        <div class="row"><small>LES SIGNES</small><span id="thSig"></span></div>
+        <div class="row"><small>CE QUE VOUS FAITES</small><span id="thAct"></span></div>
+        <div class="row"><small>ÉNERGIE NÉCESSAIRE POUR DÉSAMORCER</small><div class="energy" id="thE"></div></div>
+      </div>
+    </div>
+    <div class="slider-wrap"><div class="track"></div><input type="range" min="0" max="4" step="1" value="0" id="thR"></div>
+    <div class="stops" id="thStops">${['Étincelle', 'Escalade', 'Crise', 'Désescalade', 'Résolution'].map(t => '<span>' + t + '</span>').join('')}</div>`,
+  talk: [
+    { t: 'Un conflit suit un cycle en cinq phases : l’étincelle, l’escalade, la crise, la désescalade et la résolution.', pose: 'explique' },
+    { t: 'Faites glisser le curseur pour les parcourir. Regardez l’énergie qu’il faut à chaque phase : plus on agit tôt, moins cela coûte.', pose: 'montre' }
+  ],
+  init(el, api){
+    const seen = new Set();
+    const set = v => {
+      const p = PHASES[v]; seen.add(v);
+      const img = $('#thImg'); img.style.opacity = 0; setTimeout(() => { img.src = 'assets/client-' + p.img + '.jpg'; img.style.opacity = 1; }, 180);
+      $('#thTag').textContent = (v + 1) + ' · ' + p.t; $('#thT').textContent = p.t; $('#thSig').textContent = p.sig; $('#thAct').textContent = p.act;
+      $('#thE').innerHTML = [1, 2, 3, 4, 5].map(i => '<i class="' + (i <= p.e ? 'on' : '') + '"></i>').join('');
+      $$('#thStops span').forEach((s, i) => s.classList.toggle('seen', seen.has(i)));
+      if (seen.size === 5 && !api.isDone()){ api.done(); addPts(10, $('#thR')); say1('Vous voyez la différence ? À l’étincelle, une question suffit. En crise, il faut cinq fois plus d’énergie.', 'explique'); }
+    };
+    $('#thR').oninput = e => set(+e.target.value); set(0);
+    api.talkThen(() => {}); api.hint('Parcourez les cinq phases');
+  }
+};
+
+/* PORTE 2 · La fenêtre des 90 secondes */
+PAGES.souffle = {
+  html: `<div class="breath">
+      <div class="bcircle"><div class="core" id="bCore"></div><div class="lbl" id="bLbl">Prêt ?<small></small></div></div>
+      <div class="b-side">
+        <div class="kicker">La fenêtre des 90 secondes</div>
+        <div class="win rv" data-cue="1"><div style="flex:3;background:var(--ko)">Pic d'émotion · 1 à 2 min</div><div style="flex:2;background:var(--ok)">Il peut écouter</div></div>
+        <p class="rv" data-cue="1">Pendant le pic, le client <b>n'entend pas les arguments</b>. Il a besoin que son émotion soit reconnue. Et vous, vous avez besoin de rester calme.</p>
+        <p class="rv" data-cue="2">Essayez maintenant : <b>inspirez sur 4 temps, expirez sur 6</b>, trois fois.</p>
+        <button class="btn dark rv" data-cue="2" id="bGo">Commencer l'exercice (30 s)</button>
+      </div>
+    </div>`,
+  talk: [
+    { w: 'lea', t: 'Et quand le client crie, je fais quoi, moi ?' },
+    { t: 'D’abord, vous respirez. Un pic d’émotion redescend naturellement en une à deux minutes.', cue: 1, pose: 'explique' },
+    { t: 'Accordez-vous cette pause : inspirez sur quatre temps, expirez sur six. Essayez avec moi.', cue: 2 }
+  ],
+  init(el, api){
+    api.talkThen(() => {}); api.hint('Faites l’exercice de respiration');
+    $('#bGo').onclick = async () => {
+      $('#bGo').disabled = true; const core = $('#bCore'), lbl = $('#bLbl');
+      for (let c = 0; c < 3; c++){
+        core.style.transition = 'transform 4s ease-in-out'; core.style.transform = 'scale(2.1)';
+        for (let s = 4; s > 0; s--){ lbl.innerHTML = 'Inspirez<small>' + s + '</small>'; await wait(1000); }
+        core.style.transition = 'transform 6s ease-in-out'; core.style.transform = 'scale(1)';
+        for (let s = 6; s > 0; s--){ lbl.innerHTML = 'Expirez<small>' + s + '</small>'; await wait(1000); }
+      }
+      lbl.innerHTML = 'Bien.<small>✓</small>'; addPts(10, $('#bGo')); api.done();
+      say1('Gérer un conflit commence par gérer sa propre réaction. Ce réflexe, gardez-le pour chaque client difficile.', 'bravo');
+    };
+  }
+};
+
+/* Défis à choix */
+function defiPage(o){
+  return {
+    html: `<div class="defi">
+        <div class="d-scene"><img src="assets/${o.img}" alt=""><div class="cap">${o.ctx}<q>${o.q}</q></div></div>
+        <div class="d-opts"><div class="ttl">QUE RÉPONDEZ-VOUS ?</div><div id="dOpts_${o.id}"></div><div class="fb" id="dFb_${o.id}"></div></div>
+      </div>`,
+    talk: o.talk,
+    init(el, api){
+      let miss = false;
+      const box = el.querySelector('#dOpts_' + o.id), fb = el.querySelector('#dFb_' + o.id);
+      box.innerHTML = shuffle(o.opts.map((x, i) => i)).map((i, k) => '<button class="dopt" data-i="' + i + '" style="margin-bottom:10px"><kbd>' + 'ABC'[k] + '</kbd><span>' + o.opts[i].s + '</span></button>').join('');
+      api.talkThen(() => {}); api.hint('Trouvez la meilleure réponse');
+      box.querySelectorAll('.dopt').forEach(b => b.onclick = () => {
+        const x = o.opts[+b.dataset.i];
+        box.querySelectorAll('.dopt').forEach(z => z.classList.remove('good', 'bad'));
+        fb.innerHTML = (x.ok ? '✓ ' : '✗ ') + x.f; fb.classList.add('in');
+        if (x.ok){ b.classList.add('good'); box.querySelectorAll('.dopt').forEach(z => { if (z !== b) z.classList.add('off'); });
+          if (!miss) addPts(20, b); api.done(); say1(o.win, 'bravo'); }
+        else { miss = true; b.classList.add('bad', 'shake'); setTimeout(() => b.classList.remove('shake'), 500); say1('Pas encore… Relisez mon commentaire et essayez une autre réponse.', 'explique', 'retry'); }
+      });
+    }
+  };
+}
+PAGES.defi1 = defiPage({ id: 1, img: 'comptoir-nb.jpg',
+  ctx: 'Son vol a été retardé, son transfert est parti sans lui. Au comptoir, devant les autres voyageurs, M. Royer hausse la voix :',
+  q: '« C’est inadmissible ! Je veux parler à un responsable ! »',
+  talk: [{ t: 'Premier défi : votre client est en pleine crise. Que répondez-vous ?', pose: 'montre' }],
+  win: 'Exactement : reconnaître l’émotion, prendre la main et l’éloigner du public. La crise peut redescendre.',
+  opts: [
+    { s: '« Calmez-vous, monsieur. Ce n’est pas de ma faute si le vol a été retardé. »', f: '« Calmez-vous » attise la colère, et se défausser coupe le lien. Le client entend : « votre problème ne me concerne pas ».' },
+    { s: '« Vous vous retrouvez sans transfert après un vol retardé : c’est épuisant. Je m’en occupe tout de suite. Venez, nous serons plus tranquilles ici. »', ok: 1, f: 'Vous reconnaissez la situation et l’émotion, vous agissez tout de suite et vous l’isolez du public : trois gestes qui font baisser la tension.' },
+    { s: '« Je vais chercher mon responsable. »', f: 'Parfois utile, mais trop tôt : vous perdez la main et il devra tout raconter une deuxième fois. Essayez d’abord de désamorcer vous-même.' }
+  ] });
+
+/* PORTE 3 · Les quatre principes */
+const PRINC = [
+  { ic: '👂', t: 'Écoute active', d: 'Laisser parler sans interrompre, puis reformuler.', q: '« Si je comprends bien, votre chauffeur… »' },
+  { ic: '🤝', t: 'Empathie', d: 'Reconnaître l’émotion, sans la juger.', q: '« Je comprends que ce soit frustrant. »' },
+  { ic: '⚡', t: 'Réactivité', d: 'Répondre vite : le silence est perçu comme du désintérêt.', q: '« Je m’en occupe tout de suite. »' },
+  { ic: '🎩', t: 'Courtoisie', d: 'Rester calme et constructif, en toute situation.', q: '« Merci de votre patience, monsieur. »' }
+];
+PAGES.principes = {
+  html: `<div class="flips">${PRINC.map((p, i) => '<div class="flip" data-i="' + i + '"><div class="in3d"><div class="f"><div class="ic">' + p.ic + '</div><div><b>' + p.t + '</b><br><small>Retourner ↻</small></div></div><div class="b"><b>' + p.t + '</b><p>' + p.d + '</p><q>' + p.q + '</q></div></div></div>').join('')}</div>`,
+  talk: [
+    { t: 'Quatre principes guident chaque échange, du premier mot au dernier.', pose: 'explique' },
+    { t: 'Retournez les quatre cartes pour les découvrir.', pose: 'montre' }
+  ],
+  init(el, api){
+    const seen = new Set(); api.talkThen(() => {}); api.hint('Retournez les quatre cartes');
+    el.querySelectorAll('.flip').forEach(f => f.onclick = () => {
+      f.classList.toggle('on'); seen.add(f.dataset.i);
+      if (seen.size === 4 && !api.isDone()){ api.done(); addPts(10, f); say1('L’écoute, l’empathie, la réactivité, la courtoisie : à vous de les incarner, même face au client le plus difficile.', 'bravo'); }
+    });
+  }
+};
+
+/* PORTE 3 · Les cinq étapes dans l'ordre */
+const ETAPES = [
+  { t: 'Écouter', d: 'sans interrompre' }, { t: 'Reformuler', d: 'avec ses propres mots' }, { t: 'Valider', d: 'l’accord sur les faits' },
+  { t: 'Proposer', d: 'une solution réaliste' }, { t: 'Suivre', d: 'vérifier la satisfaction' }
+];
+PAGES.ordre = {
+  html: `<div class="kicker" style="margin-bottom:12px">Mini-jeu · Remettez les étapes dans l'ordre</div>
+    <div class="slots" id="slots">${ETAPES.map((e, i) => '<div class="slot" data-i="' + i + '"><div class="n">' + (i + 1) + '</div></div>').join('')}</div>
+    <div class="pool" id="pool"></div><div class="fb" id="ordFb"></div>`,
+  talk: [
+    { t: 'Pour désamorcer, il y a cinq étapes, et l’ordre compte.', pose: 'explique' },
+    { t: 'Cliquez sur les étapes dans le bon ordre, de la première à la dernière.', pose: 'montre' }
+  ],
+  init(el, api){
+    let k = 0, miss = false; api.talkThen(() => {}); api.hint('Remettez les cinq étapes en ordre');
+    $('#pool').innerHTML = shuffle(ETAPES.map((e, i) => i)).map(i => '<button class="chip" data-i="' + i + '">' + ETAPES[i].t + '</button>').join('');
+    $$('#pool .chip').forEach(c => c.onclick = () => {
+      const i = +c.dataset.i;
+      if (i === k){
+        c.classList.add('used'); const s = $$('#slots .slot')[k]; s.classList.add('fill');
+        s.innerHTML = '<div class="n">' + (k + 1) + '</div><b>' + ETAPES[k].t + '</b><small>' + ETAPES[k].d + '</small>';
+        if (k === 2) s.classList.add('key');
+        k++; $('#ordFb').classList.remove('in');
+        if (k === 5){ if (!miss) addPts(20, s); else addPts(10, s); api.done();
+          $('#ordFb').innerHTML = '★ L’étape 3, <b>valider</b>, est la plus souvent oubliée : sans accord sur les faits, la solution tombe à plat.'; $('#ordFb').classList.add('in');
+          say1('Parfait. Et retenez bien la troisième : valider. C’est celle qu’on oublie le plus souvent.', 'bravo'); }
+      } else {
+        miss = true; c.classList.add('shake'); setTimeout(() => c.classList.remove('shake'), 500);
+        $('#ordFb').innerHTML = '✗ Pas encore. Indice : on ne peut pas proposer de solution avant d’avoir compris… et d’être d’accord sur ce qui s’est passé.'; $('#ordFb').classList.add('in');
+      }
+    });
+  }
+};
+
+PAGES.defi2 = defiPage({ id: 2, img: 'famille.jpg',
+  ctx: 'La famille Bensaïd arrive pour son transfert. Le siège enfant demandé n’est pas dans le véhicule. Le père :',
+  q: '« On l’avait demandé il y a une semaine ! »',
+  talk: [{ t: 'Deuxième défi. Appliquez les cinq étapes : quelle réponse les respecte ?', pose: 'montre' }],
+  win: 'Bravo : vous reconnaissez le fait, vous vous excusez, vous proposez une solution réaliste avec un délai… et une attention en plus.',
+  opts: [
+    { s: '« Le chauffeur n’a pas dû recevoir l’information, ce n’est pas lui le responsable. »', f: 'Chercher qui est fautif ne règle rien pour la famille, et rejette la responsabilité. Le client veut une solution, pas un coupable.' },
+    { s: '« Vous l’aviez demandé il y a une semaine, et il n’est pas là : je suis vraiment désolé. Un véhicule équipé arrive dans quinze minutes. Je vous offre un café au salon en attendant ? »', ok: 1, f: 'Reformulation, excuse, solution précise avec un délai, et une attention pour rendre l’attente agréable.' },
+    { s: '« Ce n’est pas grave, le trajet est court : l’enfant peut voyager sur les genoux. »', f: 'Vous minimisez le problème… et vous proposez une solution dangereuse et interdite. La sécurité ne se négocie jamais.' }
+  ] });
+
+/* PORTE 4 · Les trois outils */
+const OUTILS = [
+  { k: 'CNV', t: 'La communication non violente', u: 'Pour exprimer un problème sans accuser.', c: ['#C8A96A', '#D2493F', '#2E9E6B', '#3B6FB6'],
+    l: [['O', 'Observation', 'Votre transfert est arrivé vingt minutes après l’heure prévue,', 'Décrire le fait, sans jugement.'],
+        ['S', 'Sentiment', 'je comprends que vous soyez contrarié,', 'Nommer l’émotion du client.'],
+        ['B', 'Besoin', 'vous deviez être à l’heure à votre rendez-vous.', 'Identifier le besoin qui n’a pas été satisfait.'],
+        ['D', 'Demande', 'Puis-je vous réserver un véhicule prioritaire pour votre retour ?', 'Formuler une demande concrète et ouverte.']] },
+  { k: 'DESC', t: 'La méthode DESC', u: 'Pour dire non sans fermer la porte.', c: ['#C8A96A', '#D2493F', '#2E9E6B', '#3B6FB6'],
+    l: [['D', 'Décrire', 'Vous demandez le remboursement intégral de votre transfert.', 'Décrire la demande ou la situation, objectivement.'],
+        ['E', 'Exprimer', 'Je comprends votre déception.', 'Exprimer sa compréhension.'],
+        ['S', 'Spécifier', 'Je peux vous proposer un avoir sur votre prochain trajet,', 'Spécifier ce que l’on peut faire.'],
+        ['C', 'Conséquences', 'ainsi, votre prochain transfert sera entièrement pris en charge.', 'Conclure sur la conséquence positive pour le client.']] },
+  { k: 'LAER', t: 'La méthode LAER', u: 'Pour répondre à une objection.', c: ['#C8A96A', '#D2493F', '#2E9E6B', '#3B6FB6'],
+    l: [['L', 'Écouter', '(Vous laissez le client finir.)', 'Listen : écouter jusqu’au bout.'],
+        ['A', 'Reconnaître', 'C’est vrai, ce retard n’est pas acceptable.', 'Acknowledge : reconnaître ce qui est juste dans l’objection.'],
+        ['E', 'Explorer', 'Qu’est-ce qui vous a le plus gêné ?', 'Explore : chercher le vrai besoin.'],
+        ['R', 'Répondre', 'Voici ce que je vous propose…', 'Respond : répondre au besoin trouvé.']] }
+];
+PAGES.outils = {
+  html: `<div class="tabs" id="tTabs">${OUTILS.map((o, i) => '<button class="tab" data-i="' + i + '">' + o.k + '</button>').join('')}</div>
+    <div class="tool-sub" id="tSub"></div><div class="letters" id="tLet"></div><div class="sentence" id="tSen"></div><div class="l-expl" id="tExp"></div>`,
+  talk: [
+    { t: 'Trois outils vous aident à trouver les mots justes.', pose: 'explique' },
+    { t: 'Ouvrez chaque outil, puis cliquez sur ses lettres pour voir comment se construit la phrase.', pose: 'montre' }
+  ],
+  init(el, api){
+    const seen = {}; api.talkThen(() => {}); api.hint('Explorez les trois outils, lettre par lettre');
+    const open = i => {
+      const o = OUTILS[i]; seen[i] = seen[i] || new Set();
+      $$('#tTabs .tab').forEach((t, j) => t.classList.toggle('on', j === i));
+      $('#tSub').innerHTML = '<b>' + o.t + '</b> · ' + o.u;
+      $('#tLet').innerHTML = o.l.map((l, j) => '<button class="letter" data-j="' + j + '" style="color:' + o.c[j] + '"><big>' + l[0] + '</big><span style="color:var(--ink)">' + l[1] + '</span></button>').join('');
+      $('#tSen').innerHTML = o.l.map((l, j) => '<span data-j="' + j + '">' + l[2] + '</span>').join(' ');
+      $('#tExp').textContent = 'Cliquez sur une lettre.';
+      $$('#tLet .letter').forEach(b => b.onclick = () => {
+        const j = +b.dataset.j; seen[i].add(j);
+        $$('#tLet .letter').forEach(x => x.classList.toggle('on', x === b));
+        $$('#tSen span').forEach(s => { const on = +s.dataset.j <= j; s.classList.toggle('on', on); s.style.background = +s.dataset.j === j ? o.c[j] + '33' : 'transparent'; });
+        $('#tExp').innerHTML = '<b style="color:' + o.c[j] + '">' + o.l[j][0] + ' · ' + o.l[j][1] + '</b> : ' + o.l[j][3];
+        if (seen[i].size === 4) $$('#tTabs .tab')[i].classList.add('seen');
+        if ([0, 1, 2].every(x => seen[x] && seen[x].size === 4) && !api.isDone()){ api.done(); addPts(15, b); say1('Trois outils, une même logique : les faits, l’émotion, le besoin, puis seulement la réponse.', 'bravo'); }
+      });
+    };
+    $$('#tTabs .tab').forEach(t => t.onclick = () => open(+t.dataset.i)); open(0);
+  }
+};
+
+/* PORTE 4 · À dire ou à éviter */
+const PHR = [
+  { s: '« Calmez-vous. »', ok: 0, f: 'Un ordre, qui laisse entendre que sa colère est déplacée : elle redouble.' },
+  { s: '« Je comprends que ce soit frustrant. »', ok: 1, f: 'L’émotion est reconnue, sans juger.' },
+  { s: '« Ce n’est pas de ma faute. »', ok: 0, f: 'Se défausser coupe le lien. Pour le client, vous représentez toute l’entreprise.' },
+  { s: '« Je m’en occupe personnellement. »', ok: 1, f: 'Un interlocuteur unique, engagé : c’est rassurant.' },
+  { s: '« C’est la procédure. »', ok: 0, f: 'La règle seule sonne comme un mur. Expliquez-la et proposez ce qui est possible.' },
+  { s: '« Merci de me l’avoir signalé. »', ok: 1, f: 'La réclamation devient une information utile, et le client se sent écouté.' },
+  { s: '« Vous auriez dû réserver plus tôt. »', ok: 0, f: 'Un reproche : le client se sent jugé, la tension monte.' },
+  { s: '« Voici ce que je peux faire pour vous. »', ok: 1, f: 'On passe du problème à la solution, en positif.' }
+];
+PAGES.phrases = {
+  html: `<div class="swipe"><div class="kicker" style="margin-bottom:14px">Mini-jeu · À dire ou à éviter ?</div>
+      <div class="scard" id="sCard"></div>
+      <div class="sbtns"><button class="no" id="sNo">✗ À éviter</button><button class="yes" id="sYes">✓ À dire</button></div>
+      <div class="fb" id="sFb" style="width:600px"></div><div class="scount" id="sCnt"></div></div>`,
+  talk: [{ t: 'Dernier entraînement avant le contrôle : ces phrases, vous les dites… ou vous les évitez ?', pose: 'montre' }],
+  init(el, api){
+    let k = 0, good = 0, lock = false; const order = shuffle(PHR); api.talkThen(() => {}); api.hint('Triez les huit phrases');
+    const draw = () => { const c = $('#sCard'); c.className = 'scard'; c.textContent = order[k].s; $('#sCnt').textContent = (k + 1) + ' / ' + order.length + ' · ' + good + ' bonne' + (good > 1 ? 's' : '') + ' réponse' + (good > 1 ? 's' : ''); };
+    const ans = async v => {
+      if (lock || k >= order.length) return; lock = true; const p = order[k], right = (v === p.ok);
+      if (right){ good++; addPts(5, v ? $('#sYes') : $('#sNo')); }
+      $('#sFb').innerHTML = (right ? '✓ ' : '✗ ') + (p.ok ? 'À dire. ' : 'À éviter. ') + p.f; $('#sFb').classList.add('in');
+      $('#sCard').classList.add(v ? 'r' : 'l'); await wait(1500); k++; lock = false;
+      if (k < order.length) draw(); else { $('#sCard').className = 'scard'; $('#sCard').textContent = good + ' / 8 : ' + (good >= 6 ? 'vous avez l’oreille !' : 'relisez les commentaires.'); $('#sCnt').textContent = ''; api.done(); say1('Les mots comptent autant que les actes. Vous êtes prêt pour le contrôle final.', 'bravo'); }
+    };
+    $('#sYes').onclick = () => ans(1); $('#sNo').onclick = () => ans(0); draw();
+  }
+};
+
+/* PORTE 5 · Contrôle final */
+const QUIZ = [
+  { q: 'Un client soupire en regardant l’heure : « Encore ? » Dans quelle phase est-il ?', o: ['L’étincelle', 'L’escalade', 'La crise'], a: 0, f: 'Une remarque, un soupir : c’est l’étincelle. Une question suffit à ce stade.' },
+  { q: 'Quelle étape du désamorçage est la plus souvent oubliée ?', o: ['Reformuler', 'Valider l’accord sur les faits', 'Proposer une solution'], a: 1, f: 'Valider : sans accord sur les faits, la solution tombe à plat.' },
+  { q: 'Un client crie. Pendant le pic d’émotion…', o: ['je lui explique la procédure', 'je lui demande de se calmer', 'je reconnais son émotion : il n’entend pas encore les arguments'], a: 2, f: 'Le pic dure une à deux minutes : reconnaître l’émotion, respirer, puis argumenter.' },
+  { q: 'Le salon promis à un client est complet à son arrivée. Quelle famille de conflit ?', o: ['Communication', 'Attentes non satisfaites', 'Satisfaction'], a: 1, f: 'Le service diffère de la promesse : on réaligne et on corrige.' },
+  { q: 'La méthode DESC sert surtout à…', o: ['dire non sans fermer la porte', 'explorer le besoin caché du client', 'décrire ses propres émotions'], a: 0, f: 'Décrire, exprimer, spécifier, conséquences : un refus qui reste constructif.' },
+  { q: 'Quelle phrase applique l’empathie ?', o: ['« C’est la procédure. »', '« Je comprends que ce soit frustrant. »', '« Calmez-vous, s’il vous plaît. »'], a: 1, f: 'Reconnaître l’émotion, sans la juger.' }
+];
+PAGES.quiz = {
+  html: `<div id="qz"></div>`,
+  talk: [{ t: 'Contrôle final : six questions. Quatre bonnes réponses, et la porte s’ouvre.', pose: 'montre' }],
+  init(el, api){
+    let k = 0, sc = 0, res = []; api.talkThen(() => {}); api.hint('Répondez aux six questions');
+    const draw = () => {
+      const q = QUIZ[k];
+      $('#qz').innerHTML = '<div class="q-top"><span class="kicker">Question ' + (k + 1) + ' / ' + QUIZ.length + '</span><div class="q-dots">' + QUIZ.map((x, i) => '<i class="' + (res[i] === 1 ? 'ok' : res[i] === 0 ? 'ko' : i === k ? 'on' : '') + '"></i>').join('') + '</div></div>' +
+        '<div class="q-q">' + q.q + '</div><div class="q-opts">' + q.o.map((o, i) => '<button class="dopt" data-i="' + i + '"><kbd>' + 'ABC'[i] + '</kbd><span>' + o + '</span></button>').join('') + '</div><div class="fb" id="qFb"></div>';
+      $$('#qz .dopt').forEach(b => b.onclick = async () => {
+        if ($('#qz').dataset.lock) return; $('#qz').dataset.lock = 1;
+        const i = +b.dataset.i, ok = i === q.a; res[k] = ok ? 1 : 0; if (ok){ sc++; addPts(10, b); }
+        b.classList.add(ok ? 'good' : 'bad'); if (!ok) $$('#qz .dopt')[q.a].classList.add('good');
+        $$('#qz .dopt').forEach(z => { if (!z.classList.contains('good') && !z.classList.contains('bad')) z.classList.add('off'); });
+        $('#qFb').innerHTML = (ok ? '✓ ' : '✗ ') + q.f; $('#qFb').classList.add('in');
+        await wait(2300); delete $('#qz').dataset.lock; k++;
+        if (k < QUIZ.length) draw(); else result();
+      });
+    };
+    const result = () => {
+      const pass = sc >= 4;
+      $('#qz').innerHTML = '<div class="q-res"><span class="kicker">Résultat</span><big>' + sc + ' / ' + QUIZ.length + '</big><p>' + (pass ? 'La porte est ouverte : vous avez les fondamentaux.' : 'Il faut quatre bonnes réponses. Relisez les commentaires et retentez votre chance.') + '</p>' +
+        (pass ? '' : '<button class="btn dark" id="qAgain">↻ Recommencer le contrôle</button>') + '</div>';
+      if (pass){ api.done(); say1('Bravo ! Vous avez tout ce qu’il faut pour affronter un vrai client.', 'bravo'); confetti(60); }
+      else { say1('Pas encore. Reprenez tranquillement, vous y êtes presque.', 'explique', 'retry'); $('#qAgain').onclick = () => { k = 0; sc = 0; res = []; draw(); }; }
+    };
+    draw();
+  }
+};
+
+/* ================= MOTEUR DES PORTES ================= */
+let cur = { g: 0, p: 0 }, pageDone = {};
+const curPageKey = () => GATES[cur.g].pages[cur.p];
+function say1(t, pose, suf){ narrate(curPageKey() + '-' + (suf || 'fin'), [{ t, pose }], () => {}); }
+function openGate(g){
+  cur = { g, p: 0 }; pageDone = {};
+  const G = GATES[g];
+  $('#gKick').textContent = 'Porte ' + (g + 1) + ' · ' + G.t;
+  $('#pages').innerHTML = G.pages.map(k => '<div class="page" data-k="' + k + '">' + PAGES[k].html + '</div>').join('');
+  show('s-gate'); goPage(0);
+}
+const TITLES = { ecart: 'Un conflit, c’est d’abord un écart', tri: 'Quatre familles, quatre réponses', thermo: 'Les cinq phases d’un conflit', souffle: 'Quand le client crie', defi1: 'Défi · « C’est inadmissible ! »',
+  principes: 'Les quatre principes de chaque échange', ordre: 'Désamorcer en cinq étapes', defi2: 'Défi · Le siège enfant oublié', outils: 'Trois outils pour trouver les mots', phrases: 'Les mots qui apaisent, les mots qui blessent', quiz: 'Six questions pour ouvrir la porte' };
+function goPage(p){
+  cur.p = p; const G = GATES[cur.g], key = G.pages[p];
+  $$('#pages .page').forEach((pg, i) => pg.classList.toggle('on', i === p));
+  $('#gTitle').textContent = TITLES[key];
+  $('#gSteps').innerHTML = 'Étape ' + (p + 1) + '/' + G.pages.length + ' ' + G.pages.map((k, i) => '<i class="' + (i < p ? 'done' : i === p ? 'on' : '') + '"></i>').join('');
+  const last = p === G.pages.length - 1;
+  $('#gNext').textContent = last ? (cur.g === GATES.length - 1 ? 'Terminer la leçon ›' : 'Franchir la porte 🛂') : 'Suivant ›';
+  $('#gNext').disabled = !pageDone[key]; $('#lockHint').textContent = '';
+  $('#gHugo').src = 'assets/hugo-explique.png';
+  const el = $('#pages .page[data-k="' + key + '"]');
+  const api = {
+    done: () => { pageDone[key] = 1; if (curPageKey() === key){ $('#gNext').disabled = false; $('#lockHint').textContent = ''; } },
+    isDone: () => !!pageDone[key],
+    hint: t => { if (!pageDone[key]) $('#lockHint').textContent = t + ' pour continuer.'; },
+    talkThen: fn => narrate(key, PAGES[key].talk, fn),
+    onCue: null
+  };
+  el.innerHTML = PAGES[key].html; // repart à zéro si on revient sur la page
+  window.__cueHook = api;
+  PAGES[key].init(el, api);
+}
+/* les apparitions synchronisées appellent aussi le crochet de la page (barres de l'écart) */
+const _cue = cue;
+cue = function(n){ _cue(n); if (window.__cueHook && window.__cueHook.onCue) window.__cueHook.onCue(n); };
+$('#gNext').onclick = () => {
+  const G = GATES[cur.g];
+  if (cur.p < G.pages.length - 1) return goPage(cur.p + 1);
+  if (!st.done.includes(cur.g)){ addPts(20); st.done.push(cur.g); save(); }
+  stopVoice();
+  if (cur.g === GATES.length - 1) return goEnd();
+  goMap(true);
+};
+
+/* ================= CARTE ================= */
+const POS = [[150, 250], [360, 380], [560, 250], [700, 430], [430, 520]];
+function goMap(justDone){
+  show('s-map'); const n = nextGate();
+  const pts = [[60, 200]].concat(POS);
+  let d = 'M' + pts[0];
+  for (let i = 1; i < pts.length; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ' C' + (x0 + (x1 - x0) * .5) + ',' + y0 + ' ' + (x0 + (x1 - x0) * .5) + ',' + y1 + ' ' + x1 + ',' + y1; }
+  const doneUpTo = Math.min(n, GATES.length);
+  let dd = 'M' + pts[0];
+  for (let i = 1; i <= doneUpTo && i < pts.length; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; dd += ' C' + (x0 + (x1 - x0) * .5) + ',' + y0 + ' ' + (x0 + (x1 - x0) * .5) + ',' + y1 + ' ' + x1 + ',' + y1; }
+  $('#route').innerHTML = '<path d="' + d + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round"/>' +
+    '<path d="' + d + '" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>' +
+    (doneUpTo ? '<path d="' + dd + '" fill="none" stroke="#C8A96A" stroke-width="6" stroke-linecap="round"/>' : '') +
+    '<circle cx="60" cy="200" r="9" fill="#C8A96A"/><text x="60" y="180" fill="#C8A96A" font-family="Jost" font-size="12" letter-spacing="2" text-anchor="middle">DÉPART</text>';
+  $('#gates').innerHTML = GATES.map((g, i) => {
+    const cls = st.done.includes(i) ? 'done' : i === n ? 'open' : 'locked';
+    return '<button class="gate ' + cls + '" data-i="' + i + '" style="left:' + POS[i][0] + 'px;top:' + POS[i][1] + 'px">' + (cls === 'open' ? '<span class="here">VOUS ÊTES ICI</span>' : '') +
+      '<div class="dot">' + (cls === 'locked' ? '🔒' : cls === 'done' ? '✓' : i + 1) + '</div><div class="lab"><small>PORTE ' + (i + 1) + '</small>' + g.short.replace('\n', '<br>') + '</div></button>';
+  }).join('');
+  $$('#gates .gate').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (b.classList.contains('locked')) return mapSay('Cette porte est encore fermée. Franchissez d’abord la porte ' + (n + 1) + '.', 'montre');
+    openGate(i);
+  });
+  $('#mapSub').textContent = (n >= GATES.length ? 'PARCOURS TERMINÉ' : st.done.length + ' PORTE' + (st.done.length > 1 ? 'S' : '') + ' FRANCHIE' + (st.done.length > 1 ? 'S' : '') + ' SUR 5');
+  const msgs = [
+    'Voici votre parcours : cinq portes à franchir. Commencez par la première : d’où vient un conflit ?',
+    'Première porte franchie ! Voyons maintenant comment un conflit évolue… et comment garder votre calme.',
+    'Vous savez lire un conflit. Place aux gestes qui le désamorcent.',
+    'Encore deux portes. Trouvons ensemble les mots justes.',
+    'Dernière porte : le contrôle final. Vous êtes prêt ?',
+    'Parcours terminé, bravo ! Vous pouvez revisiter chaque porte quand vous voulez.'
+  ];
+  mapSay(msgs[Math.min(n, 5)], n >= 5 || justDone ? 'bravo' : 'montre', 'parcours-' + (Math.min(n, 5) + 1));
+  if (justDone) confetti(50);
+}
+function mapSay(t, pose, id){
+  voice.pause();
+  if (id && soundOn){ voice.onended = null; voice.onerror = null; voice.src = 'assets/voix/' + id + '.mp3'; voice.play().catch(() => {}); }
+  $('#mapBubble').innerHTML = '<b>HUGO</b>' + t; $('#mapHugo').src = 'assets/hugo-' + pose + '.png';
+  const b = $('#mapBubble'); b.animate([{ transform: 'scale(.96)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'ease-out' });
+}
+
+/* ================= INTRO ================= */
+const INTRO = [
+  { w: 'lea', t: 'Bonjour ! Moi, c’est Léa, je viens d’arriver à la conciergerie. Hier, un client s’est énervé devant moi… et je n’ai pas su quoi dire.' },
+  { w: 'hugo', t: 'Ça arrive à tout le monde, Léa. Moi, c’est Hugo, je dirige l’équipe. En cinq portes, je vais vous montrer d’où vient un conflit, comment il évolue, et les mots qui le désamorcent.' },
+  { w: 'hugo', t: 'Et à chaque porte, c’est vous qui jouez. On embarque ?' }
+];
+async function playDialog(box, lines, id, after){
+  box.innerHTML = ''; const tok = ++playDialog.tok;
+  for (let i = 0; i < lines.length; i++){
+    if (tok !== playDialog.tok) return;
+    const l = lines[i], d = document.createElement('div'); d.className = 'dline';
+    d.innerHTML = '<div class="av" style="background-image:' + AVURL(l.w) + '"></div><div><b>' + (l.w === 'lea' ? 'Léa, nouvelle concierge' : 'Hugo, responsable d’équipe') + '</b>' + l.t + '</div>';
+    box.appendChild(d); await wait(60); d.classList.add('in');
+    const dur = await playFile(id + '-' + (i + 1), Math.max(2200, l.t.split(' ').length * 330));
+    if (tok !== playDialog.tok) return;
+  }
+  after && after();
+}
+playDialog.tok = 0;
+function playFile(name, fallback){
+  return new Promise(res => {
+    let settled = false; const end = () => { if (!settled){ settled = true; res(); } };
+    if (!soundOn){ setTimeout(end, fallback); return; }
+    voice.onended = end; voice.onerror = () => setTimeout(end, fallback);
+    voice.src = 'assets/voix/' + name + '.mp3';
+    voice.play().catch(() => setTimeout(end, fallback));
+  });
+}
+$('#goIntro').onclick = () => {
+  show('s-intro'); $('#introGo').style.opacity = 0;
+  playDialog($('#introDlg'), INTRO, 'intro', () => $('#introGo').style.opacity = 1);
+  setTimeout(() => $('#introGo').style.opacity = 1, 4000);
+};
+$('#toMapBtn').onclick = () => { playDialog.tok++; voice.pause(); goMap(); };
+$('#toMap').onclick = () => { stopVoice(); goMap(); };
+if (st.done.length){ $('#goResume').style.display = 'inline-flex'; $('#goResume').onclick = () => goMap(); }
+
+/* ================= FIN ================= */
+const OUTRO = [
+  { w: 'lea', t: 'Si je résume : je repère l’écart, je reconnais l’émotion, je reformule, je valide… et seulement après, je propose.' },
+  { w: 'hugo', t: 'Exactement. Un client pardonne plus vite un problème qu’il sent compris. Prête pour un vrai client ? Dans la leçon 2, c’est vous qui menez la conversation.' }
+];
+function goEnd(){
+  show('s-end'); $('#badge').classList.remove('in'); setTimeout(() => { $('#badge').classList.add('in'); confetti(90); }, 300);
+  $('#endScore').innerHTML = 'Votre score : <b style="color:var(--sand);font-size:22px">★ ' + st.pts + '</b> points';
+  $('#endBtns').style.opacity = 0;
+  playDialog($('#endDlg'), OUTRO, 'fin', () => $('#endBtns').style.opacity = 1);
+  setTimeout(() => $('#endBtns').style.opacity = 1, 5000);
+}
+$('#restart').onclick = () => { localStorage.removeItem(SAVE); st.done = []; st.pts = 0; st.seen = {}; save(); show('s-cover'); $('#goResume').style.display = 'none'; };
+renderMini();
+</script>
+</body>
+</html>

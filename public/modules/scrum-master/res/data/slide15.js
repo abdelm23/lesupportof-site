@@ -1,0 +1,2 @@
+// published-content-manifest:{}
+(function(){var loadHandler=window['sl_{56909E73-DECA-471C-ADC0-3880AB567AF6}'];loadHandler&&loadHandler(14, '<div id="spr0_17cfb20"><div id="spr1_17cfb20" class="kern slide"><img id="img0_17cfb20" src="data/img8.png" width="1280px" height="720px" alt="" style="left:0px;top:0px;"/></div><div id="spr2_17cfb20" class="kern slide"><div id="wo_14_5"></div></div></div>', '{"s":[]}');})();

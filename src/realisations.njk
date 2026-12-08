@@ -1,58 +1,85 @@
 ---
 layout: base.njk
 titre: Réalisations
-description: "Des modules e-learning interactifs à ouvrir dans votre navigateur : DPE, loi Carrez, CREP, IA au travail, Qualiopi, webmarketing, accueil client."
+description: "Des modules e-learning à ouvrir dans votre navigateur : gestion des conflits, location courte durée, Scrum, RGPD, loi Carrez, DPE, IA au travail, Qualiopi, webmarketing, accueil client."
 permalink: /realisations/
 scripts: [realisations]
 ---
-{%- set secteurs = realisations | secteurs -%}
-{%- set premier = realisations[0].modules[0] -%}
-<div class="wrap wrap-wide page-head" style="padding-bottom:28px">
-  <div class="eyebrow">Réalisations</div>
-  <h1>Ouvrez les modules, comme vos stagiaires</h1>
-  <p>Tout a l'air de bien marcher sur une présentation PowerPoint. Je préfère que vous regardiez les modules eux-mêmes. Choisissez-en un dans le sommaire.</p>
-</div>
-<div class="wrap wrap-wide lms">
-  <aside class="lms-side glass" aria-label="Sommaire des réalisations">
-    <div class="prog">
-      <div class="prog-top"><span>Progression</span><span class="tnum" id="prog-txt">0 %</span></div>
-      <div class="prog-bar"><span id="prog-bar"></span></div>
-    </div>
-    <div class="filters" role="group" aria-label="Filtrer par secteur">
-      <button type="button" data-f="Tous" aria-pressed="true">Tous</button>
-      {%- for s in secteurs %}
-      <button type="button" data-f="{{ s }}" aria-pressed="false">{{ s }}</button>
-      {%- endfor %}
-    </div>
-    {%- for f in realisations %}
-    {%- set gi = loop.index0 %}
-    <div class="group" data-secteur="{{ f.secteur }}">
-      <div class="group-h"><div><small>{{ f.secteur }}</small><strong>{{ f.formation }}</strong></div><span class="cnt tnum" data-cnt="{{ gi }}">0/{{ f.modules.length }}</span></div>
-      {%- for m in f.modules %}
-      <button type="button" class="mod" data-id="{{ gi }}-{{ loop.index0 }}"{% if gi == 0 and loop.first %} aria-current="true"{% endif %}>
-        <span class="st">{% icon "tick" %}</span>
-        <span><span class="t">{{ m.titre }}</span><span class="m tnum"><span class="etat">À consulter</span> · {{ m.taille }}</span></span>
-      </button>
-      {%- endfor %}
-    </div>
-    {%- endfor %}
-  </aside>
-  <div class="stage glass">
-    <div class="stage-top">
-      <div><small id="st-sector">{{ realisations[0].secteur }}</small><h2 id="st-title">{{ premier.titre }}</h2></div>
-      <div class="stage-tools">
-        <button class="btn btn-ghost" id="btn-full" type="button" disabled>{% icon "full" %}Plein écran</button>
-        <button class="btn btn-ghost" id="btn-tab" type="button" disabled>{% icon "ext" %}Nouvel onglet</button>
-        <button class="btn btn-primary" id="mark" type="button">Marquer comme vu</button>
-      </div>
-    </div>
-    <div class="screen" id="screen">
-      <small id="sc-formation">{{ realisations[0].formation }}</small>
-      <h3 id="sc-title">{{ premier.titre }}</h3>
-      <p id="sc-desc">Le module s'ouvre ici, en plein cadre, avec sa voix off et ses interactions.</p>
-      <button class="btn btn-primary" id="btn-launch" type="button">{% icon "play" %}Lancer le module</button>
-      <span class="hint tnum" id="sc-size">Module autonome de {{ premier.taille }}, comptez quelques secondes de chargement.</span>
-    </div>
+<div class="wrap wrap-wide page-head rl-head">
+  <div>
+    <div class="eyebrow">Réalisations</div>
+    <h1>Ouvrez les modules, comme vos stagiaires</h1>
+    <p>Tout a l'air de bien marcher sur une présentation PowerPoint. Je préfère que vous regardiez les modules eux-mêmes : cliquez sur « Consulter » pour en ouvrir un, ou retournez la carte pour voir comment je l'ai conçu.</p>
+  </div>
+  <div class="rl-count glass" aria-live="polite">
+    <span class="tnum"><b id="rl-vus">0</b>/{{ realisations.length }}</span>
+    <small>modules consultés</small>
+    <span class="rl-bar"><span id="rl-bar"></span></span>
   </div>
 </div>
+<div class="wrap wrap-wide">
+  <div class="rl-filters" role="group" aria-label="Filtrer par domaine">
+    <button type="button" data-f="Tous" aria-pressed="true">Tous <span class="tnum">{{ realisations.length }}</span></button>
+    {%- for d in realisations | domaines %}
+    <button type="button" data-f="{{ d }}" aria-pressed="false">{{ d }}</button>
+    {%- endfor %}
+  </div>
+  <div class="rl-grid">
+    {%- for m in realisations %}
+    <article class="rl-card" data-id="{{ m.id }}" data-domaine="{{ m.domaine }}">
+      <div class="rl-inner">
+        <div class="rl-face rl-front">
+          <div class="rl-thumb">
+            <img src="/images/realisations/{{ m.id }}.jpg" alt="" width="640" height="360" loading="lazy">
+            <span class="rl-tag">{{ m.format }}</span>
+            {%- if m.duree %}<span class="rl-time tnum">{{ m.duree }}</span>{% endif %}
+            <span class="rl-stamp">{% icon "tick" %}Consulté</span>
+          </div>
+          <div class="rl-body">
+            <small class="rl-form">{{ m.formation }}</small>
+            <h2>{{ m.titre }}</h2>
+            <p>{{ m.phrase }}</p>
+            <dl class="rl-meta">
+              <div><dt>Public</dt><dd>{{ m.public }}</dd></div>
+              <div><dt>Sujet</dt><dd>{{ m.sujet }}</dd></div>
+              <div><dt>Type</dt><dd>{{ m.type }}</dd></div>
+            </dl>
+            <ul class="rl-tools">{% for o in m.outils %}<li>{{ o }}</li>{% endfor %}</ul>
+            <div class="rl-actions">
+              <button type="button" class="rl-btn rl-open">{% icon "play" %}Consulter</button>
+              <button type="button" class="rl-btn rl-ghost rl-flip">Retourner</button>
+            </div>
+          </div>
+        </div>
+        <div class="rl-face rl-back" aria-hidden="true">
+          <small class="rl-form">{{ m.formation }}</small>
+          <h2>{{ m.titre }}</h2>
+          <dl class="rl-detail">
+            <dt>Contexte</dt><dd>{{ m.contexte }}</dd>
+            <dt>Activité</dt><dd>{{ m.activite }}</dd>
+            <dt>Ludicité</dt><dd class="rl-stars" aria-label="{{ m.ludicite }} sur 5">{% for i in range(0, 5) %}<span{% if i < m.ludicite %} class="on"{% endif %}>★</span>{% endfor %}</dd>
+            <dt>Comment je l'ai conçu</dt><dd>{{ m.conception }}</dd>
+            <dt>Idéal pour</dt><dd>{{ m.ideal }}</dd>
+          </dl>
+          <div class="rl-actions">
+            <button type="button" class="rl-btn rl-open" tabindex="-1">{% icon "play" %}Consulter</button>
+            <button type="button" class="rl-btn rl-ghost rl-flip" tabindex="-1">Retourner</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</div>
+<dialog class="rl-modal" id="rl-modal" aria-labelledby="rl-m-title">
+  <div class="rl-m-top">
+    <div><small id="rl-m-form"></small><strong id="rl-m-title"></strong></div>
+    <div class="rl-m-tools">
+      <button type="button" class="rl-btn rl-ghost" id="rl-m-full">{% icon "full" %}Plein écran</button>
+      <button type="button" class="rl-btn rl-ghost" id="rl-m-tab">{% icon "ext" %}Nouvel onglet</button>
+      <button type="button" class="rl-close" id="rl-m-close" aria-label="Fermer le module">×</button>
+    </div>
+  </div>
+  <div class="rl-m-screen" id="rl-m-screen"></div>
+</dialog>
 <script type="application/json" id="data-realisations">{{ realisations | json | safe }}</script>
